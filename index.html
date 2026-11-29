@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>NEXUS ARENA — Pro Esports &amp; Gaming Tournament Hub</title>
+  <title>NEXUS ARENA — Esports &amp; Gaming Tournament Hub</title>
 
-  <!-- Google Fonts: Inter & Rajdhani (Esports Display) -->
+  <!-- Google Fonts: Orbitron (Esports Display) + Plus Jakarta Sans (Clean UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS -->
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -18,15 +18,18 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-            esports: ['Rajdhani', 'Inter', 'sans-serif']
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            esports: ['"Orbitron"', 'sans-serif']
           },
           colors: {
             obsidian: '#090B10',
             slateCard: '#12151F',
+            elevated: '#1A1E2E',
             crimsonRose: '#E11D48',
             crimsonBright: '#F43F5E',
             amethystViolet: '#7C3AED',
+            amethystBright: '#9333EA',
+            titaniumSilver: '#E2E8F0',
             hyperCyan: '#38BDF8',
             champGold: '#FACC15',
             emeraldPulse: '#10B981',
@@ -37,12 +40,11 @@
     };
   </script>
 
-  <!-- Lucide Icons, Supabase JS v2 & Razorpay Standard Checkout -->
+  <!-- Lucide Icons & Supabase JS v2 -->
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 
-  <!-- Critical Inline Styles: Pro Tournament Esports Base Theme & 4-Theme Engine -->
+  <!-- Critical Inline Styles: Pro Tournament Base Theme, 4-Theme Engine & Rock-Steady Liquid-Glass Navigation -->
   <style>
     :root {
       --arena-bg: #090B10;
@@ -67,7 +69,9 @@
       --arena-border: #CBD5E1;
     }
 
-    /* 4-THEME SYSTEM: Regular (Default), Natural, Esports Mode, Aesthetic */
+    /* =========================================================
+       1. NATURAL THEME (Crisp Black & White, Zero Glows)
+       ========================================================= */
     html[data-arena-theme="natural"] {
       --arena-bg: #F8FAFC;
       --arena-card: #FFFFFF;
@@ -134,30 +138,42 @@
 
     html[data-arena-theme="natural"] header,
     html[data-arena-theme="natural"] #bottomNav .arena-surface {
-      background: #FFFFFF !important;
-      background-color: #FFFFFF !important;
+      background: rgba(255, 255, 255, 0.94) !important;
       color: #090D16 !important;
       border-color: #CBD5E1 !important;
-      box-shadow: 0 6px 20px rgba(9, 13, 22, 0.08) !important;
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
+      box-shadow: 0 10px 28px rgba(9, 13, 22, 0.12) !important;
+      backdrop-filter: blur(18px) !important;
+      -webkit-backdrop-filter: blur(18px) !important;
     }
 
     html[data-arena-theme="natural"] #bottomNav .nav-pill-btn {
       color: #475569 !important;
     }
 
-    html[data-arena-theme="natural"] #bottomNav .nav-pill-btn.nexus-pill-active {
-      background: #090D16 !important;
+    html[data-arena-theme="natural"] #bottomNav .nav-pill-btn.is-active-nav,
+    html[data-arena-theme="natural"] #bottomNav .nav-pill-btn.is-evolving-nav {
       color: #FFFFFF !important;
-      box-shadow: 0 3px 10px rgba(9, 13, 22, 0.22) !important;
     }
 
-    /* Natural Theme: Replace pink/crimson/violet logo box, HOME & RANK segmented navigation bars with crisp black & white */
-    html[data-arena-theme="natural"] #headerLogoBadge {
+    html[data-arena-theme="natural"] #bottomNavLiquidPill {
+      background: linear-gradient(135deg, #090D16 0%, #1E293B 100%) !important;
+      border-color: rgba(255, 255, 255, 0.45) !important;
+      box-shadow:
+        0 8px 22px rgba(9, 13, 22, 0.34),
+        inset 1.5px 0 2px rgba(255, 255, 255, 0.55),
+        inset -1.5px 0 2px rgba(255, 255, 255, 0.55),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35) !important;
+    }
+
+    html[data-arena-theme="natural"] #headerLogoBadge,
+    html[data-arena-theme="natural"] .nexus-trophy-badge,
+    html[data-arena-theme="natural"] #authLogoBadge,
+    html[data-arena-theme="natural"] #profileAvatarRing,
+    html[data-arena-theme="natural"] #editProfileAvatarRing,
+    html[data-arena-theme="natural"] #settingsHeaderBadge {
       background: #0F172A !important;
       color: #FFFFFF !important;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.20) !important;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22) !important;
       border: 1px solid #334155 !important;
     }
 
@@ -187,18 +203,6 @@
       background: #0F172A !important;
       color: #FFFFFF !important;
       box-shadow: 0 3px 10px rgba(15, 23, 42, 0.22) !important;
-    }
-
-    /* Natural Theme: Remove pink/violet gradients from Auth Logo, Auth CTA, Profile Avatar Ring & Settings */
-    html[data-arena-theme="natural"] .nexus-trophy-badge,
-    html[data-arena-theme="natural"] #authLogoBadge,
-    html[data-arena-theme="natural"] #profileAvatarRing,
-    html[data-arena-theme="natural"] #editProfileAvatarRing,
-    html[data-arena-theme="natural"] #settingsHeaderBadge {
-      background: #0F172A !important;
-      color: #FFFFFF !important;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22) !important;
-      border: 1px solid #334155 !important;
     }
 
     html[data-arena-theme="natural"] #profileAvatarInner,
@@ -242,7 +246,6 @@
       border: 1px solid #CBD5E1;
     }
 
-    /* Preserve white text inside colored action buttons & badges in Natural theme */
     html[data-arena-theme="natural"] .nexus-cta-gradient,
     html[data-arena-theme="natural"] .nexus-pill-active,
     html[data-arena-theme="natural"] .nexus-trophy-badge,
@@ -252,10 +255,15 @@
     html[data-arena-theme="natural"] [class*="from-orange-500"],
     html[data-arena-theme="natural"] [class*="from-sky-500"],
     html[data-arena-theme="natural"] [class*="from-emerald-500"],
-    html[data-arena-theme="natural"] [class*="from-red-500"] {
+    html[data-arena-theme="natural"] [class*="from-red-500"],
+    html[data-arena-theme="natural"] [class*="from-cyan-500"],
+    html[data-arena-theme="natural"] [class*="from-amber-500"] {
       color: #FFFFFF !important;
     }
-    /* Esports Mode Theme (Zero Pink/Violet — Pure Pro Broadcast Electric Cyan, Titanium Silver & Steel Slate) */
+
+    /* =========================================================
+       2. ESPORTS MODE THEME (Broadcast Cyan & Crimson Arena)
+       ========================================================= */
     html[data-arena-theme="esports"] {
       --arena-bg: #050914;
       --arena-card: #0B1324;
@@ -271,7 +279,7 @@
     }
 
     html[data-arena-theme="esports"] .nexus-arena-gradient-text {
-      background: linear-gradient(90deg, #F8FAFC 0%, #38BDF8 50%, #0EA5E9 100%) !important;
+      background: linear-gradient(90deg, #F8FAFC 0%, #38BDF8 50%, #F43F5E 100%) !important;
       -webkit-background-clip: text !important;
       background-clip: text !important;
       color: transparent !important;
@@ -279,20 +287,34 @@
 
     html[data-arena-theme="esports"] header,
     html[data-arena-theme="esports"] #bottomNav .arena-surface {
-      background: linear-gradient(180deg, rgba(11, 22, 42, 0.96) 0%, rgba(5, 10, 22, 0.98) 100%) !important;
-      border-color: rgba(56, 189, 248, 0.36) !important;
+      background: linear-gradient(180deg, rgba(11, 22, 42, 0.94) 0%, rgba(5, 10, 22, 0.97) 100%) !important;
+      border-color: rgba(56, 189, 248, 0.38) !important;
       color: #F0F9FF !important;
     }
 
     html[data-arena-theme="esports"] header .h-\[1\.5px\] {
-      background: linear-gradient(90deg, #0284C7 0%, #38BDF8 50%, #94A3B8 100%) !important;
+      background: linear-gradient(90deg, #0284C7 0%, #38BDF8 50%, #E11D48 100%) !important;
     }
 
     html[data-arena-theme="esports"] #bottomNav .nav-pill-btn {
       color: #93C5FD !important;
     }
 
-    html[data-arena-theme="esports"] #bottomNav .nav-pill-btn.nexus-pill-active,
+    html[data-arena-theme="esports"] #bottomNav .nav-pill-btn.is-active-nav,
+    html[data-arena-theme="esports"] #bottomNav .nav-pill-btn.is-evolving-nav {
+      color: #04101E !important;
+    }
+
+    html[data-arena-theme="esports"] #bottomNavLiquidPill {
+      background: linear-gradient(135deg, #38BDF8 0%, #0EA5E9 52%, #0284C7 100%) !important;
+      border-color: rgba(224, 242, 254, 0.80) !important;
+      box-shadow:
+        0 8px 24px rgba(14, 165, 233, 0.48),
+        inset 1.5px 0 2.5px rgba(255, 255, 255, 0.85),
+        inset -1.5px 0 2.5px rgba(255, 255, 255, 0.85),
+        inset 0 1px 1px rgba(255, 255, 255, 0.65) !important;
+    }
+
     html[data-arena-theme="esports"] #homeSubNav button.nexus-pill-active,
     html[data-arena-theme="esports"] #rankSubNav button.nexus-pill-active,
     html[data-arena-theme="esports"] #authTabNav button.nexus-pill-active,
@@ -325,7 +347,7 @@
     html[data-arena-theme="esports"] #profileAvatarRing,
     html[data-arena-theme="esports"] #editProfileAvatarRing,
     html[data-arena-theme="esports"] #settingsHeaderBadge {
-      background: linear-gradient(135deg, #38BDF8 0%, #0284C7 52%, #1E3A8A 100%) !important;
+      background: linear-gradient(135deg, #38BDF8 0%, #0284C7 55%, #E11D48 100%) !important;
       color: #FFFFFF !important;
       box-shadow: 0 8px 24px rgba(14, 165, 233, 0.38) !important;
       border: 1px solid rgba(125, 211, 252, 0.55) !important;
@@ -340,7 +362,7 @@
     }
 
     html[data-arena-theme="esports"] #profileCoverBackdrop {
-      background: linear-gradient(135deg, rgba(14, 165, 233, 0.38) 0%, rgba(2, 132, 199, 0.32) 50%, rgba(30, 58, 138, 0.42) 100%) !important;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.38) 0%, rgba(2, 132, 199, 0.32) 50%, rgba(225, 29, 72, 0.36) 100%) !important;
     }
 
     html[data-arena-theme="esports"] .nexus-auth-card {
@@ -360,9 +382,9 @@
     html[data-arena-theme="esports"] .modal-cloud-layer {
       background:
         radial-gradient(circle at 12% 10%, rgba(0, 210, 255, 0.28), transparent 46%),
-        radial-gradient(circle at 88% 18%, rgba(2, 132, 199, 0.28), transparent 48%),
+        radial-gradient(circle at 88% 18%, rgba(225, 29, 72, 0.24), transparent 48%),
         radial-gradient(circle at 20% 88%, rgba(56, 189, 248, 0.22), transparent 50%),
-        radial-gradient(circle at 82% 85%, rgba(30, 64, 175, 0.26), transparent 50%);
+        radial-gradient(circle at 82% 85%, rgba(2, 132, 199, 0.26), transparent 50%);
     }
 
     html[data-arena-theme="esports"] .cloud-crimson {
@@ -370,7 +392,7 @@
     }
 
     html[data-arena-theme="esports"] .cloud-violet {
-      background: radial-gradient(circle, #0284C7 0%, rgba(2, 132, 199, 0) 72%);
+      background: radial-gradient(circle, #E11D48 0%, rgba(225, 29, 72, 0) 72%);
     }
 
     html[data-arena-theme="esports"] .cloud-titanium {
@@ -378,7 +400,7 @@
     }
 
     html[data-arena-theme="esports"] .cloud-amethyst-mid {
-      background: radial-gradient(circle, #1D4ED8 0%, rgba(29, 78, 216, 0) 72%);
+      background: radial-gradient(circle, #0284C7 0%, rgba(2, 132, 199, 0) 72%);
     }
 
     html[data-arena-theme="esports"] .arena-surface {
@@ -401,7 +423,7 @@
         90deg,
         transparent 0%,
         rgba(0, 210, 255, 0.85) 35%,
-        rgba(56, 189, 248, 0.85) 65%,
+        rgba(225, 29, 72, 0.85) 65%,
         transparent 100%
       );
     }
@@ -409,7 +431,7 @@
     html[data-arena-theme="esports"] .arena-cloud-card::before {
       background:
         radial-gradient(circle at 15% 20%, rgba(14, 165, 233, 0.22), transparent 45%),
-        radial-gradient(circle at 85% 25%, rgba(2, 132, 199, 0.20), transparent 48%),
+        radial-gradient(circle at 85% 25%, rgba(225, 29, 72, 0.18), transparent 48%),
         radial-gradient(circle at 55% 90%, rgba(148, 163, 184, 0.12), transparent 46%) !important;
     }
 
@@ -436,7 +458,9 @@
       border-color: rgba(56, 189, 248, 0.24);
     }
 
-    /* Aesthetic Mode Theme (Cozy Bedroom Shades: Twilight Espresso-Taupe, Warm Linen, Cashmere & Terracotta-Blush) */
+    /* =========================================================
+       3. AESTHETIC THEME (Warm Linen, Cashmere & Terracotta-Blush)
+       ========================================================= */
     html[data-arena-theme="aesthetic"] {
       --arena-bg: #1B1716;
       --arena-card: #26201E;
@@ -451,10 +475,17 @@
       color: #F7EFEA !important;
     }
 
+    html[data-arena-theme="aesthetic"] .nexus-arena-gradient-text {
+      background: linear-gradient(90deg, #F7EFEA 0%, #E7D7C9 48%, #D6A28C 100%) !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+      color: transparent !important;
+    }
+
     html[data-arena-theme="aesthetic"] header,
     html[data-arena-theme="aesthetic"] #bottomNav .arena-surface {
-      background: linear-gradient(180deg, rgba(49, 41, 38, 0.96) 0%, rgba(27, 23, 22, 0.98) 100%) !important;
-      border-color: rgba(231, 215, 201, 0.28) !important;
+      background: linear-gradient(180deg, rgba(49, 41, 38, 0.94) 0%, rgba(27, 23, 22, 0.97) 100%) !important;
+      border-color: rgba(231, 215, 201, 0.30) !important;
       color: #F7EFEA !important;
     }
 
@@ -466,13 +497,21 @@
       color: #D8C7BE !important;
     }
 
-    html[data-arena-theme="aesthetic"] #bottomNav .nav-pill-btn.nexus-pill-active {
-      background: linear-gradient(90deg, #D6A28C 0%, #C89B8B 100%) !important;
+    html[data-arena-theme="aesthetic"] #bottomNav .nav-pill-btn.is-active-nav,
+    html[data-arena-theme="aesthetic"] #bottomNav .nav-pill-btn.is-evolving-nav {
       color: #1B1716 !important;
-      box-shadow: 0 4px 14px rgba(200, 155, 139, 0.34) !important;
     }
 
-    /* Aesthetic Theme: Replace pink/crimson/violet logo box, auth tabs, avatar ring, HOME, EVENT & RANK bars with warm bedroom shades */
+    html[data-arena-theme="aesthetic"] #bottomNavLiquidPill {
+      background: linear-gradient(135deg, #E7D7C9 0%, #D6A28C 55%, #C89B8B 100%) !important;
+      border-color: rgba(247, 239, 234, 0.78) !important;
+      box-shadow:
+        0 8px 22px rgba(200, 155, 139, 0.42),
+        inset 1.5px 0 2.5px rgba(255, 255, 255, 0.80),
+        inset -1.5px 0 2.5px rgba(255, 255, 255, 0.80),
+        inset 0 1px 1px rgba(255, 255, 255, 0.55) !important;
+    }
+
     html[data-arena-theme="aesthetic"] #headerLogoBadge,
     html[data-arena-theme="aesthetic"] .nexus-trophy-badge,
     html[data-arena-theme="aesthetic"] #authLogoBadge,
@@ -622,6 +661,9 @@
       border-color: rgba(214, 162, 140, 0.42) !important;
     }
 
+    /* =========================================================
+       BASE SHELL, STRICT VIEW ISOLATION & REGULAR THEME
+       ========================================================= */
     *, *::before, *::after {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
@@ -631,18 +673,44 @@
       margin: 0;
       padding: 0;
       min-height: 100vh;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background-color: var(--arena-bg);
       color: var(--arena-text);
       overflow-x: hidden;
       position: relative;
+      scroll-behavior: smooth;
+      touch-action: manipulation;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    button,
+    a,
+    input,
+    select,
+    textarea,
+    label,
+    .arena-surface,
+    .glass-bar-tile,
+    .arena-press {
+      touch-action: manipulation;
+    }
+
+    /* Prevent iOS Safari & Mobile Browser Auto-Zoom on Input Focus (< 16px triggers viewport zoom) */
+    @media (max-width: 768px) {
+      input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+      select,
+      textarea,
+      .uniform-event-input {
+        font-size: 16px !important;
+        line-height: 1.35 !important;
+      }
     }
 
     .hidden {
       display: none !important;
     }
 
-    /* 1. Strict Authentication View Isolation */
+    /* Strict Authentication View Isolation */
     #authView {
       min-height: 100vh;
       display: flex;
@@ -658,7 +726,7 @@
       display: none !important;
     }
 
-    /* Pro Tournament Esports Nebula Backdrop */
+    /* Pro Tournament Esports Nebula Backdrop (Regular Theme) */
     .arena-cloud-layer,
     .modal-cloud-layer {
       position: fixed;
@@ -684,10 +752,6 @@
       filter: blur(86px);
       opacity: 0.38;
       will-change: transform;
-    }
-
-    html:not(.dark) .arena-cloud-orb {
-      opacity: 0.14;
     }
 
     .cloud-crimson {
@@ -791,6 +855,160 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.30);
     }
 
+    /* =========================================================
+       ROCK-STEADY LIQUID-GLASS FLOATING NAVIGATION BAR
+       - Pure optical magnifier zoom inside the pill (--tab-zoom)
+       - Zero horizontal label shake (fixed letter-spacing & center origin)
+       - Critically damped smooth glide (zero vertical bounce/jump)
+       ========================================================= */
+    #bottomNavDock {
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+      overflow: hidden;
+    }
+
+    #bottomNavLiquidPill {
+      position: absolute;
+      top: 5px;
+      bottom: 5px;
+      left: 0;
+      border-radius: 9999px;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.94) 0%, rgba(124, 58, 237, 0.94) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.50);
+      box-shadow:
+        0 6px 18px rgba(225, 29, 72, 0.30),
+        0 2px 8px rgba(124, 58, 237, 0.26),
+        inset 1.5px 0 2.5px rgba(255, 255, 255, 0.80),
+        inset -1.5px 0 2.5px rgba(255, 255, 255, 0.80),
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.48),
+        inset 0 -2px 5px rgba(0, 0, 0, 0.22);
+      backdrop-filter: blur(18px) saturate(185%) brightness(1.06);
+      -webkit-backdrop-filter: blur(18px) saturate(185%) brightness(1.06);
+      pointer-events: none;
+      z-index: 1;
+      will-change: transform, width;
+      transition:
+        transform 280ms cubic-bezier(0.25, 0.9, 0.35, 1),
+        width 260ms cubic-bezier(0.25, 0.9, 0.35, 1),
+        box-shadow 220ms ease,
+        filter 220ms ease;
+    }
+
+    /* Leading & Trailing Edge Refraction Highlights */
+    #bottomNavLiquidPill::before,
+    #bottomNavLiquidPill::after {
+      content: '';
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      width: 14px;
+      border-radius: 9999px;
+      pointer-events: none;
+      opacity: 0.72;
+      transition: opacity 200ms ease, transform 200ms ease;
+    }
+
+    #bottomNavLiquidPill::before {
+      left: 1px;
+      background: radial-gradient(
+        ellipse at 18% 50%,
+        rgba(255, 255, 255, 0.88) 0%,
+        rgba(255, 255, 255, 0.34) 42%,
+        transparent 76%
+      );
+    }
+
+    #bottomNavLiquidPill::after {
+      right: 1px;
+      background: radial-gradient(
+        ellipse at 82% 50%,
+        rgba(255, 255, 255, 0.88) 0%,
+        rgba(255, 255, 255, 0.34) 42%,
+        transparent 76%
+      );
+    }
+
+    #bottomNavLiquidPill.is-crossing::before,
+    #bottomNavLiquidPill.is-crossing::after,
+    #bottomNavLiquidPill.is-dragging::before,
+    #bottomNavLiquidPill.is-dragging::after {
+      opacity: 1;
+      transform: scaleX(1.16);
+    }
+
+    #bottomNavLiquidPill.is-dragging {
+      transition: width 140ms ease, box-shadow 160ms ease, filter 160ms ease;
+      filter: brightness(1.06) saturate(1.15);
+      box-shadow:
+        0 8px 22px rgba(225, 29, 72, 0.36),
+        0 3px 10px rgba(124, 58, 237, 0.32),
+        inset 2px 0 3px rgba(255, 255, 255, 0.92),
+        inset -2px 0 3px rgba(255, 255, 255, 0.92),
+        inset 0 2px 2px rgba(255, 255, 255, 0.62),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.20);
+    }
+
+    /* Tab Magnifier Zoom: pure optical scale inside the pill with zero horizontal shift or jitter */
+    #bottomNav .nav-pill-btn {
+      --tab-zoom: 0;
+      position: relative;
+      z-index: 2;
+      overflow: hidden;
+      transform: translate3d(0, 0, 0);
+      transition: color 160ms ease, filter 160ms ease;
+    }
+
+    /* Soft Optical Lens Glow inside the pill as it covers a tab */
+    #bottomNav .nav-pill-btn::before {
+      content: '';
+      position: absolute;
+      inset: 2px;
+      border-radius: 9999px;
+      pointer-events: none;
+      opacity: calc(var(--tab-zoom, 0) * 0.85);
+      transform: scale(calc(0.65 + 0.35 * var(--tab-zoom, 0)));
+      transform-origin: center center;
+      background: radial-gradient(
+        ellipse at 50% 50%,
+        rgba(255, 255, 255, 0.36) 0%,
+        rgba(255, 255, 255, 0.12) 55%,
+        transparent 80%
+      );
+      transition: opacity 110ms linear, transform 130ms cubic-bezier(0.25, 0.9, 0.35, 1);
+    }
+
+    /* Pure Optical Magnifier Zoom on Icon & Label (locked center origin & fixed letter-spacing — zero shake) */
+    #bottomNav .nav-pill-btn svg {
+      position: relative;
+      z-index: 1;
+      transform-origin: center center;
+      will-change: transform;
+      transform: scale(calc(1 + 0.16 * var(--tab-zoom, 0)));
+      transition: transform 110ms cubic-bezier(0.25, 0.9, 0.35, 1);
+    }
+
+    #bottomNav .nav-pill-btn span {
+      position: relative;
+      z-index: 1;
+      display: inline-block;
+      letter-spacing: 0.05em;
+      transform-origin: center center;
+      will-change: transform;
+      transform: scale(calc(1 + 0.16 * var(--tab-zoom, 0)));
+      transition: transform 110ms cubic-bezier(0.25, 0.9, 0.35, 1);
+    }
+
+    #bottomNav .nav-pill-btn.is-active-nav,
+    #bottomNav .nav-pill-btn.is-evolving-nav {
+      color: #FFFFFF;
+    }
+
+    #bottomNav .nav-pill-btn.is-edge-refracted {
+      filter: brightness(1.12);
+    }
+
     .glass-bar-tile {
       position: relative;
       background: linear-gradient(
@@ -840,25 +1058,6 @@
         inset 0 1px 0 rgba(167, 243, 208, 0.45) !important;
     }
 
-    html:not(.dark) .arena-surface {
-      background: linear-gradient(
-        165deg,
-        rgba(255, 255, 255, 0.98) 0%,
-        rgba(243, 244, 246, 0.96) 100%
-      );
-      border: 1px solid #CBD5E1;
-      border-top-color: #FFFFFF;
-      box-shadow:
-        0 12px 30px rgba(15, 23, 42, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    }
-
-    html:not(.dark) .glass-bar-tile {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(243, 244, 246, 0.94) 100%);
-      border-color: #CBD5E1;
-      box-shadow: inset 0 1px 0 #FFFFFF;
-    }
-
     .arena-press:active {
       transform: scale(0.985);
     }
@@ -879,10 +1078,9 @@
       border-radius: 9999px;
     }
 
-    /* Cyan-to-Violet-to-Pink Trophy Logo Badge */
     .nexus-trophy-badge {
-      background: linear-gradient(135deg, #06B6D4 0%, #7C3AED 52%, #EC4899 100%);
-      box-shadow: 0 10px 28px rgba(124, 58, 237, 0.36), 0 0 20px rgba(6, 182, 212, 0.25);
+      background: linear-gradient(135deg, #E11D48 0%, #7C3AED 55%, #9333EA 100%);
+      box-shadow: 0 10px 28px rgba(124, 58, 237, 0.36), 0 0 20px rgba(225, 29, 72, 0.25);
     }
 
     .nexus-arena-gradient-text {
@@ -993,7 +1191,7 @@
       color: #94A3B8 !important;
     }
 
-    /* Uniform Full-Width Input Sizing for Create/Edit Event & Push Event Forms */
+    /* Uniform Full-Width Input Sizing */
     .uniform-event-input {
       display: block;
       width: 100%;
@@ -1021,8 +1219,8 @@
     html:not(.dark) select:focus,
     html:not(.dark) textarea:focus {
       outline: none !important;
-      border-color: #E11D48 !important;
-      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.16) !important;
+      border-color: #0F172A !important;
+      box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.14) !important;
     }
 
     html:not(.dark) input::placeholder,
@@ -1047,11 +1245,6 @@
     html:not(.dark) .border-white\/5,
     html:not(.dark) .border-white\/10,
     html:not(.dark) .border-white\/15 {
-      border-color: #CBD5E1 !important;
-    }
-
-    html:not(.dark) header {
-      background-color: rgba(255, 255, 255, 0.94) !important;
       border-color: #CBD5E1 !important;
     }
 
@@ -1094,7 +1287,7 @@
   </div>
 
   <!-- Non-blocking Toast Banner -->
-  <div id="toastBanner" class="hidden fixed top-3 left-1/2 -translate-x-1/2 z-[100] max-w-[92vw] px-3.5 py-2 rounded-xl text-xs font-bold shadow-2xl border backdrop-blur-md"></div>
+  <div id="toastBanner" class="hidden fixed top-3 left-1/2 -translate-x-1/2 z-[120] max-w-[92vw] px-3.5 py-2 rounded-xl text-xs font-bold shadow-2xl border backdrop-blur-md"></div>
 
   <!-- =========================================================
        1. STRICT AUTHENTICATION VIEW (#authView)
@@ -1284,7 +1477,7 @@
     <!-- Top Header Bar -->
     <header class="sticky top-0 z-30 backdrop-blur-xl bg-obsidian/88 border-b border-white/15 relative overflow-hidden">
       <div class="absolute inset-x-0 bottom-0 h-[1.5px] bg-gradient-to-r from-crimsonRose via-amethystViolet to-slate-300 opacity-90"></div>
-      <div class="max-w-3xl mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2 relative z-10">
+      <div class="max-w-[480px] mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2 relative z-10">
         <div class="flex items-center gap-2">
           <div id="headerLogoBadge" class="w-7 h-7 rounded-lg nexus-trophy-badge flex items-center justify-center text-white font-esports font-black text-xs">
             N
@@ -1302,7 +1495,7 @@
     </header>
 
     <!-- MAIN CONTENT CONTAINER -->
-    <main class="max-w-3xl mx-auto px-3.5 pt-3.5 space-y-3.5">
+    <main class="max-w-[480px] mx-auto px-3.5 pt-3.5 space-y-3.5">
 
       <!-- TAB 1: HOME VIEW (#homeTabView) — Active & Finished Tournaments Grouped by Game -->
       <section id="homeTabView" class="space-y-3 fade-slide-up">
@@ -1381,7 +1574,7 @@
             </button>
           </div>
 
-          <!-- Live Counters: Active Events (decrements on delete or tournament end) & LIVE NOW (illuminates emerald-green when liveCount > 0) -->
+          <!-- Live Counters: Active Events & LIVE NOW -->
           <div class="relative z-10 grid grid-cols-2 gap-2.5">
             <div id="adminActiveEventsCard" class="p-3 rounded-xl glass-bar-tile border-violet-400/40 flex items-center justify-between transition">
               <div>
@@ -1403,7 +1596,7 @@
             </div>
           </div>
 
-          <!-- Primary Tournament Controls: Create Event (Electric Blue) & Push Event (Vibrant Orange — Exact Same Size Directly Beneath) -->
+          <!-- Primary Tournament Controls: Create Event (Electric Blue) & Push Event (Vibrant Orange) -->
           <div class="relative z-10 space-y-2.5">
             <button type="button" id="adminOpenCreateEventBtn"
               class="arena-press w-full min-h-[60px] p-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:brightness-110 text-white text-left flex items-center justify-between gap-3 shadow-lg shadow-sky-500/25 transition">
@@ -1434,7 +1627,7 @@
             </button>
           </div>
 
-          <!-- Secondary Operations: Cloud DB (Emerald) & Maintenance Mode (Amber Gold) -->
+          <!-- Secondary Operations: Cloud DB & Maintenance Mode -->
           <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <button type="button" id="adminOpenCloudDbBtn"
               class="arena-press p-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:brightness-110 text-white text-left flex items-center justify-between gap-2 shadow-md shadow-emerald-500/25 transition">
@@ -1611,26 +1804,29 @@
       </section>
     </main>
 
-    <!-- FLOATING BOTTOM PILL NAVIGATION (Slot 2 adapts: EVENT for Users, PANEL for Admins) -->
-    <nav id="bottomNav" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-md">
-      <div class="arena-surface rounded-full p-1.5 shadow-2xl border border-white/20 grid grid-cols-4 gap-1">
+    <!-- FLOATING BOTTOM LIQUID-GLASS NAVIGATION DOCK -->
+    <nav id="bottomNav" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-[448px]">
+      <div id="bottomNavDock" class="arena-surface rounded-full p-1.5 shadow-2xl border border-white/20 grid grid-cols-4 gap-1 relative">
+        <!-- Sliding Liquid-Glass Capsule with Optical Magnifier Zoom & Edge Refraction -->
+        <div id="bottomNavLiquidPill" aria-hidden="true"></div>
+
         <button type="button" data-nav="home"
-          class="nav-pill-btn py-2 rounded-full flex flex-col items-center justify-center gap-0.5 text-[10px] font-extrabold tracking-wider text-white nexus-pill-active transition">
+          class="nav-pill-btn py-2 rounded-full flex flex-col items-center justify-center gap-0.5 text-[10px] font-extrabold tracking-wider is-active-nav">
           <i data-lucide="home" class="w-4 h-4"></i>
           <span>HOME</span>
         </button>
         <button type="button" id="navSecondSlotBtn" data-nav="event"
-          class="nav-pill-btn py-2 rounded-full flex flex-col items-center justify-center gap-0.5 text-[10px] font-extrabold tracking-wider text-slate-300 hover:text-white transition">
+          class="nav-pill-btn py-2 rounded-full flex flex-col items-center justify-center gap-0.5 text-[10px] font-extrabold tracking-wider">
           <i id="navSecondSlotIcon" data-lucide="swords" class="w-4 h-4"></i>
           <span id="navSecondSlotLabel">EVENT</span>
         </button>
         <button type="button" data-nav="rank"
-          class="nav-pill-btn py-2 rounded-full flex flex-col items-center justify-center gap-0.5 text-[10px] font-extrabold tracking-wider text-slate-300 hover:text-white transition">
+          class="nav-pill-btn py-2 rounded-full flex flex-col items-center justify-center gap-0.5 text-[10px] font-extrabold tracking-wider">
           <i data-lucide="trophy" class="w-4 h-4"></i>
           <span>RANK</span>
         </button>
         <button type="button" data-nav="profile"
-          class="nav-pill-btn py-2 rounded-full flex flex-col items-center justify-center gap-0.5 text-[10px] font-extrabold tracking-wider text-slate-300 hover:text-white transition">
+          class="nav-pill-btn py-2 rounded-full flex flex-col items-center justify-center gap-0.5 text-[10px] font-extrabold tracking-wider">
           <i data-lucide="user" class="w-4 h-4"></i>
           <span>PROFILE</span>
         </button>
@@ -1642,7 +1838,7 @@
        MODALS & DIALOGS
        ========================================================= -->
 
-  <!-- A. CLEAN ADMIN PASSCODE MODAL (No hint text inside modal) -->
+  <!-- A. CLEAN ADMIN PASSCODE MODAL (#adminPassModal) -->
   <div id="adminPassModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
     <div class="modal-cloud-layer" aria-hidden="true">
       <div class="arena-cloud-orb cloud-crimson"></div>
@@ -1722,8 +1918,8 @@
             <label for="evPointStyleSelect" class="block text-[11px] font-semibold text-slate-200 mb-1">Scoring Table</label>
             <select id="evPointStyleSelect" class="uniform-event-input border">
               <option value="PES">PES (W/D/L/GF/GA)</option>
-              <option value="4v4">4v4 Team (W/D/L/TK/RW/RL)</option>
-              <option value="5v5" selected>5v5 Team (W/D/L/TK/RW/RL)</option>
+              <option value="4v4">4v4 Team (W/D/L/TK/PTS)</option>
+              <option value="5v5" selected>5v5 Team (W/D/L/TK/PTS)</option>
               <option value="FFPP">FFPP (Rank + Kills)</option>
             </select>
           </div>
@@ -1736,12 +1932,13 @@
 
         <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label for="evFormatSelect" class="block text-[11px] font-semibold text-slate-200 mb-1">Squad Size</label>
+            <label for="evFormatSelect" class="block text-[11px] font-semibold text-slate-200 mb-1">Squad Size (Registration)</label>
             <select id="evFormatSelect" class="uniform-event-input border">
               <option value="1">Solo (1 Player)</option>
               <option value="2">Duo (2 Players)</option>
-              <option value="4">4v4 Squad (4 Players)</option>
-              <option value="5" selected>5v5 Roster (5 Players)</option>
+              <option value="3">Trio (3 Players)</option>
+              <option value="4">Squad (4 Players)</option>
+              <option value="5" selected>5-Stack (5 Players)</option>
             </select>
           </div>
 
@@ -1764,13 +1961,24 @@
         </div>
 
         <div>
-          <label for="evStartDateInput" class="block text-[11px] font-semibold text-slate-200 mb-1">Opening Date &amp; Time</label>
-          <input id="evStartDateInput" type="datetime-local" class="uniform-event-input border" />
+          <label for="eventStartAtInput" class="block text-[11px] font-semibold text-slate-200 mb-1">Event Starting Date &amp; Time</label>
+          <input id="eventStartAtInput" type="datetime-local" class="uniform-event-input border" />
         </div>
 
         <div>
-          <label for="evRegCloseInput" class="block text-[11px] font-semibold text-slate-200 mb-1">Registration Closing Date &amp; Time</label>
+          <label for="evRegCloseInput" class="block text-[11px] font-semibold text-slate-200 mb-1">Closing Date &amp; Time</label>
           <input id="evRegCloseInput" type="datetime-local" class="uniform-event-input border" />
+        </div>
+
+        <!-- Admin-Only Paste Game URL -->
+        <div>
+          <label for="evGameUrlInput" class="flex items-center justify-between text-[11px] font-semibold text-slate-200 mb-1">
+            <span>Paste Game URL (Stream / Match Link)</span>
+            <span class="px-1.5 py-0.5 rounded bg-sky-500/20 border border-sky-400/40 text-sky-300 text-[9px] font-black uppercase">Admin Only</span>
+          </label>
+          <input id="evGameUrlInput" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false"
+            placeholder="https://youtube.com/live/... or any website link" class="uniform-event-input border" />
+          <p class="text-[10px] text-slate-300 mt-1">Displays "Watch Live" before start, switches to "Watch Now" once started, and hides when ended.</p>
         </div>
 
         <div>
@@ -1780,13 +1988,13 @@
 
         <div class="p-2.5 rounded-xl glass-bar-tile space-y-1">
           <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold">Tournament Banner <span class="text-sky-300">(Max 1.5 MB)</span></span>
+            <span class="text-[11px] font-bold">Tournament Banner <span class="text-sky-300">(Max 5 MB)</span></span>
             <label for="evBannerFileInput" class="px-2.5 py-1 rounded-lg bg-sky-500 text-slate-950 text-[11px] font-extrabold cursor-pointer hover:bg-sky-400 transition">
               Choose Image
             </label>
             <input id="evBannerFileInput" type="file" accept="image/*" class="hidden" />
           </div>
-          <p id="evBannerUploadStatus" class="text-[10px] text-slate-300">Optional banner compressed to 900×360 JPEG.</p>
+          <p id="evBannerUploadStatus" class="text-[10px] text-slate-300">Optional banner (max 5 MB, tap image on card to view full screen).</p>
         </div>
       </div>
 
@@ -1923,10 +2131,163 @@
         </div>
         <h4 id="payStatusTitle" class="font-esports text-base font-extrabold text-white">Verifying...</h4>
         <p id="payStatusDesc" class="text-xs text-slate-300">Please wait</p>
-        <button type="button" id="retryPaymentBtn"
-          class="hidden px-4 py-2 rounded-xl bg-crimsonRose text-white text-xs font-extrabold">
-          Retry Payment
+        <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+          <button type="button" id="retryPaymentBtn"
+            class="hidden px-4 py-2 rounded-xl bg-crimsonRose text-white text-xs font-extrabold">
+            Retry Payment
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C3. SELF-CONTAINED INTERACTIVE RAZORPAY CHECKOUT GATEWAY SHEET (#razorpayCheckoutSheet z-[115]) -->
+  <div id="razorpayCheckoutSheet" class="hidden fixed inset-0 z-[115] bg-slate-950/80 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div style="color-scheme: light;" class="w-full max-w-[420px] bg-white text-slate-900 rounded-t-3xl sm:rounded-2xl shadow-2xl border border-slate-200 overflow-hidden fade-slide-up">
+      <!-- Razorpay Branded Header -->
+      <div class="bg-gradient-to-r from-[#0D2366] via-[#13328E] to-[#1D4ED8] text-white px-4 py-3.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-[#3395FF] flex items-center justify-center font-esports font-black text-base text-white shadow">
+            R
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="font-esports text-xs font-extrabold tracking-wider text-white">NEXUS ARENA</span>
+              <span class="px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[8px] font-black uppercase tracking-wider">TEST MODE</span>
+            </div>
+            <div id="rzpSheetSubtitle" class="text-[11px] text-blue-100 truncate">Tournament Entry Fee</div>
+          </div>
+        </div>
+        <button type="button" id="cancelSheetPayBtn"
+          class="p-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white transition" aria-label="Close Checkout">
+          <i data-lucide="x" class="w-4 h-4"></i>
         </button>
+      </div>
+
+      <!-- Order Summary & Key Bar -->
+      <div class="bg-slate-50 border-b border-slate-200 px-4 py-2.5 flex items-center justify-between gap-2 text-xs">
+        <div class="min-w-0">
+          <div id="rzpSheetPayerInfo" class="font-bold text-slate-800 truncate">+91 9876543210 • player@nexusarena.gg</div>
+          <div class="text-[10px] font-mono text-slate-500">Key: rzp_test_U58EDnzsyGqw6z</div>
+        </div>
+        <div class="text-right shrink-0">
+          <div class="text-[9px] font-bold uppercase text-slate-500">Payable</div>
+          <div id="rzpSheetAmountTop" class="font-esports text-base font-black text-[#0D2366]">₹99</div>
+        </div>
+      </div>
+
+      <!-- Payment Method Switcher Tabs -->
+      <div class="grid grid-cols-3 border-b border-slate-200 bg-white text-[11px] font-extrabold">
+        <button type="button" data-rzp-method="upi"
+          class="rzp-method-tab py-2.5 border-b-2 border-[#3395FF] text-[#0D2366] bg-blue-50/60 transition">
+          UPI / QR
+        </button>
+        <button type="button" data-rzp-method="card"
+          class="rzp-method-tab py-2.5 border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition">
+          Cards
+        </button>
+        <button type="button" data-rzp-method="netbanking"
+          class="rzp-method-tab py-2.5 border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition">
+          Netbanking
+        </button>
+      </div>
+
+      <!-- Interactive Payment Body -->
+      <div class="p-4 space-y-3 bg-white">
+        <!-- 1. UPI / QR PANEL -->
+        <div id="rzpPanelUpi" class="space-y-3">
+          <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="space-y-1">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Instant UPI App</div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" data-rzp-upi-app="GPay" class="rzp-upi-app-btn px-2.5 py-1.5 rounded-lg border border-[#3395FF] bg-blue-50 text-[#0D2366] text-[11px] font-extrabold">GPay</button>
+                <button type="button" data-rzp-upi-app="PhonePe" class="rzp-upi-app-btn px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 text-[11px] font-bold">PhonePe</button>
+                <button type="button" data-rzp-upi-app="Paytm" class="rzp-upi-app-btn px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 text-[11px] font-bold">Paytm</button>
+                <button type="button" data-rzp-upi-app="BHIM" class="rzp-upi-app-btn px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 text-[11px] font-bold">BHIM</button>
+              </div>
+            </div>
+            <div class="w-20 h-20 rounded-xl bg-white border-2 border-slate-800 p-1.5 flex flex-col items-center justify-center shrink-0">
+              <div class="w-full h-full grid grid-cols-3 gap-0.5">
+                <span class="bg-slate-900 rounded-[1px]"></span>
+                <span class="bg-white"></span>
+                <span class="bg-slate-900 rounded-[1px]"></span>
+                <span class="bg-white"></span>
+                <span class="bg-[#3395FF] rounded-[1px]"></span>
+                <span class="bg-white"></span>
+                <span class="bg-slate-900 rounded-[1px]"></span>
+                <span class="bg-slate-900 rounded-[1px]"></span>
+                <span class="bg-slate-900 rounded-[1px]"></span>
+              </div>
+              <span class="text-[8px] font-black uppercase text-slate-700 mt-0.5">UPI QR</span>
+            </div>
+          </div>
+
+          <div>
+            <label for="rzpUpiIdInput" class="block text-[11px] font-bold text-slate-700 mb-1">Or Enter UPI ID</label>
+            <input id="rzpUpiIdInput" type="text" value="player@okaxis" placeholder="username@okaxis"
+              style="background:#F8FAFC !important;color:#0F172A !important;border:1.5px solid #CBD5E1 !important;"
+              class="w-full h-10 px-3 rounded-xl text-xs font-semibold" />
+          </div>
+        </div>
+
+        <!-- 2. CARDS PANEL -->
+        <div id="rzpPanelCard" class="hidden space-y-2.5">
+          <div>
+            <label for="rzpCardNumberInput" class="block text-[11px] font-bold text-slate-700 mb-1">Card Number</label>
+            <input id="rzpCardNumberInput" type="text" value="4111 1111 1111 1111" maxlength="19"
+              style="background:#F8FAFC !important;color:#0F172A !important;border:1.5px solid #CBD5E1 !important;"
+              class="w-full h-10 px-3 rounded-xl text-xs font-mono font-bold" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="rzpCardExpiryInput" class="block text-[11px] font-bold text-slate-700 mb-1">Expiry (MM/YY)</label>
+              <input id="rzpCardExpiryInput" type="text" value="12/29" maxlength="5"
+                style="background:#F8FAFC !important;color:#0F172A !important;border:1.5px solid #CBD5E1 !important;"
+                class="w-full h-10 px-3 rounded-xl text-xs font-mono font-bold" />
+            </div>
+            <div>
+              <label for="rzpCardCvvInput" class="block text-[11px] font-bold text-slate-700 mb-1">CVV</label>
+              <input id="rzpCardCvvInput" type="password" value="123" maxlength="4"
+                style="background:#F8FAFC !important;color:#0F172A !important;border:1.5px solid #CBD5E1 !important;"
+                class="w-full h-10 px-3 rounded-xl text-xs font-mono font-bold" />
+            </div>
+          </div>
+          <div>
+            <label for="rzpCardHolderInput" class="block text-[11px] font-bold text-slate-700 mb-1">Cardholder Name</label>
+            <input id="rzpCardHolderInput" type="text" value="ARENA PLAYER"
+              style="background:#F8FAFC !important;color:#0F172A !important;border:1.5px solid #CBD5E1 !important;"
+              class="w-full h-10 px-3 rounded-xl text-xs font-bold" />
+          </div>
+        </div>
+
+        <!-- 3. NETBANKING PANEL -->
+        <div id="rzpPanelNetbanking" class="hidden space-y-2">
+          <div class="text-[11px] font-bold text-slate-700">Select Bank</div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-rzp-bank="SBI" class="rzp-bank-btn p-2.5 rounded-xl border border-[#3395FF] bg-blue-50 text-[#0D2366] text-xs font-extrabold text-left">State Bank of India</button>
+            <button type="button" data-rzp-bank="HDFC" class="rzp-bank-btn p-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-bold text-left">HDFC Bank</button>
+            <button type="button" data-rzp-bank="ICICI" class="rzp-bank-btn p-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-bold text-left">ICICI Bank</button>
+            <button type="button" data-rzp-bank="AXIS" class="rzp-bank-btn p-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-bold text-left">Axis Bank</button>
+          </div>
+        </div>
+
+        <!-- Inline Verifying State -->
+        <div id="rzpSheetVerifyingBox" class="hidden p-3 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center gap-2 text-xs font-extrabold text-[#0D2366]">
+          <i data-lucide="loader-2" class="w-4 h-4 animate-spin text-[#3395FF]"></i>
+          <span>Verifying Payment with Razorpay...</span>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="pt-1 space-y-2">
+          <button type="button" id="confirmSheetPayBtn"
+            class="arena-press w-full py-3 rounded-xl bg-[#3395FF] hover:bg-[#1D7FF0] text-white text-xs font-extrabold tracking-wider shadow-lg shadow-blue-500/30 transition">
+            Pay ₹99
+          </button>
+          <div class="flex items-center justify-center gap-1.5 text-[10px] font-semibold text-slate-400">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600"></i>
+            <span>Secured by Razorpay Standard Checkout</span>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -1948,7 +2309,7 @@
     </div>
   </div>
 
-  <!-- E. UNIFIED PLAYER SETTINGS MODAL (z-[80] Top-Layer with Self-Contained Delegation) -->
+  <!-- E. UNIFIED PLAYER SETTINGS MODAL (#settingsModal z-[80]) -->
   <div id="settingsModal" class="hidden fixed inset-0 z-[80] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-3.5 overflow-y-auto">
     <div class="modal-cloud-layer" aria-hidden="true">
       <div class="arena-cloud-orb cloud-crimson"></div>
@@ -1969,7 +2330,7 @@
 
       <!-- Single Unified Vertical Column List -->
       <div id="settingsProfilePanel" class="relative z-10 space-y-2.5">
-        <!-- 1. Edit Profile Row (Opens Dedicated #editProfileModal z-[90]) -->
+        <!-- 1. Edit Profile Row -->
         <button type="button" id="settingsEditProfileBtn" data-settings-action="edit-profile"
           class="w-full p-3 rounded-xl glass-bar-tile border-white/20 hover:border-rose-400/55 flex items-center justify-between text-left transition">
           <div class="flex items-center gap-2.5">
@@ -1984,7 +2345,7 @@
           <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300"></i>
         </button>
 
-        <!-- 2. Theme Row (Toggles #settingsThemePanel) -->
+        <!-- 2. Theme Row -->
         <button type="button" id="settingsThemeToggleBtn" data-settings-action="toggle-theme"
           class="w-full p-3 rounded-xl glass-bar-tile border-white/20 hover:border-violet-400/55 flex items-center justify-between text-left transition">
           <div class="flex items-center gap-2.5">
@@ -2063,7 +2424,7 @@
           </div>
         </div>
 
-        <!-- 3. Badges Row (Toggles #settingsBadgesPanel) -->
+        <!-- 3. Badges Row -->
         <button type="button" id="settingsBadgesToggleBtn" data-settings-action="toggle-badges"
           class="w-full p-3 rounded-xl glass-bar-tile border-white/20 hover:border-champGold/55 flex items-center justify-between text-left transition">
           <div class="flex items-center gap-2.5">
@@ -2162,7 +2523,7 @@
             class="w-full px-3.5 py-2 rounded-xl border text-xs"></textarea>
         </div>
 
-        <!-- Back Cover Photo (< 1.5 MB -> Canvas 900x360 JPEG) -->
+        <!-- Back Cover Photo -->
         <div class="p-2.5 rounded-xl glass-bar-tile space-y-1">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-bold">Back Cover Photo <span class="text-champGold">(Max 1.5 MB)</span></span>
@@ -2215,7 +2576,7 @@
     </div>
   </div>
 
-  <!-- F. SUPABASE CLOUD DB MODAL -->
+  <!-- F. SUPABASE CLOUD DB MODAL (#cloudDbModal) -->
   <div id="cloudDbModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-3.5 overflow-y-auto">
     <div class="modal-cloud-layer" aria-hidden="true">
       <div class="arena-cloud-orb cloud-crimson"></div>
@@ -2264,7 +2625,53 @@
     </div>
   </div>
 
-  <!-- G. HIGH-VISIBILITY CONFIRMATION / DIALOG MODAL -->
+  <!-- G. FULL-SCREEN IMAGE LIGHTBOX MODAL (#imageLightboxModal z-[100]) -->
+  <div id="imageLightboxModal" class="hidden fixed inset-0 z-[100] bg-slate-950/92 backdrop-blur-lg flex items-center justify-center p-3.5 sm:p-6">
+    <div class="relative w-full max-w-2xl flex flex-col items-center gap-3">
+      <div class="w-full flex items-center justify-between gap-2 px-1">
+        <span id="imageLightboxCaption" class="font-esports text-sm font-extrabold text-white truncate">Tournament Banner</span>
+        <button type="button" id="closeImageLightboxBtn"
+          class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-extrabold inline-flex items-center gap-1.5 transition shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
+          <span>Close</span>
+        </button>
+      </div>
+      <div class="w-full rounded-2xl overflow-hidden border border-white/25 bg-obsidian shadow-2xl">
+        <img id="imageLightboxImg" src="" alt="Full Tournament Banner" class="w-full max-h-[78vh] object-contain mx-auto block" />
+      </div>
+    </div>
+  </div>
+
+  <!-- G2. IN-APP LIVE STREAM PLAYER MODAL (#streamPlayerModal z-[102]) -->
+  <div id="streamPlayerModal" class="hidden fixed inset-0 z-[102] bg-slate-950/92 backdrop-blur-lg flex items-center justify-center p-3.5 sm:p-6">
+    <div class="arena-surface arena-cloud-card w-full max-w-2xl p-3.5 sm:p-4 space-y-3 border border-rose-400/45 shadow-2xl relative z-10">
+      <div class="relative z-10 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="px-2 py-0.5 rounded-md bg-crimsonRose text-white text-[9px] font-black uppercase tracking-wider inline-flex items-center gap-1 shrink-0">
+            <span class="w-1.5 h-1.5 rounded-full bg-white live-dot"></span>
+            LIVE
+          </span>
+          <span id="streamPlayerTitle" class="font-esports text-xs sm:text-sm font-extrabold text-white truncate">Live Match Stream</span>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <a id="streamExternalLinkBtn" href="#" target="_blank" rel="noopener noreferrer"
+            class="px-2.5 py-1.5 rounded-xl bg-sky-500/25 hover:bg-sky-500/35 border border-sky-400/50 text-sky-200 text-[11px] font-extrabold inline-flex items-center gap-1 transition">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            <span>Open External</span>
+          </a>
+          <button type="button" id="closeStreamPlayerBtn"
+            class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-[11px] font-extrabold inline-flex items-center gap-1 transition">
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+            <span>Close</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="streamPlayerViewport" class="relative z-10 w-full aspect-video rounded-2xl overflow-hidden border border-white/20 bg-black shadow-xl"></div>
+    </div>
+  </div>
+
+  <!-- H. HIGH-VISIBILITY CONFIRMATION / DIALOG MODAL (#customDialogModal z-[105]) -->
   <div id="customDialogModal" class="hidden fixed inset-0 z-[105] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
     <div class="arena-surface arena-cloud-card w-full max-w-xs p-5 space-y-4 border-2 border-white/25 shadow-2xl">
       <div class="relative z-10 space-y-3">
@@ -2296,14 +2703,15 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'nexus_arena_state_v20';
+      const STORAGE_KEY = 'nexus_arena_state_v25';
       const RAZORPAY_KEY_ID = 'rzp_test_U58EDnzsyGqw6z';
       const ADMIN_PASSCODES = ['admin123', 'nexusadmin'];
-      const MAX_IMAGE_BYTES = 1572864; // 1.5 MB for profile & tournament cover
+      const MAX_IMAGE_BYTES = 1572864; // 1.5 MB for profile avatar & cover
+      const MAX_EVENT_BANNER_BYTES = 5242880; // 5 MB for tournament cover banner
       const MAX_UPCOMING_BANNER_BYTES = 5242880; // 5 MB for Push Event upcoming banner
       const SUPABASE_MEDIA_BUCKET = 'nexus-media';
 
-      // FFPP Placement Points Matrix (1st..12th) — directly replaces old placement pts on selection
+      // FFPP Placement Points Matrix (1st..12th)
       const FFPP_PLACEMENT_POINTS = {
         1: 12, 2: 9, 3: 8, 4: 7, 5: 6, 6: 5,
         7: 4, 8: 3, 9: 2, 10: 1, 11: 0, 12: 0
@@ -2411,8 +2819,10 @@
       let pendingUpcomingBannerDataUrl = null;
       let activeRegisterEventId = null;
       let pendingRegistrationDraft = null;
+      let navEdgeClearTimer = null;
+      let navSpreadRafId = null;
 
-      // Track One-Time 5-Second Hero Banners Per Tab (Never Reappears Once Seen)
+      // Track One-Time 5-Second Hero Banners Per Tab
       const seenHeroBanners = {
         home: false,
         events: false,
@@ -2461,6 +2871,65 @@
         return String(phone || '').replace(/[^\d+]/g, '').trim();
       }
 
+      function normalizeIndianMobile10(phone) {
+        const digits = String(phone || '').replace(/\D/g, '');
+        if (digits.length >= 10) {
+          const last10 = digits.slice(-10);
+          if (/^[6-9]\d{9}$/.test(last10)) return last10;
+        }
+        return '9876543210';
+      }
+
+      function normalizeSafeHttpUrl(raw) {
+        let val = String(raw || '').trim();
+        if (!val) return '';
+        val = val.replace(/\s+/g, '');
+        if (/^(javascript|data|vbscript):/i.test(val)) return '';
+        if (val.startsWith('//')) return 'https:' + val;
+        if (/^[a-z][a-z0-9+.-]*:\/\//i.test(val)) return val;
+        if (/^(localhost|127\.0\.0\.1|\d{1,3}(?:\.\d{1,3}){3})(:\d+)?(\/.*)?$/i.test(val)) {
+          return 'http://' + val;
+        }
+        return 'https://' + val.replace(/^\/+/, '');
+      }
+
+      function openExternalWatchLink(rawUrl) {
+        const safeUrl = normalizeSafeHttpUrl(rawUrl);
+        if (!safeUrl) {
+          showToast('Please paste a valid link for this match.', true);
+          return false;
+        }
+
+        const isCustomAppScheme = !/^https?:\/\//i.test(safeUrl);
+        if (isCustomAppScheme) {
+          try {
+            window.location.href = safeUrl;
+          } catch (_) {}
+          return true;
+        }
+
+        // If inside a sandboxed preview iframe that restricts target="_blank" popups, navigate top/current frame as fallback
+        try {
+          if (window.self !== window.top) {
+            setTimeout(() => {
+              try {
+                if (document.visibilityState === 'visible' && window.top) {
+                  window.top.location.href = safeUrl;
+                }
+              } catch (_) {
+                try {
+                  if (document.visibilityState === 'visible') {
+                    window.location.assign(safeUrl);
+                  }
+                } catch (__) {}
+              }
+            }, 350);
+          }
+        } catch (_) {}
+
+        return true;
+      }
+
       function showToast(msg, isError = false) {
         const el = $('toastBanner');
         if (!el) return;
@@ -2474,6 +2943,781 @@
         clearTimeout(el._timer);
         el._timer = setTimeout(() => el.classList.add('hidden'), 2800);
       }
+
+      /* ---------------------------------------------------------
+         GLOBAL AUTHENTICATION HANDLERS (IMMEDIATELY AVAILABLE)
+         --------------------------------------------------------- */
+      function setAuthError(msg) {
+        const box = $('authErrorBox');
+        if (!box) return;
+        if (!msg) {
+          box.classList.add('hidden');
+          box.textContent = '';
+        } else {
+          box.textContent = msg;
+          box.classList.remove('hidden');
+        }
+      }
+
+      function validateSignUpPassword(pw) {
+        return {
+          len: pw.length >= 8,
+          upper: /[A-Z]/.test(pw),
+          num: /[0-9]/.test(pw),
+          spec: /[^A-Za-z0-9]/.test(pw)
+        };
+      }
+
+      window.validateLiveDuplicates = function () {
+        const username = ($('regUsername')?.value || '').trim().toLowerCase();
+        const email = ($('regEmail')?.value || '').trim().toLowerCase();
+        const phone = normalizePhone($('regPhone')?.value || '');
+
+        const uTaken =
+          username.length > 0 &&
+          state.users.some((u) => (u.username || '').trim().toLowerCase() === username);
+        const eTaken =
+          email.length > 0 &&
+          state.users.some((u) => (u.email || '').trim().toLowerCase() === email);
+        const pTaken =
+          phone.length >= 6 &&
+          state.users.some((u) => normalizePhone(u.phone) === phone);
+
+        const uMsg = $('dupUsernameMsg');
+        const eMsg = $('dupEmailMsg');
+        const pMsg = $('dupPhoneMsg');
+
+        if (uMsg) uMsg.classList.toggle('hidden', !uTaken);
+        if (eMsg) eMsg.classList.toggle('hidden', !eTaken);
+        if (pMsg) pMsg.classList.toggle('hidden', !pTaken);
+
+        return { uTaken, eTaken, pTaken };
+      };
+
+      window.switchAuthTab = function (tab) {
+        setAuthError('');
+        const signInBtn = $('authTabSignIn');
+        const signUpBtn = $('authTabSignUp');
+        const signInPanel = $('signInPanel');
+        const signUpPanel = $('signUpPanel');
+        const isNatural = state.theme === 'natural';
+        const isAesthetic = state.theme === 'aesthetic';
+        const isEsports = state.theme === 'esports';
+
+        const activeAuthTabClass = isNatural
+          ? 'py-2.5 rounded-xl text-xs font-extrabold tracking-wide bg-slate-900 text-white nexus-pill-active transition'
+          : isAesthetic
+          ? 'py-2.5 rounded-xl text-xs font-extrabold tracking-wide text-[#1B1716] nexus-pill-active transition'
+          : isEsports
+          ? 'py-2.5 rounded-xl text-xs font-extrabold tracking-wide text-[#04101E] nexus-pill-active transition'
+          : 'py-2.5 rounded-xl text-xs font-extrabold tracking-wide text-white nexus-pill-active transition';
+
+        const inactiveAuthTabClass = isNatural
+          ? 'py-2.5 rounded-xl text-xs font-extrabold tracking-wide text-slate-600 hover:text-slate-950 transition'
+          : isAesthetic
+          ? 'py-2.5 rounded-xl text-xs font-extrabold tracking-wide text-[#D8C7BE] hover:text-[#F7EFEA] transition'
+          : isEsports
+          ? 'py-2.5 rounded-xl text-xs font-extrabold tracking-wide text-sky-200 hover:text-white transition'
+          : 'py-2.5 rounded-xl text-xs font-extrabold tracking-wide text-slate-300 hover:text-white transition';
+
+        if (tab === 'signup') {
+          if (signUpBtn) signUpBtn.className = activeAuthTabClass;
+          if (signInBtn) signInBtn.className = inactiveAuthTabClass;
+          if (signUpPanel) signUpPanel.classList.remove('hidden');
+          if (signInPanel) signInPanel.classList.add('hidden');
+          window.validateLiveDuplicates();
+        } else {
+          if (signInBtn) signInBtn.className = activeAuthTabClass;
+          if (signUpBtn) signUpBtn.className = inactiveAuthTabClass;
+          if (signInPanel) signInPanel.classList.remove('hidden');
+          if (signUpPanel) signUpPanel.classList.add('hidden');
+        }
+        refreshIcons();
+      };
+
+      window.togglePasswordVisibility = function (inputId, btn) {
+        const inp = $(inputId);
+        if (!inp) return;
+        const isPw = inp.type === 'password';
+        inp.type = isPw ? 'text' : 'password';
+        if (btn) {
+          btn.innerHTML = `<i data-lucide="${isPw ? 'eye-off' : 'eye'}" class="w-3.5 h-3.5"></i>`;
+          refreshIcons();
+        }
+      };
+
+      window.updatePasswordRuleChecklist = function () {
+        const inp = $('regPassword');
+        if (!inp) return;
+        const pw = inp.value || '';
+        const r = validateSignUpPassword(pw);
+        const setRule = (id, ok, text) => {
+          const el = $(id);
+          if (!el) return;
+          el.className = `flex items-center gap-1 ${ok ? 'text-emerald-300 font-bold' : 'text-slate-300'}`;
+          el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${ok ? 'bg-emeraldPulse' : 'bg-slate-400'} inline-block"></span> ${text}`;
+        };
+        setRule('ruleLen', r.len, '8+ characters');
+        setRule('ruleUpper', r.upper, '1 uppercase');
+        setRule('ruleNum', r.num, '1 number');
+        setRule('ruleSpec', r.spec, '1 symbol');
+      };
+
+      window.openAdminModal = function () {
+        const inp = $('adminPassInput');
+        const errEl = $('adminPassError');
+        const modal = $('adminPassModal');
+        if (inp) inp.value = '';
+        if (errEl) {
+          errEl.textContent = '';
+          errEl.classList.add('hidden');
+        }
+        if (modal) {
+          modal.classList.remove('hidden');
+          setTimeout(() => inp && inp.focus(), 50);
+        }
+      };
+
+      window.closeAdminModal = function () {
+        const modal = $('adminPassModal');
+        if (modal) modal.classList.add('hidden');
+      };
+
+      window.verifyAdminPasscode = function () {
+        const code = ($('adminPassInput')?.value || '').trim();
+        const errEl = $('adminPassError');
+        if (ADMIN_PASSCODES.includes(code)) {
+          if (errEl) {
+            errEl.textContent = '';
+            errEl.classList.add('hidden');
+          }
+          window.closeAdminModal();
+          isAdmin = true;
+          currentUser = null;
+          resetSessionNavigationState('home');
+          resetOneTimeHeroBanners();
+          renderApp();
+          showOneTimeHeroBanner('home', 'homeHeroBanner');
+          showToast('Admin Command Deck Unlocked');
+        } else {
+          if (errEl) {
+            errEl.textContent = 'Invalid admin passcode.';
+            errEl.classList.remove('hidden');
+          }
+          showToast('Incorrect Admin passcode', true);
+        }
+      };
+
+      window.handleSignIn = function () {
+        setAuthError('');
+        const idRaw = ($('loginIdentifier')?.value || '').trim();
+        const pwRaw = $('loginPassword')?.value || '';
+
+        if (!idRaw) {
+          setAuthError('Please enter your username, Gmail/email, or phone number.');
+          return;
+        }
+
+        if (idRaw.toLowerCase() === 'admin') {
+          if (ADMIN_PASSCODES.includes(pwRaw)) {
+            isAdmin = true;
+            currentUser = null;
+            resetSessionNavigationState('home');
+            resetOneTimeHeroBanners();
+            renderApp();
+            showOneTimeHeroBanner('home', 'homeHeroBanner');
+            showToast('Admin Command Deck Unlocked');
+            return;
+          }
+          setAuthError('Enter Admin passcode to unlock Admin Command Deck.');
+          return;
+        }
+
+        const normId = idRaw.toLowerCase();
+        const normPhone = normalizePhone(idRaw);
+
+        const user = state.users.find(
+          (u) =>
+            (u.username || '').toLowerCase() === normId ||
+            (u.email && u.email.toLowerCase() === normId) ||
+            (normPhone.length >= 6 && normalizePhone(u.phone) === normPhone)
+        );
+
+        if (!user) {
+          setAuthError('Account not found. Switch to "Create Account" to register.');
+          return;
+        }
+
+        if (user.password !== pwRaw) {
+          setAuthError('Incorrect password. Please try again.');
+          return;
+        }
+
+        currentUser = user;
+        isAdmin = false;
+        resetSessionNavigationState('home');
+        resetOneTimeHeroBanners();
+        renderApp();
+        showOneTimeHeroBanner('home', 'homeHeroBanner');
+        showToast(`Welcome back, ${user.displayName || user.username}!`);
+      };
+
+      window.handleSignUp = function () {
+        setAuthError('');
+        const fullName = ($('regFullName')?.value || '').trim();
+        const username = ($('regUsername')?.value || '').trim();
+        const email = ($('regEmail')?.value || '').trim().toLowerCase();
+        const phoneRaw = ($('regPhone')?.value || '').trim();
+        const phoneNorm = normalizePhone(phoneRaw);
+        const password = $('regPassword')?.value || '';
+
+        const dups = window.validateLiveDuplicates();
+
+        if (username.length < 5) {
+          setAuthError('Username must be at least 5 characters.');
+          return;
+        }
+        if (dups.uTaken) {
+          setAuthError('Username already taken.');
+          return;
+        }
+        if (!email || !email.includes('@')) {
+          setAuthError('Please enter a valid Gmail / email address.');
+          return;
+        }
+        if (dups.eTaken) {
+          setAuthError('Gmail / Email already taken.');
+          return;
+        }
+        if (phoneNorm.length < 7) {
+          setAuthError('Please enter a valid phone number.');
+          return;
+        }
+        if (dups.pTaken) {
+          setAuthError('Phone number already exists.');
+          return;
+        }
+
+        const rules = validateSignUpPassword(password);
+        if (!rules.len || !rules.upper || !rules.num || !rules.spec) {
+          setAuthError('Password must meet all 4 security requirements.');
+          return;
+        }
+
+        const newUser = {
+          id: 'usr_' + Date.now(),
+          username,
+          displayName: fullName || username,
+          email,
+          phone: phoneRaw,
+          password,
+          bio: '',
+          avatarUrl: '',
+          coverUrl: '',
+          unlockedBadges: [],
+          equippedBadge: null,
+          achievements: [],
+          playerRecords: []
+        };
+
+        state.users.push(newUser);
+        currentUser = newUser;
+        isAdmin = false;
+        resetSessionNavigationState('home');
+        upsertUserCloud(newUser);
+        resetOneTimeHeroBanners();
+        renderApp();
+        showOneTimeHeroBanner('home', 'homeHeroBanner');
+        showToast('Account created! Welcome to NEXUS ARENA.');
+      };
+
+      window.handleSocialLogin = function (provider) {
+        const handle = provider === 'Google' ? 'google_pro' : 'apple_pro';
+        let user = state.users.find((u) => u.username === handle);
+        if (!user) {
+          user = {
+            id: 'usr_' + provider.toLowerCase() + '_' + Date.now(),
+            username: handle,
+            displayName: `${provider} Competitor`,
+            email: `${handle}@gmail.com`,
+            phone: '',
+            password: '',
+            bio: '',
+            avatarUrl: '',
+            coverUrl: '',
+            unlockedBadges: [],
+            equippedBadge: null,
+            achievements: [],
+            playerRecords: []
+          };
+          state.users.push(user);
+          upsertUserCloud(user);
+        }
+        currentUser = user;
+        isAdmin = false;
+        resetSessionNavigationState('home');
+        resetOneTimeHeroBanners();
+        renderApp();
+        showOneTimeHeroBanner('home', 'homeHeroBanner');
+        showToast(`Signed in with ${provider}`);
+      };
+
+      /* ---------------------------------------------------------
+         ROCK-STEADY LIQUID-GLASS NAVIGATION PILL ENGINE
+         --------------------------------------------------------- */
+      function applyTabMagnifierOverlap(dock, buttons, pillLeftPx, pillWidth, isMoving) {
+        const dockRect = dock.getBoundingClientRect();
+        const pillRightPx = pillLeftPx + pillWidth;
+
+        buttons.forEach((btn) => {
+          const bRect = btn.getBoundingClientRect();
+          const btnLeft = bRect.left - dockRect.left;
+          const btnRight = btnLeft + bRect.width;
+
+          const overlapPx = Math.max(0, Math.min(pillRightPx, btnRight) - Math.max(pillLeftPx, btnLeft));
+          const overlapRatio = bRect.width > 0 ? Math.min(1, overlapPx / bRect.width) : 0;
+          const zoom = overlapRatio > 0 ? Number((0.5 - 0.5 * Math.cos(Math.PI * overlapRatio)).toFixed(3)) : 0;
+
+          btn.style.setProperty('--tab-zoom', String(zoom));
+          btn.classList.toggle('is-evolving-nav', zoom > 0.34);
+          btn.classList.toggle('is-edge-refracted', isMoving && zoom > 0.14 && zoom < 0.92);
+        });
+      }
+
+      function trackPillGlideMagnifierWave(durationMs = 285) {
+        const dock = $('bottomNavDock');
+        const pill = $('bottomNavLiquidPill');
+        if (!dock || !pill) return;
+
+        cancelAnimationFrame(navSpreadRafId);
+        const startTime = performance.now();
+
+        const step = (now) => {
+          const elapsed = now - startTime;
+          const t = Math.min(1, elapsed / durationMs);
+          const dockRect = dock.getBoundingClientRect();
+          const pillRect = pill.getBoundingClientRect();
+          const buttons = Array.from(dock.querySelectorAll('.nav-pill-btn'));
+
+          if (dockRect.width > 0 && pillRect.width > 0 && buttons.length > 0) {
+            const pillLeft = pillRect.left - dockRect.left;
+            applyTabMagnifierOverlap(dock, buttons, pillLeft, pillRect.width, t < 0.96);
+          }
+
+          if (t < 1) {
+            navSpreadRafId = requestAnimationFrame(step);
+          } else {
+            buttons.forEach((btn) => {
+              const isActive = btn.getAttribute('data-nav') === uiState.activeNav;
+              btn.style.setProperty('--tab-zoom', isActive ? '1' : '0');
+              btn.classList.toggle('is-evolving-nav', isActive);
+              btn.classList.remove('is-edge-refracted');
+            });
+          }
+        };
+
+        navSpreadRafId = requestAnimationFrame(step);
+      }
+
+      function positionBottomNavLiquidPill({ customCenterX = null, isDragging = false, hoverIndex = -1, isCrossing = false } = {}) {
+        const dock = $('bottomNavDock');
+        const pill = $('bottomNavLiquidPill');
+        if (!dock || !pill) return;
+
+        const buttons = Array.from(dock.querySelectorAll('.nav-pill-btn'));
+        if (buttons.length === 0) return;
+
+        const dockRect = dock.getBoundingClientRect();
+        if (dockRect.width <= 0) return;
+
+        let activeIndex = buttons.findIndex((b) => b.getAttribute('data-nav') === uiState.activeNav);
+        if (activeIndex < 0) activeIndex = 0;
+
+        const focusIndex = hoverIndex >= 0 ? hoverIndex : activeIndex;
+        const targetBtn = buttons[focusIndex] || buttons[0];
+        const btnRect = targetBtn.getBoundingClientRect();
+
+        const pillWidth = btnRect.width;
+        let leftPx = btnRect.left - dockRect.left;
+
+        if (typeof customCenterX === 'number') {
+          const minLeft = 6;
+          const maxLeft = Math.max(minLeft, dockRect.width - pillWidth - 6);
+          leftPx = Math.max(minLeft, Math.min(maxLeft, customCenterX - pillWidth / 2));
+        }
+
+        const scaleX = isDragging ? 1.03 : 1;
+
+        pill.classList.toggle('is-dragging', isDragging);
+        pill.classList.toggle('is-crossing', isCrossing || isDragging);
+        pill.style.width = `${pillWidth}px`;
+        pill.style.transform = `translate3d(${leftPx}px, 0, 0) scaleX(${scaleX})`;
+
+        buttons.forEach((btn, idx) => {
+          const isCurrent = idx === focusIndex;
+          btn.classList.toggle('is-active-nav', isCurrent);
+          if (!isDragging && !isCrossing) {
+            btn.style.setProperty('--tab-zoom', isCurrent ? '1' : '0');
+            btn.classList.toggle('is-evolving-nav', isCurrent);
+            btn.classList.remove('is-edge-refracted');
+          }
+        });
+
+        if (isDragging) {
+          cancelAnimationFrame(navSpreadRafId);
+          applyTabMagnifierOverlap(dock, buttons, leftPx, pillWidth, true);
+        }
+      }
+
+      function pulseBottomNavEdgeRefraction() {
+        clearTimeout(navEdgeClearTimer);
+        positionBottomNavLiquidPill({ isCrossing: true });
+        trackPillGlideMagnifierWave(285);
+        navEdgeClearTimer = setTimeout(() => {
+          positionBottomNavLiquidPill({ isCrossing: false });
+        }, 285);
+      }
+
+      function resetCurrentTabToRootAndScrollTop(navKey) {
+        if (navKey === 'home') {
+          uiState.homeMatchFilter = 'active';
+          uiState.homeSelectedGame = null;
+          uiState.homeViewingEventId = null;
+        } else if (navKey === 'rank') {
+          uiState.rankSubTab = 'podium';
+          uiState.podiumSelectedGame = null;
+          uiState.podiumSelectedEventId = null;
+          uiState.mvpStatusTab = 'ongoing';
+          uiState.mvpSelectedGame = null;
+          uiState.mvpSelectedEventId = null;
+        } else if (navKey === 'profile') {
+          uiState.recordsOpen = false;
+          uiState.recordsSelectedGame = null;
+        }
+
+        renderApp();
+        pulseBottomNavEdgeRefraction();
+        try {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (_) {
+          window.scrollTo(0, 0);
+        }
+      }
+
+      function activateBottomNavTab(targetNav, { isSameTabTap = false } = {}) {
+        if (!targetNav) return;
+
+        if (isSameTabTap || targetNav === uiState.activeNav) {
+          resetCurrentTabToRootAndScrollTop(targetNav);
+          return;
+        }
+
+        uiState.activeNav = targetNav;
+        renderApp();
+        pulseBottomNavEdgeRefraction();
+
+        if (uiState.activeNav === 'home') showOneTimeHeroBanner('home', 'homeHeroBanner');
+        if (uiState.activeNav === 'event') showOneTimeHeroBanner('events', 'eventHeroBanner');
+        if (uiState.activeNav === 'rank') showOneTimeHeroBanner('rank', 'rankHeroBanner');
+
+        try {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (_) {
+          window.scrollTo(0, 0);
+        }
+      }
+
+      function bindLiquidBottomNavInteractions() {
+        const dock = $('bottomNavDock');
+        if (!dock || dock.dataset.liquidBound === '1') return;
+        dock.dataset.liquidBound = '1';
+
+        let pointerActive = false;
+        let isDraggingPill = false;
+        let startX = 0;
+        let startY = 0;
+        let startNav = null;
+        let lastHoverIndex = -1;
+        let holdTimer = null;
+
+        const getIndexFromClientX = (clientX) => {
+          const buttons = Array.from(dock.querySelectorAll('.nav-pill-btn'));
+          const dockRect = dock.getBoundingClientRect();
+          if (buttons.length === 0 || dockRect.width <= 0) return 0;
+          const relX = Math.max(0, Math.min(dockRect.width - 1, clientX - dockRect.left));
+          const slotW = dockRect.width / buttons.length;
+          return Math.max(0, Math.min(buttons.length - 1, Math.floor(relX / slotW)));
+        };
+
+        const cleanupDrag = () => {
+          clearTimeout(holdTimer);
+          holdTimer = null;
+          pointerActive = false;
+          isDraggingPill = false;
+          lastHoverIndex = -1;
+          positionBottomNavLiquidPill({ isDragging: false, isCrossing: false });
+        };
+
+        dock.addEventListener('pointerdown', (e) => {
+          if (e.button !== undefined && e.button !== 0) return;
+          const buttons = Array.from(dock.querySelectorAll('.nav-pill-btn'));
+          if (buttons.length === 0) return;
+
+          pointerActive = true;
+          isDraggingPill = false;
+          startX = e.clientX;
+          startY = e.clientY;
+          startNav = uiState.activeNav;
+          const idx = getIndexFromClientX(e.clientX);
+          lastHoverIndex = idx;
+
+          try {
+            dock.setPointerCapture(e.pointerId);
+          } catch (_) {}
+
+          positionBottomNavLiquidPill({ hoverIndex: idx, isCrossing: true });
+          trackPillGlideMagnifierWave(260);
+
+          clearTimeout(holdTimer);
+          holdTimer = setTimeout(() => {
+            if (!pointerActive) return;
+            isDraggingPill = true;
+            const dockRect = dock.getBoundingClientRect();
+            positionBottomNavLiquidPill({
+              customCenterX: startX - dockRect.left,
+              isDragging: true,
+              hoverIndex: lastHoverIndex,
+              isCrossing: true
+            });
+          }, 140);
+        });
+
+        dock.addEventListener('pointermove', (e) => {
+          if (!pointerActive) return;
+          const dx = Math.abs(e.clientX - startX);
+          const dy = Math.abs(e.clientY - startY);
+
+          if (!isDraggingPill && dx > 5 && dx >= dy) {
+            isDraggingPill = true;
+            clearTimeout(holdTimer);
+          }
+
+          if (!isDraggingPill) return;
+
+          const dockRect = dock.getBoundingClientRect();
+          const buttons = Array.from(dock.querySelectorAll('.nav-pill-btn'));
+          const idx = getIndexFromClientX(e.clientX);
+          lastHoverIndex = idx;
+
+          positionBottomNavLiquidPill({
+            customCenterX: e.clientX - dockRect.left,
+            isDragging: true,
+            hoverIndex: idx,
+            isCrossing: true
+          });
+
+          const hoveredBtn = buttons[idx];
+          const hoveredNav = hoveredBtn ? hoveredBtn.getAttribute('data-nav') : null;
+          if (hoveredNav && hoveredNav !== uiState.activeNav) {
+            uiState.activeNav = hoveredNav;
+            renderApp();
+            if (uiState.activeNav === 'home') showOneTimeHeroBanner('home', 'homeHeroBanner');
+            if (uiState.activeNav === 'event') showOneTimeHeroBanner('events', 'eventHeroBanner');
+            if (uiState.activeNav === 'rank') showOneTimeHeroBanner('rank', 'rankHeroBanner');
+            positionBottomNavLiquidPill({
+              customCenterX: e.clientX - dockRect.left,
+              isDragging: true,
+              hoverIndex: idx,
+              isCrossing: true
+            });
+          }
+        });
+
+        const handlePointerRelease = (e) => {
+          if (!pointerActive) return;
+          clearTimeout(holdTimer);
+          const wasDragging = isDraggingPill;
+          const idx = getIndexFromClientX(e.clientX);
+          const buttons = Array.from(dock.querySelectorAll('.nav-pill-btn'));
+          const targetBtn = buttons[idx];
+          const targetNav = targetBtn ? targetBtn.getAttribute('data-nav') : null;
+
+          pointerActive = false;
+          isDraggingPill = false;
+          lastHoverIndex = -1;
+
+          if (targetNav) {
+            if (!wasDragging && targetNav === startNav) {
+              resetCurrentTabToRootAndScrollTop(targetNav);
+            } else {
+              activateBottomNavTab(targetNav, { isSameTabTap: false });
+            }
+          } else {
+            positionBottomNavLiquidPill({ isDragging: false, isCrossing: false });
+          }
+        };
+
+        dock.addEventListener('pointerup', handlePointerRelease);
+        dock.addEventListener('pointercancel', cleanupDrag);
+        window.addEventListener('resize', () => {
+          if (currentUser || isAdmin) {
+            positionBottomNavLiquidPill({ isDragging: false, isCrossing: false });
+          }
+        });
+      }
+
+      /* ---------------------------------------------------------
+         IMAGE LIGHTBOX PREVIEW (Tap any banner to inspect full screen)
+         --------------------------------------------------------- */
+      window.openImageLightbox = function (src, caption = 'Tournament Banner') {
+        if (!src) return;
+        const modal = $('imageLightboxModal');
+        const img = $('imageLightboxImg');
+        const cap = $('imageLightboxCaption');
+        if (!modal || !img) return;
+        img.src = src;
+        if (cap) cap.textContent = caption || 'Tournament Banner';
+        modal.classList.remove('hidden');
+        refreshIcons();
+      };
+
+      window.closeImageLightbox = function () {
+        const modal = $('imageLightboxModal');
+        if (modal) modal.classList.add('hidden');
+      };
+
+      /* ---------------------------------------------------------
+         IN-APP LIVE STREAM PLAYER & EMBED RESOLVER (WATCH NOW)
+         --------------------------------------------------------- */
+      function buildEmbeddableStreamConfig(rawUrl) {
+        const safeUrl = normalizeSafeHttpUrl(rawUrl);
+        if (!safeUrl) return null;
+
+        try {
+          const parsed = new URL(safeUrl);
+          const host = parsed.hostname.replace(/^www\./i, '').toLowerCase();
+
+          // YouTube watch, live, shorts, or youtu.be links
+          if (host === 'youtu.be') {
+            const videoId = parsed.pathname.split('/').filter(Boolean)[0];
+            if (videoId) {
+              return {
+                type: 'iframe',
+                src: `https://www.youtube.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0&playsinline=1`,
+                externalUrl: safeUrl
+              };
+            }
+          }
+          if (host.includes('youtube.com')) {
+            let videoId = parsed.searchParams.get('v');
+            if (!videoId) {
+              const parts = parsed.pathname.split('/').filter(Boolean);
+              if (parts[0] === 'live' || parts[0] === 'shorts' || parts[0] === 'embed') {
+                videoId = parts[1];
+              }
+            }
+            if (videoId) {
+              return {
+                type: 'iframe',
+                src: `https://www.youtube.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0&playsinline=1`,
+                externalUrl: safeUrl
+              };
+            }
+          }
+
+          // Twitch channel or video links
+          if (host.includes('twitch.tv')) {
+            const parentHost = window.location.hostname || 'localhost';
+            const parts = parsed.pathname.split('/').filter(Boolean);
+            if (parts[0] === 'videos' && parts[1]) {
+              return {
+                type: 'iframe',
+                src: `https://player.twitch.tv/?video=${encodeURIComponent(parts[1])}&parent=${encodeURIComponent(parentHost)}&autoplay=true`,
+                externalUrl: safeUrl
+              };
+            }
+            if (parts[0]) {
+              return {
+                type: 'iframe',
+                src: `https://player.twitch.tv/?channel=${encodeURIComponent(parts[0])}&parent=${encodeURIComponent(parentHost)}&autoplay=true`,
+                externalUrl: safeUrl
+              };
+            }
+          }
+
+          // Kick channel links
+          if (host.includes('kick.com')) {
+            const channel = parsed.pathname.split('/').filter(Boolean)[0];
+            if (channel) {
+              return {
+                type: 'iframe',
+                src: `https://player.kick.com/${encodeURIComponent(channel)}?autoplay=true`,
+                externalUrl: safeUrl
+              };
+            }
+          }
+
+          // Direct HTML5 video files
+          if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(parsed.pathname)) {
+            return {
+              type: 'video',
+              src: safeUrl,
+              externalUrl: safeUrl
+            };
+          }
+
+          // General HTTPS URL embed with external fallback
+          return {
+            type: 'iframe',
+            src: safeUrl,
+            externalUrl: safeUrl
+          };
+        } catch (_) {
+          return {
+            type: 'iframe',
+            src: safeUrl,
+            externalUrl: safeUrl
+          };
+        }
+      }
+
+      window.openStreamPlayerModal = function (rawUrl, title = 'Live Match Stream') {
+        const config = buildEmbeddableStreamConfig(rawUrl);
+        if (!config) {
+          showToast('Invalid stream URL configured for this match.', true);
+          return;
+        }
+
+        const modal = $('streamPlayerModal');
+        const viewport = $('streamPlayerViewport');
+        const titleEl = $('streamPlayerTitle');
+        const extBtn = $('streamExternalLinkBtn');
+        if (!modal || !viewport) return;
+
+        if (titleEl) titleEl.textContent = title || 'Live Match Stream';
+        if (extBtn) extBtn.href = config.externalUrl;
+
+        if (config.type === 'video') {
+          viewport.innerHTML = `
+            <video src="${escapeHtml(config.src)}" controls autoplay playsinline class="w-full h-full object-contain bg-black"></video>`;
+        } else {
+          viewport.innerHTML = `
+            <iframe src="${escapeHtml(config.src)}"
+              class="w-full h-full border-0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+              allowfullscreen></iframe>`;
+        }
+
+        modal.classList.remove('hidden');
+        refreshIcons();
+      };
+
+      window.closeStreamPlayerModal = function () {
+        const modal = $('streamPlayerModal');
+        const viewport = $('streamPlayerViewport');
+        if (viewport) viewport.innerHTML = '';
+        if (modal) modal.classList.add('hidden');
+      };
 
       /* ---------------------------------------------------------
          IMAGE COMPRESSION (< 1.5 MB / < 5 MB) & SUPABASE CLOUD SYNC
@@ -2890,38 +4134,95 @@
           $('coverUploadStatus').className = 'text-[10px] text-slate-300';
         }
 
-        const editModal = $('editProfileModal');
-        if (editModal) {
-          editModal.classList.remove('hidden');
-          editModal.style.display = 'flex';
+        const modal = $('editProfileModal');
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.style.display = 'flex';
         }
         refreshIcons();
       };
 
       window.closeEditProfileModal = function () {
-        const editModal = $('editProfileModal');
-        if (editModal) {
-          editModal.classList.add('hidden');
-          editModal.style.display = '';
+        const modal = $('editProfileModal');
+        if (modal) {
+          modal.classList.add('hidden');
+          modal.style.display = '';
         }
       };
 
       window.openLogoutConfirmModal = function () {
-        const m = $('logoutConfirmModal');
-        if (m) {
-          m.classList.remove('hidden');
-          m.style.display = 'flex';
+        const modal = $('logoutConfirmModal');
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.style.display = 'flex';
         }
         refreshIcons();
       };
 
       window.closeLogoutConfirmModal = function () {
-        const m = $('logoutConfirmModal');
-        if (m) {
-          m.classList.add('hidden');
-          m.style.display = '';
+        const modal = $('logoutConfirmModal');
+        if (modal) {
+          modal.classList.add('hidden');
+          modal.style.display = '';
         }
       };
+
+      function ensureAppShellVisibleAndClearOverlays() {
+        document.body.style.overflow = '';
+        const appShell = $('appShell');
+        const bottomNav = $('bottomNav');
+        if ((currentUser || isAdmin) && appShell) {
+          appShell.classList.remove('hidden');
+          appShell.style.display = 'block';
+        }
+        if ((currentUser || isAdmin) && bottomNav) {
+          bottomNav.classList.remove('hidden');
+        }
+      }
+
+      function resetSessionNavigationState(defaultNav = 'home') {
+        uiState.activeNav = defaultNav;
+        uiState.homeMatchFilter = 'active';
+        uiState.homeSelectedGame = null;
+        uiState.homeViewingEventId = null;
+        uiState.rankSubTab = 'podium';
+        uiState.podiumSelectedGame = null;
+        uiState.podiumSelectedEventId = null;
+        uiState.mvpStatusTab = 'ongoing';
+        uiState.mvpSelectedGame = null;
+        uiState.mvpSelectedEventId = null;
+        uiState.recordsOpen = false;
+        uiState.recordsSelectedGame = null;
+        uiState.themePanelExpanded = false;
+        uiState.badgePanelExpanded = false;
+        uiState.achievementsExpanded = true;
+
+        activeRegisterEventId = null;
+        pendingRegistrationDraft = null;
+        ensureAppShellVisibleAndClearOverlays();
+
+        [
+          'adminPassModal',
+          'eventFormModal',
+          'pushUpcomingModal',
+          'registerCheckoutModal',
+          'razorpayCheckoutSheet',
+          'drilldownModal',
+          'settingsModal',
+          'editProfileModal',
+          'logoutConfirmModal',
+          'cloudDbModal',
+          'imageLightboxModal',
+          'streamPlayerModal',
+          'customDialogModal'
+        ].forEach((modalId) => {
+          const el = $(modalId);
+          if (el) {
+            el.classList.add('hidden');
+            el.style.display = '';
+          }
+        });
+      }
 
       window.executeUserLogout = function () {
         window.closeLogoutConfirmModal();
@@ -2929,14 +4230,7 @@
         window.closeSettingsModal();
         currentUser = null;
         isAdmin = false;
-        uiState.activeNav = 'home';
-        uiState.homeViewingEventId = null;
-        uiState.podiumSelectedGame = null;
-        uiState.podiumSelectedEventId = null;
-        uiState.mvpSelectedGame = null;
-        uiState.mvpSelectedEventId = null;
-        uiState.recordsOpen = false;
-        uiState.recordsSelectedGame = null;
+        resetSessionNavigationState('home');
         renderApp();
         showToast('Logged out');
       };
@@ -3019,7 +4313,7 @@
       }
 
       /* ---------------------------------------------------------
-         DATE & GAME HUB HELPERS
+         DATE, LIFECYCLE STATUS & GAME HUB HELPERS
          --------------------------------------------------------- */
       function isEventStartedNow(ev, nowTs = Date.now()) {
         if (!ev || ev.status === 'ended' || !ev.startDate) return false;
@@ -3032,6 +4326,19 @@
         if (!ev.regCloseDate) return false;
         const closeMs = new Date(ev.regCloseDate).getTime();
         return !Number.isNaN(closeMs) && nowTs >= closeMs;
+      }
+
+      function getEventLifecycleStatus(ev, nowTs = Date.now()) {
+        if (!ev || ev.status === 'ended') return 'ended';
+        if (isEventStartedNow(ev, nowTs)) {
+          return isRegistrationClosedNow(ev, nowTs) ? 'closed' : 'live';
+        }
+        return 'upcoming';
+      }
+
+      function getEventStreamUrl(ev) {
+        if (!ev) return '';
+        return normalizeSafeHttpUrl(ev.streamUrl || ev.gameUrl || '');
       }
 
       function formatDateTimeShort(isoStr) {
@@ -3072,12 +4379,98 @@
 
       /* ---------------------------------------------------------
          STANDINGS CALCULATION ENGINE (PES, 4v4, 5v5, FFPP)
+         - Decoupled Squad Size (ev.squadSize / ev.formatSize) from Scoring Model
+         - 4v4 & 5v5 both use POS, TEAM, MP, W, D, L, TK, PTS (no RW/RL)
+         - Live MP = W + D + L, TK = sum(player.K), PTS = (W * 3) + D
          --------------------------------------------------------- */
+      function getRegistrationSquadCount(ev) {
+        const raw = Number(ev?.squadSize ?? ev?.formatSize);
+        if (!Number.isNaN(raw) && raw >= 1) return Math.min(10, Math.floor(raw));
+        return 1;
+      }
+
       function getDesiredRosterCount(ev) {
-        const style = ev.pointStyle || 'PES';
+        const squadCount = getRegistrationSquadCount(ev);
+        if (squadCount > 1) return squadCount;
+        const style = ev?.pointStyle || 'PES';
         if (style === '4v4') return 4;
         if (style === '5v5') return 5;
-        return Math.max(1, Number(ev.formatSize) || 1);
+        return 1;
+      }
+
+      function recalculateRowStats(row, style) {
+        if (!Array.isArray(row.members)) {
+          row.members = [{ name: row.teamName, isCaptain: true, mp: Number(row.mp) || 0, k: 0, d: 0, a: 0 }];
+        }
+
+        if (style === 'PES') {
+          const w = Number(row.w) || 0;
+          const d = Number(row.d) || 0;
+          const l = Number(row.l) || 0;
+          const gf = Number(row.gf) || 0;
+          const ga = Number(row.ga) || 0;
+          row.mp = w + d + l;
+          row.gd = gf - ga;
+          row.pts = w * 3 + d;
+          return;
+        }
+
+        if (style === '4v4' || style === '5v5') {
+          const w = Number(row.w) || 0;
+          const d = Number(row.d) || 0;
+          const l = Number(row.l) || 0;
+
+          let totalKills = 0;
+          let totalDeaths = 0;
+          let totalAssists = 0;
+          row.members.forEach((m) => {
+            totalKills += Number(m.k) || 0;
+            totalDeaths += Number(m.d) || 0;
+            totalAssists += Number(m.a) || 0;
+          });
+
+          row.w = w;
+          row.d = d;
+          row.l = l;
+          row.mp = w + d + l;
+          row.tk = totalKills;
+          row.td = totalDeaths;
+          row.ta = totalAssists;
+          row.kd = totalKills - totalDeaths;
+          row.kdr = totalDeaths > 0 ? (totalKills / totalDeaths).toFixed(2) : totalKills.toFixed(2);
+          row.pts = w * 3 + d;
+          return;
+        }
+
+        if (style === 'FFPP') {
+          const mp = Number(row.mp) || 0;
+          const tp = Number(row.tp) || 0;
+          let totalKills = 0;
+          row.members.forEach((m) => {
+            totalKills += Number(m.k) || 0;
+          });
+          row.tp = tp;
+          row.tk = totalKills;
+          row.pts = tp + totalKills;
+          row.avg = mp > 0 ? (row.pts / mp).toFixed(2) : row.pts.toFixed(2);
+        }
+      }
+
+      function sortStandings(ev) {
+        const style = ev.pointStyle || 'PES';
+        ev.standings.sort((a, b) => {
+          if (b.pts !== a.pts) return b.pts - a.pts;
+          if (style === 'PES') {
+            if (b.gd !== a.gd) return b.gd - a.gd;
+            return (b.gf || 0) - (a.gf || 0);
+          }
+          if (style === '4v4' || style === '5v5') {
+            if ((b.tk || 0) !== (a.tk || 0)) return (b.tk || 0) - (a.tk || 0);
+            return (b.w || 0) - (a.w || 0);
+          }
+          if (b.tp !== a.tp) return b.tp - a.tp;
+          return (b.tk || 0) - (a.tk || 0);
+        });
       }
 
       function ensureStandingsRows(ev) {
@@ -3106,12 +4499,12 @@
               teamName: reg.teamName,
               mp: 0, w: 0, d: 0, l: 0,
               gf: 0, ga: 0, gd: 0,
-              rw: 0, rl: 0, rd: 0,
               selectedRank: null,
               tp: 0, tk: 0, td: 0, ta: 0,
               kd: 0, kdr: '0.00',
               pts: 0, avg: '0.00',
               _manualTeamName: false,
+              _manualStats: false,
               members
             };
             ev.standings.push(row);
@@ -3141,96 +4534,10 @@
         sortStandings(ev);
       }
 
-      function recalculateRowStats(row, style) {
-        if (!Array.isArray(row.members)) {
-          row.members = [{ name: row.teamName, isCaptain: true, mp: Number(row.mp) || 0, k: 0, d: 0, a: 0 }];
-        }
-
-        if (style === 'PES') {
-          const w = Number(row.w) || 0;
-          const d = Number(row.d) || 0;
-          const l = Number(row.l) || 0;
-          const gf = Number(row.gf) || 0;
-          const ga = Number(row.ga) || 0;
-          row.mp = w + d + l;
-          row.gd = gf - ga;
-          row.pts = w * 3 + d;
-          return;
-        }
-
-        // 4v4 & 5v5 TEAM STANDINGS:
-        // MP = W + D + L; TK = sum(player.k) across all 4 or 5 players; PTS = (W * 3) + D
-        if (style === '4v4' || style === '5v5') {
-          const w = Number(row.w) || 0;
-          const d = Number(row.d) || 0;
-          const l = Number(row.l) || 0;
-          const rw = Number(row.rw) || 0;
-          const rl = Number(row.rl) || 0;
-
-          let totalKills = 0;
-          let totalDeaths = 0;
-          let totalAssists = 0;
-          row.members.forEach((m) => {
-            totalKills += Number(m.k) || 0;
-            totalDeaths += Number(m.d) || 0;
-            totalAssists += Number(m.a) || 0;
-          });
-
-          row.w = w;
-          row.d = d;
-          row.l = l;
-          row.mp = w + d + l;
-          row.rw = rw;
-          row.rl = rl;
-          row.rd = rw - rl;
-          row.tk = totalKills;
-          row.td = totalDeaths;
-          row.ta = totalAssists;
-          row.kd = totalKills - totalDeaths;
-          row.kdr = totalDeaths > 0 ? (totalKills / totalDeaths).toFixed(2) : totalKills.toFixed(2);
-          row.pts = w * 3 + d;
-          return;
-        }
-
-        // FFPP: Placement Points directly replaced by rank points + 1 pt per kill (NO W/L)
-        if (style === 'FFPP') {
-          const mp = Number(row.mp) || 0;
-          const tp = Number(row.tp) || 0;
-          let totalKills = 0;
-          row.members.forEach((m) => {
-            totalKills += Number(m.k) || 0;
-          });
-          row.tp = tp;
-          row.tk = totalKills;
-          row.pts = tp + totalKills;
-          row.avg = mp > 0 ? (row.pts / mp).toFixed(2) : row.pts.toFixed(2);
-        }
-      }
-
-      function sortStandings(ev) {
-        const style = ev.pointStyle || 'PES';
-        ev.standings.sort((a, b) => {
-          if (b.pts !== a.pts) return b.pts - a.pts;
-          if (style === 'PES') {
-            if (b.gd !== a.gd) return b.gd - a.gd;
-            return (b.gf || 0) - (a.gf || 0);
-          }
-          if (style === '4v4' || style === '5v5') {
-            if ((b.tk || 0) !== (a.tk || 0)) return (b.tk || 0) - (a.tk || 0);
-            const rdA = (Number(a.rw) || 0) - (Number(a.rl) || 0);
-            const rdB = (Number(b.rw) || 0) - (Number(b.rl) || 0);
-            if (rdB !== rdA) return rdB - rdA;
-            return (b.w || 0) - (a.w || 0);
-          }
-          if (b.tp !== a.tp) return b.tp - a.tp;
-          return (b.tk || 0) - (a.tk || 0);
-        });
-      }
-
       function buildEventKillFeedList(ev) {
         ensureStandingsRows(ev);
         const style = ev.pointStyle || 'PES';
-        const isTeamRoster = (style === '4v4' || style === '5v5' || (Number(ev.formatSize) || 1) > 1) && style !== 'PES';
+        const isTeamRoster = (style === '4v4' || style === '5v5' || getRegistrationSquadCount(ev) > 1) && style !== 'PES';
         const entries = [];
 
         ev.standings.forEach((row) => {
@@ -3276,7 +4583,7 @@
           }
         });
 
-        entries.sort((a, b) => b.kills - a.kills || b.pts - a.pts || a.deaths - b.deaths);
+        entries.sort((a, b) => b.kills - a.kills || b.pts - b.pts || a.deaths - b.deaths);
         return entries;
       }
 
@@ -3428,322 +4735,6 @@
       }
 
       /* ---------------------------------------------------------
-         GLOBAL AUTHENTICATION & LIVE DUPLICATE VALIDATION
-         --------------------------------------------------------- */
-      function setAuthError(msg) {
-        const box = $('authErrorBox');
-        if (!box) return;
-        if (!msg) {
-          box.classList.add('hidden');
-          box.textContent = '';
-        } else {
-          box.textContent = msg;
-          box.classList.remove('hidden');
-        }
-      }
-
-      function validateSignUpPassword(pw) {
-        return {
-          len: pw.length >= 8,
-          upper: /[A-Z]/.test(pw),
-          num: /[0-9]/.test(pw),
-          spec: /[^A-Za-z0-9]/.test(pw)
-        };
-      }
-
-      window.validateLiveDuplicates = function () {
-        const username = ($('regUsername')?.value || '').trim().toLowerCase();
-        const email = ($('regEmail')?.value || '').trim().toLowerCase();
-        const phone = normalizePhone($('regPhone')?.value || '');
-
-        const uTaken =
-          username.length > 0 &&
-          state.users.some((u) => (u.username || '').trim().toLowerCase() === username);
-        const eTaken =
-          email.length > 0 &&
-          state.users.some((u) => (u.email || '').trim().toLowerCase() === email);
-        const pTaken =
-          phone.length >= 6 &&
-          state.users.some((u) => normalizePhone(u.phone) === phone);
-
-        const uMsg = $('dupUsernameMsg');
-        const eMsg = $('dupEmailMsg');
-        const pMsg = $('dupPhoneMsg');
-
-        if (uMsg) uMsg.classList.toggle('hidden', !uTaken);
-        if (eMsg) eMsg.classList.toggle('hidden', !eTaken);
-        if (pMsg) pMsg.classList.toggle('hidden', !pTaken);
-
-        return { uTaken, eTaken, pTaken };
-      };
-
-      window.switchAuthTab = function (tab) {
-        setAuthError('');
-        const signInBtn = $('authTabSignIn');
-        const signUpBtn = $('authTabSignUp');
-        const signInPanel = $('signInPanel');
-        const signUpPanel = $('signUpPanel');
-        const isNatural = state.theme === 'natural';
-        const isAesthetic = state.theme === 'aesthetic';
-        const isEsports = state.theme === 'esports';
-
-        const activeAuthTabClass = isNatural
-          ? 'py-2.5 rounded-xl text-xs font-extrabold tracking-wide bg-slate-900 text-white nexus-pill-active transition'
-          : isAesthetic
-          ? 'py-2.5 rounded-xl text-xs font-extrabold tracking-wide text-[#1B1716] nexus-pill-active transition'
-          : isEsports
-          ? 'py-2.5 rounded-xl text-xs font-extrabold tracking-wide text-[#04101E] nexus-pill-active transition'
-          : 'py-2.5 rounded-xl text-xs font-extrabold tracking-wide text-white nexus-pill-active transition';
-
-        const inactiveAuthTabClass = isNatural
-          ? 'py-2.5 rounded-xl text-xs font-extrabold tracking-wide text-slate-600 hover:text-slate-950 transition'
-          : isAesthetic
-          ? 'py-2.5 rounded-xl text-xs font-extrabold tracking-wide text-[#D8C7BE] hover:text-[#F7EFEA] transition'
-          : isEsports
-          ? 'py-2.5 rounded-xl text-xs font-extrabold tracking-wide text-sky-200 hover:text-white transition'
-          : 'py-2.5 rounded-xl text-xs font-extrabold tracking-wide text-slate-300 hover:text-white transition';
-
-        if (tab === 'signup') {
-          signUpBtn.className = activeAuthTabClass;
-          signInBtn.className = inactiveAuthTabClass;
-          signUpPanel.classList.remove('hidden');
-          signInPanel.classList.add('hidden');
-          window.validateLiveDuplicates();
-        } else {
-          signInBtn.className = activeAuthTabClass;
-          signUpBtn.className = inactiveAuthTabClass;
-          signInPanel.classList.remove('hidden');
-          signUpPanel.classList.add('hidden');
-        }
-        refreshIcons();
-      };
-
-      window.togglePasswordVisibility = function (inputId, btn) {
-        const inp = $(inputId);
-        if (!inp) return;
-        const isPw = inp.type === 'password';
-        inp.type = isPw ? 'text' : 'password';
-        if (btn) {
-          btn.innerHTML = `<i data-lucide="${isPw ? 'eye-off' : 'eye'}" class="w-3.5 h-3.5"></i>`;
-          refreshIcons();
-        }
-      };
-
-      window.updatePasswordRuleChecklist = function () {
-        const inp = $('regPassword');
-        if (!inp) return;
-        const pw = inp.value || '';
-        const r = validateSignUpPassword(pw);
-        const setRule = (id, ok, text) => {
-          const el = $(id);
-          if (!el) return;
-          el.className = `flex items-center gap-1 ${ok ? 'text-emerald-300 font-bold' : 'text-slate-300'}`;
-          el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${ok ? 'bg-emeraldPulse' : 'bg-slate-400'} inline-block"></span> ${text}`;
-        };
-        setRule('ruleLen', r.len, '8+ characters');
-        setRule('ruleUpper', r.upper, '1 uppercase');
-        setRule('ruleNum', r.num, '1 number');
-        setRule('ruleSpec', r.spec, '1 symbol');
-      };
-
-      window.openAdminModal = function () {
-        const inp = $('adminPassInput');
-        const errEl = $('adminPassError');
-        const modal = $('adminPassModal');
-        if (inp) inp.value = '';
-        if (errEl) {
-          errEl.textContent = '';
-          errEl.classList.add('hidden');
-        }
-        if (modal) {
-          modal.classList.remove('hidden');
-          setTimeout(() => inp && inp.focus(), 50);
-        }
-      };
-
-      window.closeAdminModal = function () {
-        const modal = $('adminPassModal');
-        if (modal) modal.classList.add('hidden');
-      };
-
-      window.verifyAdminPasscode = function () {
-        const code = ($('adminPassInput')?.value || '').trim();
-        const errEl = $('adminPassError');
-        if (ADMIN_PASSCODES.includes(code)) {
-          if (errEl) {
-            errEl.textContent = '';
-            errEl.classList.add('hidden');
-          }
-          window.closeAdminModal();
-          isAdmin = true;
-          currentUser = null;
-          uiState.activeNav = 'panel';
-          resetOneTimeHeroBanners();
-          renderApp();
-          showToast('Admin Command Deck Unlocked');
-        } else {
-          if (errEl) {
-            errEl.textContent = 'Invalid admin passcode.';
-            errEl.classList.remove('hidden');
-          }
-          showToast('Incorrect Admin passcode', true);
-        }
-      };
-
-      window.handleSignIn = function () {
-        setAuthError('');
-        const idRaw = ($('loginIdentifier')?.value || '').trim();
-        const pwRaw = $('loginPassword')?.value || '';
-
-        if (!idRaw) {
-          setAuthError('Please enter your username, Gmail/email, or phone number.');
-          return;
-        }
-
-        if (idRaw.toLowerCase() === 'admin') {
-          if (ADMIN_PASSCODES.includes(pwRaw)) {
-            isAdmin = true;
-            currentUser = null;
-            uiState.activeNav = 'panel';
-            resetOneTimeHeroBanners();
-            renderApp();
-            showToast('Admin Command Deck Unlocked');
-            return;
-          }
-          setAuthError('Enter Admin passcode to unlock Admin Command Deck.');
-          return;
-        }
-
-        const normId = idRaw.toLowerCase();
-        const normPhone = normalizePhone(idRaw);
-
-        const user = state.users.find(
-          (u) =>
-            (u.username || '').toLowerCase() === normId ||
-            (u.email && u.email.toLowerCase() === normId) ||
-            (normPhone.length >= 6 && normalizePhone(u.phone) === normPhone)
-        );
-
-        if (!user) {
-          setAuthError('Account not found. Switch to "Create Account" to register.');
-          return;
-        }
-
-        if (user.password !== pwRaw) {
-          setAuthError('Incorrect password. Please try again.');
-          return;
-        }
-
-        currentUser = user;
-        isAdmin = false;
-        uiState.activeNav = 'home';
-        resetOneTimeHeroBanners();
-        renderApp();
-        showOneTimeHeroBanner('home', 'homeHeroBanner');
-        showToast(`Welcome back, ${user.displayName || user.username}!`);
-      };
-
-      window.handleSignUp = function () {
-        setAuthError('');
-        const fullName = ($('regFullName')?.value || '').trim();
-        const username = ($('regUsername')?.value || '').trim();
-        const email = ($('regEmail')?.value || '').trim().toLowerCase();
-        const phoneRaw = ($('regPhone')?.value || '').trim();
-        const phoneNorm = normalizePhone(phoneRaw);
-        const password = $('regPassword')?.value || '';
-
-        const dups = window.validateLiveDuplicates();
-
-        if (username.length < 5) {
-          setAuthError('Username must be at least 5 characters.');
-          return;
-        }
-        if (dups.uTaken) {
-          setAuthError('Username already taken.');
-          return;
-        }
-        if (!email || !email.includes('@')) {
-          setAuthError('Please enter a valid Gmail / email address.');
-          return;
-        }
-        if (dups.eTaken) {
-          setAuthError('Gmail / Email already taken.');
-          return;
-        }
-        if (phoneNorm.length < 7) {
-          setAuthError('Please enter a valid phone number.');
-          return;
-        }
-        if (dups.pTaken) {
-          setAuthError('Phone number already exists.');
-          return;
-        }
-
-        const rules = validateSignUpPassword(password);
-        if (!rules.len || !rules.upper || !rules.num || !rules.spec) {
-          setAuthError('Password must meet all 4 security requirements.');
-          return;
-        }
-
-        const newUser = {
-          id: 'usr_' + Date.now(),
-          username,
-          displayName: fullName || username,
-          email,
-          phone: phoneRaw,
-          password,
-          bio: '',
-          avatarUrl: '',
-          coverUrl: '',
-          unlockedBadges: [],
-          equippedBadge: null,
-          achievements: [],
-          playerRecords: []
-        };
-
-        state.users.push(newUser);
-        currentUser = newUser;
-        isAdmin = false;
-        uiState.activeNav = 'home';
-        upsertUserCloud(newUser);
-        resetOneTimeHeroBanners();
-        renderApp();
-        showOneTimeHeroBanner('home', 'homeHeroBanner');
-        showToast('Account created! Welcome to NEXUS ARENA.');
-      };
-
-      window.handleSocialLogin = function (provider) {
-        const handle = provider === 'Google' ? 'google_pro' : 'apple_pro';
-        let user = state.users.find((u) => u.username === handle);
-        if (!user) {
-          user = {
-            id: 'usr_' + provider.toLowerCase() + '_' + Date.now(),
-            username: handle,
-            displayName: `${provider} Competitor`,
-            email: `${handle}@gmail.com`,
-            phone: '',
-            password: '',
-            bio: '',
-            avatarUrl: '',
-            coverUrl: '',
-            unlockedBadges: [],
-            equippedBadge: null,
-            achievements: [],
-            playerRecords: []
-          };
-          state.users.push(user);
-          upsertUserCloud(user);
-        }
-        currentUser = user;
-        isAdmin = false;
-        uiState.activeNav = 'home';
-        resetOneTimeHeroBanners();
-        renderApp();
-        showOneTimeHeroBanner('home', 'homeHeroBanner');
-        showToast(`Signed in with ${provider}`);
-      };
-
-      /* ---------------------------------------------------------
          MAIN RENDER ORCHESTRATOR
          --------------------------------------------------------- */
       function renderApp() {
@@ -3776,7 +4767,10 @@
 
         if (authView) authView.classList.add('hidden');
         if (maintView) maintView.classList.add('hidden');
-        if (appShell) appShell.classList.remove('hidden');
+        if (appShell) {
+          appShell.classList.remove('hidden');
+          appShell.style.display = 'block';
+        }
         if (bottomNav) bottomNav.classList.remove('hidden');
 
         // Adapt Slot 2 of Bottom Nav: "EVENT" for Users vs "PANEL" for Admins
@@ -3803,29 +4797,6 @@
           $('topUserBadge').className = 'px-2.5 py-1 rounded-lg glass-bar-tile text-[11px] font-bold text-slate-200';
         }
 
-        document.querySelectorAll('.nav-pill-btn').forEach((btn) => {
-          const target = btn.getAttribute('data-nav');
-          const isActive = target === uiState.activeNav;
-          btn.classList.toggle('nexus-pill-active', isActive);
-          if (state.theme === 'natural') {
-            btn.className = isActive
-              ? 'nav-pill-btn py-2 rounded-full flex flex-col items-center justify-center gap-0.5 text-[10px] font-extrabold tracking-wider nexus-pill-active transition'
-              : 'nav-pill-btn py-2 rounded-full flex flex-col items-center justify-center gap-0.5 text-[10px] font-extrabold tracking-wider text-slate-700 hover:text-slate-950 transition';
-          } else if (state.theme === 'aesthetic') {
-            btn.className = isActive
-              ? 'nav-pill-btn py-2 rounded-full flex flex-col items-center justify-center gap-0.5 text-[10px] font-extrabold tracking-wider text-[#1B1716] nexus-pill-active transition'
-              : 'nav-pill-btn py-2 rounded-full flex flex-col items-center justify-center gap-0.5 text-[10px] font-extrabold tracking-wider text-[#D8C7BE] hover:text-[#F7EFEA] transition';
-          } else if (state.theme === 'esports') {
-            btn.className = isActive
-              ? 'nav-pill-btn py-2 rounded-full flex flex-col items-center justify-center gap-0.5 text-[10px] font-extrabold tracking-wider text-[#04101E] nexus-pill-active transition'
-              : 'nav-pill-btn py-2 rounded-full flex flex-col items-center justify-center gap-0.5 text-[10px] font-extrabold tracking-wider text-sky-200 hover:text-white transition';
-          } else {
-            btn.className = isActive
-              ? 'nav-pill-btn py-2 rounded-full flex flex-col items-center justify-center gap-0.5 text-[10px] font-extrabold tracking-wider text-white nexus-pill-active transition'
-              : 'nav-pill-btn py-2 rounded-full flex flex-col items-center justify-center gap-0.5 text-[10px] font-extrabold tracking-wider text-slate-300 hover:text-white transition';
-          }
-        });
-
         $('homeTabView').classList.toggle('hidden', uiState.activeNav !== 'home');
         $('eventTabView').classList.toggle('hidden', uiState.activeNav !== 'event');
         $('panelTabView').classList.toggle('hidden', uiState.activeNav !== 'panel');
@@ -3839,6 +4810,9 @@
         if (uiState.activeNav === 'profile') renderProfileView();
 
         refreshIcons();
+        requestAnimationFrame(() => {
+          positionBottomNavLiquidPill({ isDragging: false, isCrossing: false });
+        });
       }
 
       /* ---------------------------------------------------------
@@ -3901,7 +4875,9 @@
             return `
               <div class="p-2.5 rounded-xl glass-bar-tile border-orange-400/35 flex items-center justify-between gap-2.5">
                 <div class="flex items-center gap-2.5 min-w-0">
-                  <img src="${escapeHtml(item.bannerUrl)}" alt="Upcoming Banner" class="w-16 h-10 rounded-lg object-cover border border-white/15 shrink-0" />
+                  <img src="${escapeHtml(item.bannerUrl)}" alt="Upcoming Banner"
+                    data-lightbox-src="${escapeHtml(item.bannerUrl)}" data-lightbox-title="${escapeHtml(item.title || 'Upcoming Arena Event')}"
+                    class="w-16 h-10 rounded-lg object-cover border border-white/15 shrink-0 cursor-zoom-in" />
                   <div class="min-w-0">
                     <div class="text-xs font-extrabold text-white truncate">${escapeHtml(item.title || 'Upcoming Arena Event')}</div>
                     <div class="text-[10px] text-orange-300 font-bold">Coming: ${escapeHtml(comingText)}</div>
@@ -3944,14 +4920,19 @@
             const comingText = formatDateTimeShort(item.comingDate) || 'Coming Soon';
             return `
               <div class="arena-surface overflow-hidden border border-orange-400/45 shadow-lg shadow-orange-500/10">
-                <div class="relative w-full h-44 sm:h-52 bg-slateCard overflow-hidden">
-                  <img src="${escapeHtml(item.bannerUrl)}" alt="${escapeHtml(item.title || 'Upcoming Event')}" class="w-full h-full object-cover" />
+                <div class="relative w-full h-44 sm:h-52 bg-slateCard overflow-hidden cursor-zoom-in group"
+                  data-lightbox-src="${escapeHtml(item.bannerUrl)}" data-lightbox-title="${escapeHtml(item.title || 'Upcoming Event')}">
+                  <img src="${escapeHtml(item.bannerUrl)}" alt="${escapeHtml(item.title || 'Upcoming Event')}" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" />
                   <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/25 to-transparent"></div>
                   <div class="absolute top-3 left-3">
                     <span class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-orange-500 to-orange-600 text-white text-[10px] font-black uppercase tracking-wider shadow">
                       UPCOMING EVENT
                     </span>
                   </div>
+                  <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-slate-950/75 border border-white/20 text-white text-[10px] font-bold inline-flex items-center gap-1 backdrop-blur-md">
+                    <i data-lucide="maximize-2" class="w-3 h-3"></i>
+                    <span>View Image</span>
+                  </span>
                 </div>
                 <div class="p-3.5 flex items-center justify-between gap-2.5">
                   <div class="min-w-0">
@@ -3960,7 +4941,7 @@
                     </h4>
                     <div class="text-xs font-bold text-orange-300 flex items-center gap-1.5 mt-0.5">
                       <i data-lucide="calendar" class="w-3.5 h-3.5 shrink-0"></i>
-                      <span>Coming Date: ${escapeHtml(comingText)}</span>
+                      <span>Starts on: ${escapeHtml(comingText)}</span>
                     </div>
                   </div>
                   <span class="px-3 py-1.5 rounded-xl glass-bar-tile border-orange-400/40 text-orange-200 text-[10px] font-extrabold uppercase shrink-0">
@@ -4019,28 +5000,78 @@
           </div>`;
       }
 
+      function renderWatchActionHtml(ev, lifecycleStatus) {
+        const streamUrl = getEventStreamUrl(ev);
+        if (!streamUrl || lifecycleStatus === 'ended') return '';
+
+        const startText = formatDateTimeShort(ev.startDate);
+
+        if (lifecycleStatus === 'upcoming') {
+          return `
+            <button type="button"
+              data-watch-upcoming="1"
+              data-watch-event-title="${escapeHtml(ev.title || 'Tournament')}"
+              data-watch-start-text="${escapeHtml(startText)}"
+              class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-sky-600 hover:brightness-110 text-white text-xs font-extrabold tracking-wide inline-flex items-center gap-1.5 shadow-md shadow-sky-500/25 transition shrink-0">
+              <i data-lucide="radio" class="w-3.5 h-3.5"></i>
+              <span>Watch Live</span>
+            </button>`;
+        }
+
+        const isHttp = /^https?:\/\//i.test(streamUrl);
+        return `
+          <a href="${escapeHtml(streamUrl)}"
+            ${isHttp ? 'target="_blank" rel="noopener noreferrer"' : ''}
+            data-watch-now-url="${escapeHtml(streamUrl)}"
+            data-watch-event-title="${escapeHtml(ev.title || 'Live Match Stream')}"
+            class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-crimsonRose to-red-600 hover:brightness-110 text-white text-xs font-extrabold tracking-wide inline-flex items-center gap-1.5 shadow-md shadow-crimsonRose/35 transition shrink-0">
+            <span class="w-2 h-2 rounded-full bg-white live-dot"></span>
+            <span>Watch Now</span>
+          </a>`;
+      }
+
+      function getSquadSizeLabel(ev) {
+        const sz = getRegistrationSquadCount(ev);
+        if (sz === 1) return 'Solo';
+        if (sz === 2) return 'Duo';
+        if (sz === 3) return 'Trio';
+        if (sz === 4) return 'Squad';
+        if (sz === 5) return '5-Stack';
+        return `${sz}P Squad`;
+      }
+
       function renderEventCardItem(ev) {
         const gameLabel = getEventGameLabel(ev);
         const t = getGameTheme(gameLabel);
-        const isEnded = ev.status === 'ended';
-        const regCount = (ev.registrations || []).length;
-        const maxSlots = Number(ev.maxSlots) || 16;
-        const isFull = regCount >= maxSlots;
-        const alreadyReg = currentUser && (ev.registrations || []).some((r) => r.userId === currentUser.id);
         const now = Date.now();
-        const isStarted = isEventStartedNow(ev, now);
-        const isRegClosed = isRegistrationClosedNow(ev, now);
+        const lifecycleStatus = getEventLifecycleStatus(ev, now);
+        const isEnded = lifecycleStatus === 'ended';
+        const isStarted = lifecycleStatus === 'live' || lifecycleStatus === 'closed';
+        const isUpcoming = lifecycleStatus === 'upcoming';
+        const isRegDeadlinePassed = isRegistrationClosedNow(ev, now);
+        const regCount = (ev.registrations || []).length;
+        const maxSlots = Math.max(1, Number(ev.maxSlots) || 16);
+        const isFull = regCount >= maxSlots;
+        const slotPercent = Math.min(100, Math.round((regCount / maxSlots) * 100));
+        const isRegOpen = isUpcoming && !isFull && !isRegDeadlinePassed;
+        const alreadyReg = currentUser && (ev.registrations || []).some((r) => r.userId === currentUser.id);
 
         const startText = formatDateTimeShort(ev.startDate);
         const closeText = formatDateTimeShort(ev.regCloseDate);
+        const watchBtnHtml = renderWatchActionHtml(ev, lifecycleStatus);
 
         return `
           <div class="arena-surface border ${t.cardBorder} relative overflow-hidden">
             ${
-              ev.bannerUrl
-                ? `<div class="relative h-24 w-full overflow-hidden">
-                    <img src="${escapeHtml(ev.bannerUrl)}" alt="${escapeHtml(ev.title)}" class="w-full h-full object-cover" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/40 to-transparent"></div>
+              !isEnded && ev.bannerUrl
+                ? `<div class="relative h-32 sm:h-36 w-full overflow-hidden cursor-zoom-in group"
+                    data-lightbox-src="${escapeHtml(ev.bannerUrl)}" data-lightbox-title="${escapeHtml(ev.title)}">
+                    <img src="${escapeHtml(ev.bannerUrl)}" alt="${escapeHtml(ev.title)}" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/35 to-transparent"></div>
+                    <span class="absolute bottom-2 right-2.5 px-2 py-0.5 rounded-lg bg-slate-950/75 border border-white/20 text-white text-[9px] font-bold inline-flex items-center gap-1 backdrop-blur-md">
+                      <i data-lucide="maximize-2" class="w-2.5 h-2.5"></i>
+                      <span>View Image</span>
+                    </span>
                   </div>`
                 : ''
             }
@@ -4054,29 +5085,45 @@
                       ${escapeHtml(gameLabel)}
                     </span>
                     <span class="px-2 py-0.5 rounded-md glass-bar-tile text-[9px] font-bold text-slate-200">
-                      ${escapeHtml(ev.pointStyle || 'PES')}
+                      ${escapeHtml(ev.pointStyle || 'PES')} • ${escapeHtml(getSquadSizeLabel(ev))}
                     </span>
                     ${
                       isEnded
                         ? `<span class="px-2 py-0.5 rounded-md bg-yellow-200/95 border border-yellow-300 text-slate-950 text-[9px] font-black uppercase">EVENT ENDED</span>`
                         : isStarted
                         ? `<span class="px-2 py-0.5 rounded-md bg-emeraldPulse/25 border border-emeraldPulse/50 text-emerald-200 text-[9px] font-black uppercase flex items-center gap-1">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emeraldPulse live-dot"></span> Event Started
+                            <span class="w-1.5 h-1.5 rounded-full bg-emeraldPulse live-dot"></span> On Event
                           </span>`
                         : `<span class="px-2 py-0.5 rounded-md bg-sky-400/20 border border-sky-400/45 text-sky-200 text-[9px] font-black uppercase">Upcoming</span>`
                     }
                     ${
-                      !isEnded && isRegClosed
+                      isUpcoming && !isStarted && isFull
+                        ? `<span class="px-2 py-0.5 rounded-md bg-amber-500/25 border border-amber-400/55 text-amber-200 text-[9px] font-black uppercase">Registration Full</span>`
+                        : isUpcoming && !isStarted && isRegDeadlinePassed
                         ? `<span class="px-2 py-0.5 rounded-md bg-crimsonRose/25 border border-crimsonRose/50 text-rose-200 text-[9px] font-black uppercase">Registration Closed</span>`
                         : ''
                     }
                   </div>
                   <h4 class="font-esports text-base font-extrabold truncate">${escapeHtml(ev.title)}</h4>
                   ${
-                    startText || closeText
-                      ? `<div class="text-[10px] text-slate-300 flex flex-wrap gap-x-2.5 gap-y-0.5">
-                          ${startText ? `<span>Opening: <strong class="text-white">${escapeHtml(startText)}</strong></span>` : ''}
-                          ${closeText ? `<span>Reg Close: <strong class="${isRegClosed ? 'text-rose-300' : 'text-white'}">${escapeHtml(closeText)}</strong></span>` : ''}
+                    isUpcoming && !isStarted && (startText || (isRegOpen && closeText))
+                      ? `<div class="text-[10px] text-slate-300 flex flex-wrap items-center gap-x-3 gap-y-0.5 pt-0.5">
+                          ${
+                            startText
+                              ? `<span class="inline-flex items-center gap-1">
+                                  <i data-lucide="calendar" class="w-3 h-3 text-sky-300"></i>
+                                  <span>Starts on <strong class="text-white">${escapeHtml(startText)}</strong></span>
+                                </span>`
+                              : ''
+                          }
+                          ${
+                            isRegOpen && closeText
+                              ? `<span class="inline-flex items-center gap-1">
+                                  <i data-lucide="clock" class="w-3 h-3 text-amber-300"></i>
+                                  <span>Closes on <strong class="text-white">${escapeHtml(closeText)}</strong></span>
+                                </span>`
+                              : ''
+                          }
                         </div>`
                       : ''
                   }
@@ -4089,15 +5136,20 @@
               </div>
 
               ${
-                !isEnded && !isFull
-                  ? `<div class="relative z-10 grid grid-cols-2 gap-2 text-[11px] glass-bar-tile p-2 rounded-xl">
-                      <div>
-                        <span class="text-slate-300">Entry:</span>
-                        <strong class="text-white"> ${Number(ev.entryFee) > 0 ? '₹' + ev.entryFee : 'FREE'}</strong>
+                !isEnded && !isStarted
+                  ? `<div class="relative z-10 glass-bar-tile p-2.5 rounded-xl space-y-1.5">
+                      <div class="flex items-center justify-between text-[11px]">
+                        <div>
+                          <span class="text-slate-300">Entry Fee:</span>
+                          <strong class="text-white ml-1">${Number(ev.entryFee) > 0 ? '₹' + Number(ev.entryFee).toLocaleString() : 'FREE'}</strong>
+                        </div>
+                        <div class="text-right">
+                          <span class="text-slate-300">Slots:</span>
+                          <strong class="${isFull ? 'text-amber-300' : t.textClass} ml-1">${regCount}/${maxSlots}${isFull ? ' (Full)' : ''}</strong>
+                        </div>
                       </div>
-                      <div class="text-right">
-                        <span class="text-slate-300">Slots:</span>
-                        <strong class="${t.textClass}"> ${regCount}/${maxSlots}</strong>
+                      <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+                        <div class="h-full rounded-full ${isFull ? 'bg-amber-400' : 'bg-gradient-to-r from-sky-400 to-emerald-400'} transition-all duration-300" style="width: ${slotPercent}%"></div>
                       </div>
                     </div>`
                   : ''
@@ -4105,22 +5157,26 @@
 
               <div class="relative z-10 flex flex-wrap items-center gap-2 pt-0.5">
                 <button type="button" data-open-standings="${escapeHtml(ev.id)}"
-                  class="flex-1 py-2 px-3 rounded-xl glass-bar-tile hover:border-white/45 text-xs font-extrabold tracking-wide transition">
+                  class="flex-1 min-w-[120px] py-2 px-3 rounded-xl glass-bar-tile hover:border-white/45 text-xs font-extrabold tracking-wide transition">
                   ${isEnded ? 'View Final Standings' : 'Standings & Roster'}
                 </button>
 
+                ${watchBtnHtml}
+
                 ${
-                  !isEnded && !isAdmin
+                  !isEnded && !isStarted && !isAdmin
                     ? alreadyReg
                       ? `<span class="px-3 py-2 rounded-xl bg-emeraldPulse/25 border border-emeraldPulse/50 text-emerald-200 text-[11px] font-extrabold inline-flex items-center gap-1">
                           <i data-lucide="check" class="w-3 h-3"></i> Registered
                         </span>`
-                      : isRegClosed
+                      : isFull
+                      ? `<span class="px-3 py-2 rounded-xl bg-amber-500/20 border border-amber-400/50 text-amber-200 text-[11px] font-extrabold">
+                          Registration Full
+                        </span>`
+                      : isRegDeadlinePassed
                       ? `<span class="px-3 py-2 rounded-xl bg-crimsonRose/20 border border-crimsonRose/45 text-rose-200 text-[11px] font-extrabold">
                           Registration Closed
                         </span>`
-                      : isFull
-                      ? `<span class="px-3 py-2 rounded-xl glass-bar-tile text-slate-300 text-[11px] font-bold">Full</span>`
                       : `<button type="button" data-register-event="${escapeHtml(ev.id)}"
                           class="px-3.5 py-2 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 text-xs font-extrabold tracking-wide shadow-md shadow-yellow-500/25 transition">
                           Join Game
@@ -4252,13 +5308,17 @@
 
       /* ---------------------------------------------------------
          STANDINGS TABLE & LIVE AUTO-CALCULATION (PES, 4v4, 5v5, FFPP)
+         - Both 4v4 & 5v5 display POS, TEAM, MP, W, D, L, TK, PTS (no RW/RL)
+         - Live MP = W + D + L, TK = sum(player.K), PTS = (W * 3) + D
          --------------------------------------------------------- */
       function renderEventStandingsDetail(ev, container, sourceContext) {
         ensureStandingsRows(ev);
         const style = ev.pointStyle || 'PES';
-        const isEnded = ev.status === 'ended';
+        const lifecycleStatus = getEventLifecycleStatus(ev);
+        const isEnded = lifecycleStatus === 'ended';
         const gameLabel = getEventGameLabel(ev);
         const t = getGameTheme(gameLabel);
+        const watchBtnHtml = renderWatchActionHtml(ev, lifecycleStatus);
 
         let tableHeaders = '';
         if (style === 'PES') {
@@ -4275,15 +5335,13 @@
             <th class="py-2 px-2 text-center text-hyperCyan">PTS</th>`;
         } else if (style === '4v4' || style === '5v5') {
           tableHeaders = `
-            <th class="py-2 px-2 text-left">#</th>
+            <th class="py-2 px-2 text-left">POS</th>
             <th class="py-2 px-2 text-left">TEAM</th>
             <th class="py-2 px-1.5 text-center">MP</th>
             <th class="py-2 px-1.5 text-center">W</th>
             <th class="py-2 px-1.5 text-center">D</th>
             <th class="py-2 px-1.5 text-center">L</th>
             <th class="py-2 px-1.5 text-center text-emerald-300">TK</th>
-            <th class="py-2 px-1.5 text-center">RW</th>
-            <th class="py-2 px-1.5 text-center">RL</th>
             <th class="py-2 px-2 text-center text-hyperCyan">PTS</th>`;
         } else {
           tableHeaders = `
@@ -4364,8 +5422,8 @@
                         }</td>
                         <td class="py-2 px-1.5 text-center text-xs">${
                           isAdmin && !isEnded
-                            ? `<input type="number" min="0" data-stat-input="${escapeHtml(row.regId)}" data-field="d" value="${row.d || 0}" class="w-10 px-1 py-0.5 rounded border text-center text-xs" />`
-                            : (row.d || 0)
+                            ? `<input type="number" min="0" data-stat-input="${escapeHtml(row.regId)}" data-field="d" value="${row.d}" class="w-10 px-1 py-0.5 rounded border text-center text-xs" />`
+                            : row.d
                         }</td>
                         <td class="py-2 px-1.5 text-center text-xs">${
                           isAdmin && !isEnded
@@ -4377,16 +5435,6 @@
                             ${row.tk}
                           </button>
                         </td>
-                        <td class="py-2 px-1.5 text-center text-xs">${
-                          isAdmin && !isEnded
-                            ? `<input type="number" min="0" data-stat-input="${escapeHtml(row.regId)}" data-field="rw" value="${row.rw || 0}" class="w-10 px-1 py-0.5 rounded border text-center text-xs" />`
-                            : (row.rw || 0)
-                        }</td>
-                        <td class="py-2 px-1.5 text-center text-xs">${
-                          isAdmin && !isEnded
-                            ? `<input type="number" min="0" data-stat-input="${escapeHtml(row.regId)}" data-field="rl" value="${row.rl || 0}" class="w-10 px-1 py-0.5 rounded border text-center text-xs" />`
-                            : (row.rl || 0)
-                        }</td>
                         <td class="py-2 px-2 text-center text-xs font-black text-hyperCyan" data-live-pts="${escapeHtml(row.regId)}">${row.pts}</td>
                       </tr>`;
                   }
@@ -4424,14 +5472,15 @@
                 .join('');
 
         container.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
             <button type="button" data-close-standings="${sourceContext}"
               class="px-3 py-1.5 rounded-xl glass-bar-tile hover:border-white/45 text-xs font-extrabold flex items-center gap-1">
               <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
               Back
             </button>
 
-            <div class="flex items-center gap-1.5">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              ${watchBtnHtml}
               ${
                 isAdmin && !isEnded
                   ? `<button type="button" id="holdEndTournamentBtn" data-event-id="${escapeHtml(ev.id)}"
@@ -4457,7 +5506,7 @@
               <div>
                 <div class="flex items-center gap-1.5">
                   <span class="px-2 py-0.5 rounded-md border text-[9px] font-black uppercase ${t.badgeBg}">${escapeHtml(gameLabel)}</span>
-                  <span class="text-[10px] font-bold text-slate-300">${escapeHtml(style)} Standings</span>
+                  <span class="text-[10px] font-bold text-slate-300">${escapeHtml(style)} Standings • ${escapeHtml(getSquadSizeLabel(ev))}</span>
                 </div>
                 <h3 class="font-esports text-lg font-extrabold mt-1">${escapeHtml(ev.title)}</h3>
               </div>
@@ -4512,6 +5561,7 @@
             const row = ev.standings.find((r) => r.regId === regId);
             if (row && field) {
               row[field] = Math.max(0, Number(inp.value) || 0);
+              row._manualStats = true;
             }
           });
           ev.standings.forEach((row) => recalculateRowStats(row, style));
@@ -4525,6 +5575,7 @@
             const row = ev.standings.find((r) => r.regId === regId);
             if (!row || !field) return;
             row[field] = Math.max(0, Number(inp.value) || 0);
+            row._manualStats = true;
             recalculateRowStats(row, style);
 
             const mpCell = container.querySelector(`[data-live-mp="${regId}"]`);
@@ -4556,6 +5607,7 @@
               row.selectedRank = rank;
               row.tp = FFPP_PLACEMENT_POINTS[rank];
               if ((Number(row.mp) || 0) === 0) row.mp = 1;
+              row._manualStats = true;
               recalculateRowStats(row, 'FFPP');
               sortStandings(ev);
               reevaluateAllUserBadges();
@@ -4633,7 +5685,7 @@
       }
 
       /* ---------------------------------------------------------
-         TEAM ROSTER & MATCH BREAKDOWN MODAL (4v4, 5v5 & FFPP)
+         TEAM ROSTER & MATCH BREAKDOWN MODAL (4v4, 5v5 & FFPP — No RW/RL)
          --------------------------------------------------------- */
       function openTeamRosterBreakdownModal(eventId, regId) {
         const ev = state.events.find((e) => e.id === eventId);
@@ -4653,11 +5705,10 @@
           $('drilldownBody').innerHTML = `
             ${
               isTeamMatch
-                ? `<div class="grid grid-cols-5 gap-1.5 text-center">
+                ? `<div class="grid grid-cols-4 gap-1.5 text-center">
                     <div class="p-2 rounded-xl glass-bar-tile"><div class="text-xs font-black text-white">${row.mp}</div><div class="text-[9px] text-slate-300">MP</div></div>
-                    <div class="p-2 rounded-xl glass-bar-tile"><div class="text-xs font-black text-emerald-300">${row.w}-${row.d || 0}-${row.l}</div><div class="text-[9px] text-slate-300">W-D-L</div></div>
+                    <div class="p-2 rounded-xl glass-bar-tile"><div class="text-xs font-black text-emerald-300">${row.w}-${row.d}-${row.l}</div><div class="text-[9px] text-slate-300">W-D-L</div></div>
                     <div class="p-2 rounded-xl glass-bar-tile"><div class="text-xs font-black text-emerald-300">${row.tk}</div><div class="text-[9px] text-slate-300">TK</div></div>
-                    <div class="p-2 rounded-xl glass-bar-tile"><div class="text-xs font-black text-slate-200">${row.rw || 0}/${row.rl || 0}</div><div class="text-[9px] text-slate-300">RW/RL</div></div>
                     <div class="p-2 rounded-xl glass-bar-tile"><div class="text-xs font-black text-hyperCyan">${row.pts}</div><div class="text-[9px] text-slate-300">PTS</div></div>
                   </div>`
                 : ''
@@ -4702,7 +5753,7 @@
               isTeamMatch
                 ? `<div class="p-3 rounded-xl glass-bar-tile border border-white/15 space-y-2.5">
                     <div class="flex items-center justify-between">
-                      <span class="text-[10px] font-extrabold uppercase tracking-wider text-hyperCyan">Team Match Breakdown</span>
+                      <span class="text-[10px] font-extrabold uppercase tracking-wider text-hyperCyan">${escapeHtml(style)} Team Match Breakdown</span>
                       <span class="text-[10px] text-slate-300">MP = W+D+L • PTS = (W×3)+D</span>
                     </div>
 
@@ -4712,31 +5763,21 @@
                         class="w-full px-2.5 py-1.5 rounded-lg border text-xs font-bold" />
                     </div>
 
-                    <div class="grid grid-cols-5 gap-1.5">
+                    <div class="grid grid-cols-3 gap-2">
                       <div>
                         <label class="text-[9px] text-slate-300 uppercase block mb-0.5 text-center">W</label>
                         <input type="number" min="0" id="rosterTeamWInp" value="${Number(row.w) || 0}"
-                          class="w-full px-1.5 py-1 rounded-lg border text-center text-xs" />
+                          class="w-full px-2 py-1 rounded-lg border text-center text-xs" />
                       </div>
                       <div>
                         <label class="text-[9px] text-slate-300 uppercase block mb-0.5 text-center">D</label>
                         <input type="number" min="0" id="rosterTeamDInp" value="${Number(row.d) || 0}"
-                          class="w-full px-1.5 py-1 rounded-lg border text-center text-xs" />
+                          class="w-full px-2 py-1 rounded-lg border text-center text-xs" />
                       </div>
                       <div>
                         <label class="text-[9px] text-slate-300 uppercase block mb-0.5 text-center">L</label>
                         <input type="number" min="0" id="rosterTeamLInp" value="${Number(row.l) || 0}"
-                          class="w-full px-1.5 py-1 rounded-lg border text-center text-xs" />
-                      </div>
-                      <div>
-                        <label class="text-[9px] text-slate-300 uppercase block mb-0.5 text-center">RW</label>
-                        <input type="number" min="0" id="rosterTeamRwInp" value="${Number(row.rw) || 0}"
-                          class="w-full px-1.5 py-1 rounded-lg border text-center text-xs" />
-                      </div>
-                      <div>
-                        <label class="text-[9px] text-slate-300 uppercase block mb-0.5 text-center">RL</label>
-                        <input type="number" min="0" id="rosterTeamRlInp" value="${Number(row.rl) || 0}"
-                          class="w-full px-1.5 py-1 rounded-lg border text-center text-xs" />
+                          class="w-full px-2 py-1 rounded-lg border text-center text-xs" />
                       </div>
                     </div>
 
@@ -4844,8 +5885,7 @@
             row.w = Math.max(0, Number($('rosterTeamWInp')?.value) || 0);
             row.d = Math.max(0, Number($('rosterTeamDInp')?.value) || 0);
             row.l = Math.max(0, Number($('rosterTeamLInp')?.value) || 0);
-            row.rw = Math.max(0, Number($('rosterTeamRwInp')?.value) || 0);
-            row.rl = Math.max(0, Number($('rosterTeamRlInp')?.value) || 0);
+            row._manualStats = true;
           }
 
           $('drilldownBody')
@@ -5086,18 +6126,14 @@
           <div data-mvp-subnav class="arena-surface p-1 rounded-2xl grid grid-cols-2 gap-1.5 border border-white/15">
             <button type="button" data-mvp-status-tab="ongoing"
               class="py-2 rounded-xl text-[11px] font-extrabold tracking-wide transition flex items-center justify-center gap-1.5 ${
-                isOngoingMode
-                  ? mvpActiveClass
-                  : mvpInactiveClass
+                isOngoingMode ? mvpActiveClass : mvpInactiveClass
               }">
               <span class="w-1.5 h-1.5 rounded-full ${isOngoingMode ? 'bg-current' : 'bg-emeraldPulse'} live-dot"></span>
               Ongoing Events (${state.events.filter((e) => e.status !== 'ended').length})
             </button>
             <button type="button" data-mvp-status-tab="ended"
               class="py-2 rounded-xl text-[11px] font-extrabold tracking-wide transition flex items-center justify-center gap-1.5 ${
-                !isOngoingMode
-                  ? mvpActiveClass
-                  : mvpInactiveClass
+                !isOngoingMode ? mvpActiveClass : mvpInactiveClass
               }">
               <i data-lucide="trophy" class="w-3.5 h-3.5"></i>
               Ended Events (${state.events.filter((e) => e.status === 'ended').length})
@@ -5107,13 +6143,17 @@
         if (uiState.mvpSelectedEventId) {
           const ev = state.events.find((e) => e.id === uiState.mvpSelectedEventId);
           if (ev) {
-            const t = getGameTheme(getEventGameLabel(ev));
+            const gameLabel = getEventGameLabel(ev);
+            const isPesEvent = (ev.pointStyle || '').toUpperCase() === 'PES' || gameLabel.trim().toLowerCase() === 'pes';
+            const feedNoun = isPesEvent ? 'Goal Feed' : 'Kill Feed';
+            const metricPluralLower = isPesEvent ? 'goals' : 'kills';
+            const t = getGameTheme(gameLabel);
             const killFeed = buildEventKillFeedList(ev);
             const isEnded = ev.status === 'ended';
 
             const feedRowsHtml =
               killFeed.length === 0
-                ? `<div class="p-4 rounded-xl glass-bar-tile text-center text-xs text-slate-300">No player kills recorded in the table yet.</div>`
+                ? `<div class="p-4 rounded-xl glass-bar-tile text-center text-xs text-slate-300">No player ${metricPluralLower} recorded in the table yet.</div>`
                 : killFeed
                     .map((entry, idx) => {
                       const rank = idx + 1;
@@ -5168,18 +6208,18 @@
                 <button type="button" id="backFromMvpEventBtn"
                   class="px-3 py-1.5 rounded-xl glass-bar-tile hover:border-white/45 text-xs font-extrabold flex items-center gap-1">
                   <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-                  ${escapeHtml(getEventGameLabel(ev))} Events
+                  ${escapeHtml(gameLabel)} Events
                 </button>
                 <span class="px-2.5 py-0.5 rounded-md ${
                   isEnded ? 'bg-yellow-200 text-slate-950' : 'bg-emeraldPulse/25 text-emerald-200'
-                } text-[10px] font-black uppercase">${isEnded ? 'Ended Kill Feed' : 'Ongoing Kill Feed'}</span>
+                } text-[10px] font-black uppercase">${isEnded ? `Ended ${feedNoun}` : `Ongoing ${feedNoun}`}</span>
               </div>
 
               <div class="arena-surface p-3.5 border ${t.cardBorder} space-y-3">
                 <div>
-                  <span class="px-2 py-0.5 rounded border text-[9px] font-black uppercase ${t.badgeBg}">${escapeHtml(getEventGameLabel(ev))} • ${escapeHtml(ev.pointStyle || 'PES')}</span>
+                  <span class="px-2 py-0.5 rounded border text-[9px] font-black uppercase ${t.badgeBg}">${escapeHtml(gameLabel)} • ${escapeHtml(ev.pointStyle || 'PES')}</span>
                   <h3 class="font-esports text-lg font-extrabold mt-1">${escapeHtml(ev.title)}</h3>
-                  <p class="text-[10px] text-slate-300">1st MVP, 2nd &amp; 3rd Runner-Ups, and every player’s kills from the standings table</p>
+                  <p class="text-[10px] text-slate-300">1st MVP, 2nd &amp; 3rd Runner-Ups, and every player’s ${metricPluralLower} from the standings table</p>
                 </div>
                 <div class="space-y-2">${feedRowsHtml}</div>
               </div>`;
@@ -5199,7 +6239,7 @@
               <p class="text-[11px] text-slate-300">
                 ${
                   isOngoingMode
-                    ? 'Active tournament kill feeds will appear here grouped by game.'
+                    ? 'Active tournament MVP feeds will appear here grouped by game.'
                     : 'Completed tournament MVP leaderboards will appear here once an event ends.'
                 }
               </p>
@@ -5228,24 +6268,27 @@
                   .map((ev) => {
                     const topMvp = computeEventMvp(ev);
                     const isEnded = ev.status === 'ended';
+                    const isPesEvent = (ev.pointStyle || '').toUpperCase() === 'PES' || getEventGameLabel(ev).trim().toLowerCase() === 'pes';
+                    const feedNoun = isPesEvent ? 'Goal Feed' : 'Kill Feed';
+                    const emptyMetricText = isPesEvent ? 'No goals yet' : 'No kills yet';
                     return `
                       <button type="button" data-mvp-select-event="${escapeHtml(ev.id)}"
                         class="w-full arena-surface arena-press p-3.5 border ${t.cardBorder} text-left flex items-center justify-between gap-2.5">
                         <div class="min-w-0">
                           <div class="text-[9px] font-black uppercase ${isEnded ? 'text-yellow-200' : 'text-emerald-300'}">
-                            ${isEnded ? 'ENDED KILL FEED' : 'ONGOING KILL FEED'}
+                            ${isEnded ? `ENDED ${feedNoun.toUpperCase()}` : `ONGOING ${feedNoun.toUpperCase()}`}
                           </div>
                           <div class="font-esports text-base font-extrabold truncate">${escapeHtml(ev.title)}</div>
                           <div class="text-[11px] text-slate-300 truncate">
                             Current #1 MVP: <strong class="text-white">${
-                              topMvp ? `${escapeHtml(topMvp.name)} (${topMvp.metricLabel})` : 'No kills yet'
+                              topMvp ? `${escapeHtml(topMvp.name)} (${topMvp.metricLabel})` : emptyMetricText
                             }</strong>
                           </div>
                         </div>
                         <span class="px-3 py-1.5 rounded-xl ${
                           isEnded ? 'bg-yellow-300 text-slate-950' : 'bg-emerald-400 text-slate-950'
                         } text-xs font-extrabold inline-flex items-center gap-1 shrink-0">
-                          Kill Feed <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                          ${feedNoun} <i data-lucide="arrow-right" class="w-3 h-3"></i>
                         </span>
                       </button>`;
                   })
@@ -5258,7 +6301,7 @@
 
         container.innerHTML = `
           ${toggleHeaderHtml}
-          <div class="text-[11px] text-slate-300 font-semibold">Tap a game to view ${isOngoingMode ? 'ongoing' : 'ended'} MVP kill feeds</div>
+          <div class="text-[11px] text-slate-300 font-semibold">Tap a game to view ${isOngoingMode ? 'ongoing' : 'ended'} MVP leaderboards</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             ${gameGroups
               .map((g) => {
@@ -5377,7 +6420,7 @@
             ctx.beginPath();
             ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2);
             ctx.fill();
-            ctx.font = '10px Inter, sans-serif';
+            ctx.font = '10px Plus Jakarta Sans, sans-serif';
             ctx.textAlign = 'center';
             ctx.fillText(String(p.v), p.x, p.y + offsetY);
           });
@@ -5388,7 +6431,7 @@
 
         sA.forEach((p) => {
           ctx.fillStyle = pal.axis;
-          ctx.font = '10px Inter, sans-serif';
+          ctx.font = '10px Plus Jakarta Sans, sans-serif';
           ctx.textAlign = 'center';
           ctx.fillText(p.label, p.x, height - 6);
         });
@@ -5444,67 +6487,10 @@
           ctx.beginPath();
           ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2);
           ctx.fill();
-          ctx.font = '10px Inter, sans-serif';
+          ctx.font = '10px Plus Jakarta Sans, sans-serif';
           ctx.textAlign = 'center';
           ctx.fillText(String(p.v), p.x, p.y - 7);
           ctx.fillStyle = pal.axis;
-          ctx.fillText(p.label, p.x, height - 6);
-        });
-      }
-
-      function drawSingleLineChart(canvasId, items, field, color) {
-        const canvas = $(canvasId);
-        if (!canvas) return;
-        const dpr = window.devicePixelRatio || 1;
-        const rect = canvas.getBoundingClientRect();
-        const width = Math.max(250, rect.width || 300);
-        const height = Math.max(110, rect.height || 130);
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
-
-        const ctx = canvas.getContext('2d');
-        ctx.scale(dpr, dpr);
-        ctx.clearRect(0, 0, width, height);
-
-        const padL = 28, padR = 14, padT = 18, padB = 22;
-        const plotW = width - padL - padR;
-        const plotH = height - padT - padB;
-
-        const vals = items.map((it) => Number(it[field]) || 0);
-        const maxVal = Math.max(1, ...vals);
-
-        ctx.strokeStyle = 'rgba(203,213,225,0.22)';
-        ctx.lineWidth = 1;
-        for (let i = 0; i <= 2; i++) {
-          const y = padT + (plotH * i) / 2;
-          ctx.beginPath();
-          ctx.moveTo(padL, y);
-          ctx.lineTo(width - padR, y);
-          ctx.stroke();
-        }
-
-        const pts = vals.map((v, idx) => ({
-          x: items.length === 1 ? padL + plotW / 2 : padL + (plotW * idx) / (items.length - 1),
-          y: padT + plotH - (v / maxVal) * plotH,
-          v,
-          label: `E${idx + 1}`
-        }));
-
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 2.2;
-        ctx.beginPath();
-        pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
-        ctx.stroke();
-
-        pts.forEach((p) => {
-          ctx.fillStyle = color;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.font = '10px Inter, sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText(String(p.v), p.x, p.y - 7);
-          ctx.fillStyle = '#CBD5E1';
           ctx.fillText(p.label, p.x, height - 6);
         });
       }
@@ -5644,7 +6630,6 @@
         $('profileDisplayName').textContent = user.displayName || user.username;
         $('profileHandleText').textContent = '@' + user.username;
 
-        // Render Equipped Badge Symbol + Name Right Under Profile Picture & Username (Hidden if None Equipped)
         const badgeBanner = $('profileEquippedBadgeBanner');
         const unlocked = Array.isArray(user.unlockedBadges) ? user.unlockedBadges : [];
         const equippedId =
@@ -5772,14 +6757,16 @@
         $('customGameNameGroup').classList.toggle('hidden', $('evCategorySelect').value !== 'Others');
 
         $('evPointStyleSelect').value = ev ? ev.pointStyle || '5v5' : '5v5';
-        $('evFormatSelect').value = ev ? String(ev.formatSize || 5) : '5';
+        const existingSquad = ev ? getRegistrationSquadCount(ev) : 5;
+        $('evFormatSelect').value = String(existingSquad);
         $('evMaxSlotsInput').value = ev ? ev.maxSlots : 16;
         $('evEntryFeeInput').value = ev ? ev.entryFee : 99;
         $('evPrizePoolInput').value = ev ? ev.prizePool : 2500;
-        $('evStartDateInput').value = ev ? ev.startDate || '' : '';
+        $('eventStartAtInput').value = ev ? ev.startDate || '' : '';
         $('evRegCloseInput').value = ev ? ev.regCloseDate || '' : '';
+        $('evGameUrlInput').value = ev ? ev.streamUrl || ev.gameUrl || '' : '';
         $('evIsoCodeInput').value = ev ? ev.isoCode || '' : String(Math.floor(100000 + Math.random() * 900000));
-        $('evBannerUploadStatus').textContent = ev && ev.bannerUrl ? 'Current cover banner active.' : 'Optional banner compressed to 900×360 JPEG.';
+        $('evBannerUploadStatus').textContent = ev && ev.bannerUrl ? 'Current cover banner active (< 5 MB).' : 'Optional banner (max 5 MB, tap image on card to view full screen).';
         $('evBannerUploadStatus').className = 'text-[10px] text-slate-300';
 
         $('eventFormModal').classList.remove('hidden');
@@ -5792,15 +6779,15 @@
         const category = $('evCategorySelect').value;
         const customGameName = ($('evCustomGameInput').value || '').trim();
         const pointStyle = $('evPointStyleSelect').value;
-        let formatSize = Number($('evFormatSelect').value) || 1;
-        if (pointStyle === '4v4') formatSize = 4;
-        if (pointStyle === '5v5') formatSize = 5;
+        const squadSize = Math.max(1, Number($('evFormatSelect').value) || 1);
 
         const maxSlots = Math.max(2, Number($('evMaxSlotsInput').value) || 16);
         const entryFee = Math.max(0, Number($('evEntryFeeInput').value) || 0);
         const prizePool = Math.max(0, Number($('evPrizePoolInput').value) || 0);
-        const startDate = $('evStartDateInput').value;
+        const startDate = $('eventStartAtInput').value;
         const regCloseDate = $('evRegCloseInput').value;
+        const rawGameUrl = ($('evGameUrlInput')?.value || '').trim();
+        const streamUrl = normalizeSafeHttpUrl(rawGameUrl);
         const isoCode = ($('evIsoCodeInput').value || '').trim() || '123456';
 
         if (!title) {
@@ -5809,6 +6796,10 @@
         }
         if (category === 'Others' && !customGameName) {
           showToast('Please enter a custom game name for Others.', true);
+          return;
+        }
+        if (rawGameUrl && !streamUrl) {
+          showToast('Unsafe link scheme blocked. Paste any website or app link.', true);
           return;
         }
 
@@ -5824,12 +6815,15 @@
             ev.category = category;
             ev.customGameName = category === 'Others' ? customGameName : '';
             ev.pointStyle = pointStyle;
-            ev.formatSize = formatSize;
+            ev.squadSize = squadSize;
+            ev.formatSize = squadSize;
             ev.maxSlots = maxSlots;
             ev.entryFee = entryFee;
             ev.prizePool = prizePool;
             ev.startDate = startDate;
             ev.regCloseDate = regCloseDate;
+            ev.streamUrl = streamUrl;
+            ev.gameUrl = streamUrl;
             ev.isoCode = isoCode;
             if (uploadedBanner) ev.bannerUrl = uploadedBanner;
             ensureStandingsRows(ev);
@@ -5842,12 +6836,15 @@
             category,
             customGameName: category === 'Others' ? customGameName : '',
             pointStyle,
-            formatSize,
+            squadSize,
+            formatSize: squadSize,
             maxSlots,
             entryFee,
             prizePool,
             startDate,
             regCloseDate,
+            streamUrl,
+            gameUrl: streamUrl,
             isoCode,
             bannerUrl: uploadedBanner,
             status: 'active',
@@ -5947,6 +6944,7 @@
               const row = (ev.standings || []).find((r) => r.regId === regId);
               if (row && field) {
                 row[field] = Math.max(0, Number(inp.value) || 0);
+                row._manualStats = true;
               }
             });
 
@@ -6032,8 +7030,75 @@
       }
 
       /* ---------------------------------------------------------
-         REGISTRATION & RAZORPAY CHECKOUT FLOW
+         REGISTRATION & SELF-CONTAINED RAZORPAY CHECKOUT SHEET FLOW
          --------------------------------------------------------- */
+      let activeRzpMethod = 'upi';
+      let rzpSheetProcessing = false;
+
+      function switchRzpSheetMethod(method) {
+        activeRzpMethod = method;
+        document.querySelectorAll('.rzp-method-tab').forEach((btn) => {
+          const isSelected = btn.getAttribute('data-rzp-method') === method;
+          btn.className = isSelected
+            ? 'rzp-method-tab py-2.5 border-b-2 border-[#3395FF] text-[#0D2366] bg-blue-50/60 transition'
+            : 'rzp-method-tab py-2.5 border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition';
+        });
+
+        const upiPanel = $('rzpPanelUpi');
+        const cardPanel = $('rzpPanelCard');
+        const nbPanel = $('rzpPanelNetbanking');
+        if (upiPanel) upiPanel.classList.toggle('hidden', method !== 'upi');
+        if (cardPanel) cardPanel.classList.toggle('hidden', method !== 'card');
+        if (nbPanel) nbPanel.classList.toggle('hidden', method !== 'netbanking');
+      }
+
+      function openRazorpayCheckoutSheet(ev) {
+        const sheet = $('razorpayCheckoutSheet');
+        if (!sheet || !ev || !pendingRegistrationDraft) return;
+
+        rzpSheetProcessing = false;
+        const fee = Math.max(0, Number(ev.entryFee) || 0);
+        const safeContact = normalizeIndianMobile10(currentUser?.phone);
+        const safeEmail =
+          currentUser?.email && currentUser.email.includes('@')
+            ? currentUser.email
+            : 'player@nexusarena.gg';
+
+        if ($('rzpSheetSubtitle')) {
+          $('rzpSheetSubtitle').textContent = `${ev.title} (${pendingRegistrationDraft.teamName})`;
+        }
+        if ($('rzpSheetPayerInfo')) {
+          $('rzpSheetPayerInfo').textContent = `+91 ${safeContact} • ${safeEmail}`;
+        }
+        if ($('rzpSheetAmountTop')) {
+          $('rzpSheetAmountTop').textContent = `₹${fee}`;
+        }
+        if ($('confirmSheetPayBtn')) {
+          $('confirmSheetPayBtn').textContent = `Pay ₹${fee}`;
+          $('confirmSheetPayBtn').disabled = false;
+          $('confirmSheetPayBtn').classList.remove('opacity-60', 'cursor-not-allowed');
+        }
+        if ($('rzpSheetVerifyingBox')) {
+          $('rzpSheetVerifyingBox').classList.add('hidden');
+        }
+
+        switchRzpSheetMethod('upi');
+        sheet.classList.remove('hidden');
+        refreshIcons();
+      }
+
+      function closeRazorpayCheckoutSheet({ cancelled = false } = {}) {
+        const sheet = $('razorpayCheckoutSheet');
+        if (sheet) sheet.classList.add('hidden');
+        rzpSheetProcessing = false;
+        ensureAppShellVisibleAndClearOverlays();
+
+        if (cancelled && activeRegisterEventId && pendingRegistrationDraft) {
+          if ($('registerCheckoutModal')) $('registerCheckoutModal').classList.remove('hidden');
+          showPaymentOutcome('failed', 'Payment Cancelled', 'Checkout closed before completion. You can retry anytime.');
+        }
+      }
+
       function openRegisterCheckoutModal(eventId) {
         if (!currentUser) {
           showToast('Sign in with a player account to register.', true);
@@ -6041,6 +7106,14 @@
         }
         const ev = state.events.find((e) => e.id === eventId);
         if (!ev) return;
+
+        const regCount = (ev.registrations || []).length;
+        const maxSlots = Number(ev.maxSlots) || 16;
+        if (regCount >= maxSlots) {
+          showToast('Registration is full for this tournament.', true);
+          renderApp();
+          return;
+        }
 
         if (isRegistrationClosedNow(ev)) {
           showToast('Registration is closed for this tournament.', true);
@@ -6055,7 +7128,7 @@
         $('regTeamNameInput').value = currentUser.displayName || currentUser.username;
         $('regModalFeeDisplay').textContent = Number(ev.entryFee) > 0 ? `₹${ev.entryFee}` : 'FREE';
 
-        const size = getDesiredRosterCount(ev);
+        const size = getRegistrationSquadCount(ev);
         const fieldsBox = $('regMembersFields');
         if (size <= 1) {
           fieldsBox.innerHTML = '';
@@ -6087,6 +7160,16 @@
         const ev = state.events.find((e) => e.id === activeRegisterEventId);
         if (!ev || !pendingRegistrationDraft || !currentUser) return;
 
+        const regCount = (ev.registrations || []).length;
+        const maxSlots = Number(ev.maxSlots) || 16;
+        if (regCount >= maxSlots) {
+          $('registerCheckoutModal').classList.add('hidden');
+          ensureAppShellVisibleAndClearOverlays();
+          renderApp();
+          showToast('Registration is full for this tournament.', true);
+          return;
+        }
+
         const regObj = {
           id: 'reg_' + Date.now(),
           userId: currentUser.id,
@@ -6100,6 +7183,7 @@
         ensureStandingsRows(ev);
         await upsertEventCloud(ev);
         $('registerCheckoutModal').classList.add('hidden');
+        ensureAppShellVisibleAndClearOverlays();
         renderApp();
         showToast('Registration confirmed!');
       }
@@ -6139,6 +7223,8 @@
           if (el) el[evt] = fn;
         };
 
+        const signInForm = $('signInPanel');
+        const signUpForm = $('signUpPanel');
         const tabSignInBtn = $('authTabSignIn');
         const tabSignUpBtn = $('authTabSignUp');
         const signInBtn = $('signInSubmitBtn');
@@ -6146,10 +7232,32 @@
         const googleBtn = $('googleAuthBtn');
         const appleBtn = $('appleAuthBtn');
 
+        if (signInForm) {
+          signInForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            window.handleSignIn();
+          });
+        }
+        if (signUpForm) {
+          signUpForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            window.handleSignUp();
+          });
+        }
         if (tabSignInBtn) tabSignInBtn.addEventListener('click', () => window.switchAuthTab('signin'));
         if (tabSignUpBtn) tabSignUpBtn.addEventListener('click', () => window.switchAuthTab('signup'));
-        if (signInBtn) signInBtn.addEventListener('click', () => window.handleSignIn());
-        if (signUpBtn) signUpBtn.addEventListener('click', () => window.handleSignUp());
+        if (signInBtn) {
+          signInBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.handleSignIn();
+          });
+        }
+        if (signUpBtn) {
+          signUpBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.handleSignUp();
+          });
+        }
         if (googleBtn) googleBtn.addEventListener('click', () => window.handleSocialLogin('Google'));
         if (appleBtn) appleBtn.addEventListener('click', () => window.handleSocialLogin('Apple'));
 
@@ -6204,11 +7312,14 @@
           brandEl.addEventListener('touchend', cancelBrandHold);
         }
 
+        // Bind Rock-Steady Liquid-Glass Draggable Bottom Navigation
+        bindLiquidBottomNavInteractions();
+
         // Admin Panel Controls
         on('adminExitBtn', 'onclick', () => {
           isAdmin = false;
           currentUser = null;
-          uiState.activeNav = 'home';
+          resetSessionNavigationState('home');
           renderApp();
         });
 
@@ -6221,20 +7332,14 @@
           const grp = $('customGameNameGroup');
           if (grp) grp.classList.toggle('hidden', $('evCategorySelect')?.value !== 'Others');
         });
-        on('evPointStyleSelect', 'onchange', () => {
-          const st = $('evPointStyleSelect')?.value;
-          const fmt = $('evFormatSelect');
-          if (fmt && st === '4v4') fmt.value = '4';
-          if (fmt && st === '5v5') fmt.value = '5';
-        });
         on('evBannerFileInput', 'onchange', async (e) => {
           const file = e.target.files && e.target.files[0];
           if (!file) return;
           try {
-            const compressed = await compressImageFile(file, 900, 360, 0.82, MAX_IMAGE_BYTES);
+            const compressed = await compressImageFile(file, 1080, 540, 0.85, MAX_EVENT_BANNER_BYTES);
             pendingEventBannerDataUrl = compressed;
             if ($('evBannerUploadStatus')) {
-              $('evBannerUploadStatus').textContent = 'Banner ready (compressed to 900×360)';
+              $('evBannerUploadStatus').textContent = 'Banner ready (< 5 MB validated • tap image on card to view full screen)';
               $('evBannerUploadStatus').className = 'text-[10px] text-emerald-300 font-bold';
             }
           } catch (err) {
@@ -6290,6 +7395,7 @@
         on('maintenanceLogoutBtn', 'onclick', () => {
           currentUser = null;
           isAdmin = false;
+          resetSessionNavigationState('home');
           renderApp();
         });
 
@@ -6338,17 +7444,6 @@ alter publication supabase_realtime add table public.nexus_users, public.nexus_e
           if ($('cloudDbModal')) $('cloudDbModal').classList.add('hidden');
           await initSupabaseSync();
           showToast('Cloud DB settings saved!');
-        });
-
-        // Bottom Navigation (One-time 5s banner per tab — never reappears once seen)
-        document.querySelectorAll('.nav-pill-btn').forEach((btn) => {
-          btn.onclick = () => {
-            uiState.activeNav = btn.getAttribute('data-nav');
-            renderApp();
-            if (uiState.activeNav === 'home') showOneTimeHeroBanner('home', 'homeHeroBanner');
-            if (uiState.activeNav === 'event') showOneTimeHeroBanner('events', 'eventHeroBanner');
-            if (uiState.activeNav === 'rank') showOneTimeHeroBanner('rank', 'rankHeroBanner');
-          };
         });
 
         // Home Active / Finished Tabs
@@ -6409,7 +7504,8 @@ alter publication supabase_realtime add table public.nexus_users, public.nexus_e
         on('cancelEditProfileBtn', 'onclick', () => window.closeEditProfileModal());
         on('cancelLogoutModalBtn', 'onclick', () => window.closeLogoutConfirmModal());
         on('confirmLogoutModalBtn', 'onclick', () => window.executeUserLogout());
-
+        on('closeImageLightboxBtn', 'onclick', () => window.closeImageLightbox());
+        on('closeStreamPlayerBtn', 'onclick', () => window.closeStreamPlayerModal());
         // Self-Contained Event Delegation Directly on #settingsModal
         const settingsModalEl = $('settingsModal');
         if (settingsModalEl) {
@@ -6614,7 +7710,7 @@ alter publication supabase_realtime add table public.nexus_users, public.nexus_e
           showToast('Profile saved!');
         });
 
-        // Registration & Razorpay Checkout Listeners
+        // Registration & Interactive Razorpay Checkout Listeners
         on('closeRegisterModalBtn', 'onclick', () => {
           if ($('registerCheckoutModal')) $('registerCheckoutModal').classList.add('hidden');
         });
@@ -6622,6 +7718,15 @@ alter publication supabase_realtime add table public.nexus_users, public.nexus_e
         on('proceedToPaymentBtn', 'onclick', async () => {
           const ev = state.events.find((e) => e.id === activeRegisterEventId);
           if (!ev || !currentUser) return;
+
+          const regCount = (ev.registrations || []).length;
+          const maxSlots = Number(ev.maxSlots) || 16;
+          if (regCount >= maxSlots) {
+            if ($('registerCheckoutModal')) $('registerCheckoutModal').classList.add('hidden');
+            renderApp();
+            showToast('Registration is full for this tournament.', true);
+            return;
+          }
 
           if (isRegistrationClosedNow(ev)) {
             if ($('registerCheckoutModal')) $('registerCheckoutModal').classList.add('hidden');
@@ -6636,7 +7741,7 @@ alter publication supabase_realtime add table public.nexus_users, public.nexus_e
             return;
           }
 
-          const size = getDesiredRosterCount(ev);
+          const size = getRegistrationSquadCount(ev);
           let members = [teamName];
           if (size > 1) {
             members = [];
@@ -6677,55 +7782,94 @@ alter publication supabase_realtime add table public.nexus_users, public.nexus_e
           if ($('regPaymentStep')) $('regPaymentStep').classList.remove('hidden');
         });
 
+        on('cancelSheetPayBtn', 'onclick', () => {
+          if (rzpSheetProcessing) return;
+          closeRazorpayCheckoutSheet({ cancelled: true });
+        });
+
+        document.querySelectorAll('.rzp-method-tab').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (rzpSheetProcessing) return;
+            switchRzpSheetMethod(btn.getAttribute('data-rzp-method') || 'upi');
+          });
+        });
+
+        document.querySelectorAll('.rzp-upi-app-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const appName = btn.getAttribute('data-rzp-upi-app') || 'UPI';
+            document.querySelectorAll('.rzp-upi-app-btn').forEach((b) => {
+              const active = b === btn;
+              b.className = active
+                ? 'rzp-upi-app-btn px-2.5 py-1.5 rounded-lg border border-[#3395FF] bg-blue-50 text-[#0D2366] text-[11px] font-extrabold'
+                : 'rzp-upi-app-btn px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 text-[11px] font-bold';
+            });
+            const upiInp = $('rzpUpiIdInput');
+            if (upiInp) {
+              const handleMap = { GPay: 'player@okaxis', PhonePe: 'player@ybl', Paytm: 'player@paytm', BHIM: 'player@upi' };
+              upiInp.value = handleMap[appName] || 'player@okaxis';
+            }
+          });
+        });
+
+        document.querySelectorAll('.rzp-bank-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.rzp-bank-btn').forEach((b) => {
+              const active = b === btn;
+              b.className = active
+                ? 'rzp-bank-btn p-2.5 rounded-xl border border-[#3395FF] bg-blue-50 text-[#0D2366] text-xs font-extrabold text-left'
+                : 'rzp-bank-btn p-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-bold text-left';
+            });
+          });
+        });
+
+        on('confirmSheetPayBtn', 'onclick', () => {
+          if (rzpSheetProcessing) return;
+          const ev = state.events.find((e) => e.id === activeRegisterEventId);
+          if (!ev || !pendingRegistrationDraft) return;
+
+          if (activeRzpMethod === 'upi') {
+            const upiVal = ($('rzpUpiIdInput')?.value || '').trim();
+            if (!upiVal || !upiVal.includes('@')) {
+              showToast('Please enter a valid UPI ID (e.g. player@okaxis).', true);
+              return;
+            }
+          } else if (activeRzpMethod === 'card') {
+            const cardDigits = ($('rzpCardNumberInput')?.value || '').replace(/\s+/g, '');
+            if (cardDigits.length < 12) {
+              showToast('Please enter a valid card number.', true);
+              return;
+            }
+          }
+
+          rzpSheetProcessing = true;
+          const payBtn = $('confirmSheetPayBtn');
+          const verifyBox = $('rzpSheetVerifyingBox');
+          if (payBtn) {
+            payBtn.disabled = true;
+            payBtn.classList.add('opacity-60', 'cursor-not-allowed');
+            payBtn.textContent = 'Processing...';
+          }
+          if (verifyBox) verifyBox.classList.remove('hidden');
+
+          const txId = 'pay_nexus_' + Math.random().toString(36).slice(2, 10).toUpperCase();
+
+          setTimeout(() => {
+            closeRazorpayCheckoutSheet({ cancelled: false });
+            if ($('registerCheckoutModal')) $('registerCheckoutModal').classList.remove('hidden');
+            showPaymentOutcome('success', 'Payment Successful', `Transaction ID: ${txId}`);
+            setTimeout(() => {
+              finalizeRegistration('Razorpay Paid');
+            }, 750);
+          }, 950);
+        });
+
         on('launchRazorpayBtn', 'onclick', () => {
           const ev = state.events.find((e) => e.id === activeRegisterEventId);
           if (!ev || !pendingRegistrationDraft) return;
 
-          if (typeof window.Razorpay !== 'function') {
-            showPaymentOutcome('failed', 'Payment Failed', 'Razorpay checkout unavailable. Please retry.');
-            return;
-          }
-
-          let settled = false;
-          const options = {
-            key: RAZORPAY_KEY_ID,
-            amount: Math.round(Number(ev.entryFee) * 100),
-            currency: 'INR',
-            name: 'NEXUS ARENA',
-            description: ev.title,
-            prefill: {
-              name: pendingRegistrationDraft.teamName,
-              email: currentUser?.email || 'player@nexusarena.gg'
-            },
-            theme: { color: '#E11D48' },
-            handler: function (response) {
-              settled = true;
-              showPaymentOutcome('verifying', 'Verifying Payment...', 'Securing your tournament slot (5s)...');
-              setTimeout(() => {
-                showPaymentOutcome('success', 'Payment Successful', `Payment ID: ${response.razorpay_payment_id}`);
-                setTimeout(() => finalizeRegistration('Razorpay Paid'), 1000);
-              }, 5000);
-            },
-            modal: {
-              ondismiss: function () {
-                if (!settled) {
-                  showPaymentOutcome('failed', 'Payment Failed', 'Payment window closed before completion.');
-                }
-              }
-            }
-          };
-
-          try {
-            const rzp = new window.Razorpay(options);
-            rzp.on('payment.failed', function (resp) {
-              settled = true;
-              const reason = resp?.error?.description || 'Transaction failed at gateway.';
-              showPaymentOutcome('failed', 'Payment Failed', reason);
-            });
-            rzp.open();
-          } catch (_) {
-            showPaymentOutcome('failed', 'Payment Failed', 'Unable to launch Razorpay checkout.');
-          }
+          if ($('registerCheckoutModal')) $('registerCheckoutModal').classList.add('hidden');
+          ensureAppShellVisibleAndClearOverlays();
+          openRazorpayCheckoutSheet(ev);
         });
 
         on('closeDrilldownBtn', 'onclick', () => {
@@ -6734,6 +7878,54 @@ alter publication supabase_realtime add table public.nexus_users, public.nexus_e
 
         // Delegated Click Handler
         document.addEventListener('click', (e) => {
+          const watchUpcomingBtn = e.target.closest('[data-watch-upcoming]');
+          if (watchUpcomingBtn) {
+            e.preventDefault();
+            e.stopPropagation();
+            const evTitle = watchUpcomingBtn.getAttribute('data-watch-event-title') || 'This tournament';
+            const startText = watchUpcomingBtn.getAttribute('data-watch-start-text') || '';
+            showToast('Event not yet started', true);
+            openDialog({
+              title: 'Event Not Yet Started',
+              message: startText
+                ? `${evTitle} has not started yet (Starts on ${startText}). Once the match begins, "Watch Now" will play the live stream.`
+                : `${evTitle} has not started yet. Once the match begins, "Watch Now" will play the live stream.`,
+              confirmText: 'Got It'
+            });
+            return;
+          }
+
+          const watchNowBtn = e.target.closest('[data-watch-now-url]');
+          if (watchNowBtn) {
+            e.stopPropagation();
+            const rawUrl = watchNowBtn.getAttribute('data-watch-now-url') || watchNowBtn.getAttribute('href') || '';
+            const isCustomScheme = !/^https?:\/\//i.test(normalizeSafeHttpUrl(rawUrl));
+            if (isCustomScheme) {
+              e.preventDefault();
+            }
+            openExternalWatchLink(rawUrl);
+            return;
+          }
+
+          if (e.target.id === 'streamPlayerModal' || e.target.closest('#closeStreamPlayerBtn')) {
+            window.closeStreamPlayerModal();
+            return;
+          }
+
+          if (e.target.id === 'imageLightboxModal' || e.target.closest('#closeImageLightboxBtn')) {
+            window.closeImageLightbox();
+            return;
+          }
+
+          const lightboxTrigger = e.target.closest('[data-lightbox-src]');
+          if (lightboxTrigger) {
+            e.stopPropagation();
+            const src = lightboxTrigger.getAttribute('data-lightbox-src');
+            const title = lightboxTrigger.getAttribute('data-lightbox-title') || 'Tournament Banner';
+            window.openImageLightbox(src, title);
+            return;
+          }
+
           if (e.target.closest('#openSettingsBtn')) {
             window.openSettingsModal('profile');
             return;
