@@ -45,17 +45,17 @@
     :root,
     html[data-arena-theme="regular"] {
       --bg-main: #050507;
-      --bg-card: rgba(14, 15, 20, 0.90);
+      --bg-card: rgba(14, 15, 20, 0.92);
       --bg-card-solid: #0E0F14;
-      --border-glass: rgba(239, 68, 68, 0.22);
+      --border-glass: rgba(239, 68, 68, 0.24);
       --text-main: #F8FAFC;
       --text-muted: #CBD5E1;
       --accent: #E11D48;
       --accent-secondary: #991B1B;
       --accent-soft: rgba(225, 29, 72, 0.16);
       --btn-text: #FFFFFF;
-      --nav-bg: rgba(9, 10, 14, 0.94);
-      --input-bg: rgba(10, 11, 16, 0.95);
+      --nav-bg: rgba(9, 10, 14, 0.95);
+      --input-bg: rgba(10, 11, 16, 0.96);
     }
 
     html[data-arena-theme="natural"] {
@@ -75,7 +75,7 @@
 
     html[data-arena-theme="esports"] {
       --bg-main: #040914;
-      --bg-card: rgba(10, 19, 36, 0.92);
+      --bg-card: rgba(10, 19, 36, 0.94);
       --bg-card-solid: #0A1324;
       --border-glass: rgba(56, 189, 248, 0.30);
       --text-main: #F0F9FF;
@@ -84,13 +84,13 @@
       --accent-secondary: #38BDF8;
       --accent-soft: rgba(56, 189, 248, 0.16);
       --btn-text: #FFFFFF;
-      --nav-bg: rgba(6, 12, 26, 0.94);
+      --nav-bg: rgba(6, 12, 26, 0.95);
       --input-bg: rgba(8, 15, 30, 0.96);
     }
 
     html[data-arena-theme="aesthetic"] {
       --bg-main: #1A1413;
-      --bg-card: rgba(40, 31, 29, 0.92);
+      --bg-card: rgba(40, 31, 29, 0.94);
       --bg-card-solid: #281F1D;
       --border-glass: rgba(231, 215, 201, 0.24);
       --text-main: #F7EFEA;
@@ -99,7 +99,7 @@
       --accent-secondary: #E7D7C9;
       --accent-soft: rgba(200, 125, 106, 0.20);
       --btn-text: #1A1413;
-      --nav-bg: rgba(30, 23, 22, 0.94);
+      --nav-bg: rgba(30, 23, 22, 0.95);
       --input-bg: rgba(28, 22, 21, 0.96);
     }
 
@@ -130,8 +130,13 @@
       }
     }
 
+    /* Explicit visibility rules so desktop/mobile rules never override JS gating */
     .hidden { display: none !important; }
     .noselect { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+
+    #authView:not(.hidden) { display: flex !important; }
+    #appShell:not(.hidden) { display: block !important; }
+    #maintenanceView:not(.hidden) { display: flex !important; }
 
     /* Ambient Crimson Obsidian Glow */
     .arena-cloud-layer {
@@ -628,7 +633,7 @@
   <!-- ============================
        MAINTENANCE VIEW
   ============================ -->
-  <div id="maintenanceView" class="hidden min-h-screen flex flex-col items-center justify-center px-4 text-center relative z-20">
+  <div id="maintenanceView" class="hidden min-h-screen flex-col items-center justify-center px-4 text-center relative z-20">
     <div class="arena-surface max-w-sm w-full p-6 space-y-3">
       <div class="zentra-wordmark text-2xl justify-center"><span class="zw-z">Z</span><span class="zw-entra">ENTRA</span></div>
       <h2 class="font-esports text-lg font-extrabold">ARENA MAINTENANCE</h2>
@@ -654,11 +659,11 @@
 
         <!-- Desktop Inline Navigation Bar (>= 1024px) -->
         <nav id="desktopNavBar" class="hidden lg:flex items-center gap-6" aria-label="Primary Desktop Navigation">
-          <button type="button" data-desktop-nav="home" class="desktop-nav-btn text-xs font-extrabold uppercase tracking-wider is-active-desktop">Home</button>
-          <button type="button" data-desktop-nav="standings" class="desktop-nav-btn text-xs font-extrabold uppercase tracking-wider">Events</button>
-          <button type="button" id="desktopNavPanelBtn" data-desktop-nav="panel" class="desktop-nav-btn hidden text-xs font-extrabold uppercase tracking-wider">Panel</button>
-          <button type="button" data-desktop-nav="mvp" class="desktop-nav-btn text-xs font-extrabold uppercase tracking-wider">Rank</button>
-          <button type="button" data-desktop-nav="profile" class="desktop-nav-btn text-xs font-extrabold uppercase tracking-wider">Profile</button>
+          <button type="button" data-desktop-nav="home" class="desktop-nav-btn text-xs font-extrabold uppercase tracking-wider is-active-desktop">HOME</button>
+          <button type="button" data-desktop-nav="standings" class="desktop-nav-btn text-xs font-extrabold uppercase tracking-wider">EVENTS</button>
+          <button type="button" id="desktopNavPanelBtn" data-desktop-nav="panel" class="desktop-nav-btn hidden text-xs font-extrabold uppercase tracking-wider">PANEL</button>
+          <button type="button" data-desktop-nav="rank" class="desktop-nav-btn text-xs font-extrabold uppercase tracking-wider">RANK</button>
+          <button type="button" data-desktop-nav="profile" class="desktop-nav-btn text-xs font-extrabold uppercase tracking-wider">PROFILE</button>
         </nav>
 
         <div class="flex items-center gap-2">
@@ -756,7 +761,7 @@
       </section>
 
       <!-- RANK VIEW (MVP FEED & TOURNAMENT PODIUM) -->
-      <section id="mvpTabView" class="hidden space-y-3 lg:space-y-5 fade-slide-up">
+      <section id="rankTabView" class="hidden space-y-3 lg:space-y-5 fade-slide-up">
         <div class="arena-surface p-1 rounded-2xl grid grid-cols-2 gap-1.5 max-w-md">
           <button type="button" id="rankMvpTabBtn" class="py-2 rounded-xl text-xs font-extrabold nexus-pill-active">MVP Feed</button>
           <button type="button" id="rankPodiumTabBtn" class="py-2 rounded-xl text-xs font-extrabold">Tournament Podium</button>
@@ -834,7 +839,7 @@
         <button type="button" id="navPanelBtn" data-nav="panel" class="nav-pill-btn hidden py-2 rounded-full flex flex-col items-center gap-0.5 text-[10px] font-extrabold">
           <i data-lucide="shield" class="w-4 h-4"></i><span>PANEL</span>
         </button>
-        <button type="button" data-nav="mvp" class="nav-pill-btn py-2 rounded-full flex flex-col items-center gap-0.5 text-[10px] font-extrabold">
+        <button type="button" data-nav="rank" class="nav-pill-btn py-2 rounded-full flex flex-col items-center gap-0.5 text-[10px] font-extrabold">
           <i data-lucide="trophy" class="w-4 h-4"></i><span>RANK</span>
         </button>
         <button type="button" data-nav="profile" class="nav-pill-btn py-2 rounded-full flex flex-col items-center gap-0.5 text-[10px] font-extrabold">
@@ -1333,7 +1338,7 @@
       let heroCarouselIndex = 0;
 
       let uiState = {
-        activeNav: 'home',
+        activeTab: 'home',
         eventsSelectedGame: null,
         standingsSelectedEventId: null,
         showStandingsTable: false,
@@ -1409,16 +1414,29 @@
       }
 
       function restorePersistedSession() {
+        currentUser = null;
+        isAdmin = false;
         try {
           const raw = window.sessionStorage.getItem(SESSION_KEY) || window.localStorage.getItem(SESSION_KEY);
           if (!raw) return;
           const p = JSON.parse(raw);
-          if (p.isAdmin) { isAdmin = true; currentUser = null; return; }
-          if (p.userId) {
-            const found = state.users.find((u) => u.id === p.userId);
-            if (found) { currentUser = found; isAdmin = false; }
+          if (!p || typeof p !== 'object') return;
+          if (p.isAdmin === true) {
+            isAdmin = true;
+            currentUser = null;
+            return;
           }
-        } catch (_) {}
+          if (p.userId) {
+            const found = (state.users || []).find((u) => u && u.id === p.userId);
+            if (found) {
+              currentUser = found;
+              isAdmin = false;
+            }
+          }
+        } catch (_) {
+          currentUser = null;
+          isAdmin = false;
+        }
       }
 
       function normalizeSafeHttpUrl(raw) {
@@ -1557,7 +1575,7 @@
         const av = $('editProfileAvatarPreviewImg');
         const fb = $('editProfileAvatarPreviewFallback');
         if (currentUser.avatarUrl) { av.src = currentUser.avatarUrl; av.classList.remove('hidden'); fb.classList.add('hidden'); }
-        else { av.classList.add('hidden'); fb.classList.remove('hidden'); fb.textContent = (currentUser.displayName || currentUser.username || 'P')[0].toUpperCase(); }
+        else { av.classList.add('hidden'); fb.classList.remove('hidden'); fb.textContent = (currentUser.displayName || u.username || 'P')[0].toUpperCase(); }
         const cv = $('editProfileCoverPreviewImg');
         if (currentUser.coverUrl) { cv.src = currentUser.coverUrl; cv.classList.remove('hidden'); } else cv.classList.add('hidden');
         $('editProfileModal')?.classList.remove('hidden');
@@ -1587,6 +1605,7 @@
       window.executeLogout = function () {
         currentUser = null;
         isAdmin = false;
+        uiState.activeTab = 'home';
         clearPersistedSession();
         stopHeroCarousel();
         $('logoutConfirmModal')?.classList.add('hidden');
@@ -1679,7 +1698,7 @@
         isAdmin = true;
         currentUser = null;
         persistActiveSession();
-        uiState.activeNav = 'panel';
+        uiState.activeTab = 'panel';
         renderApp();
         showToast('Admin Command Deck Unlocked');
       };
@@ -1691,7 +1710,7 @@
         if (!idRaw) { setAuthError('Enter username, email, or phone.'); return; }
         if (idRaw.toLowerCase() === 'admin') {
           if (ADMIN_PASSCODES.includes(pwRaw)) {
-            isAdmin = true; currentUser = null; persistActiveSession(); uiState.activeNav = 'panel'; renderApp(); showToast('Admin Unlocked'); return;
+            isAdmin = true; currentUser = null; persistActiveSession(); uiState.activeTab = 'panel'; renderApp(); showToast('Admin Unlocked'); return;
           }
           setAuthError('Invalid admin passcode.');
           return;
@@ -1705,7 +1724,7 @@
         );
         if (!user) { setAuthError('Account not found. Switch to Create Account.'); return; }
         if (user.password !== pwRaw) { setAuthError('Incorrect password.'); return; }
-        currentUser = user; isAdmin = false; persistActiveSession(); uiState.activeNav = 'home'; renderApp();
+        currentUser = user; isAdmin = false; persistActiveSession(); uiState.activeTab = 'home'; renderApp();
         showToast('Welcome back, ' + (user.displayName || user.username) + '!');
       };
 
@@ -1733,7 +1752,7 @@
         };
         state.users.push(user);
         currentUser = user; isAdmin = false; persistActiveSession(); saveLocalState(); upsertUserCloud(user);
-        uiState.activeNav = 'home'; renderApp();
+        uiState.activeTab = 'home'; renderApp();
         showToast('Account created!');
       };
 
@@ -1749,7 +1768,7 @@
           };
           state.users.push(user); saveLocalState(); upsertUserCloud(user);
         }
-        currentUser = user; isAdmin = false; persistActiveSession(); uiState.activeNav = 'home'; renderApp();
+        currentUser = user; isAdmin = false; persistActiveSession(); uiState.activeTab = 'home'; renderApp();
         showToast('Signed in with ' + provider);
       };
 
@@ -2089,18 +2108,34 @@
         const panelBtn = $('desktopNavPanelBtn');
         if (panelBtn) panelBtn.classList.toggle('hidden', !isAdmin);
         document.querySelectorAll('[data-desktop-nav]').forEach((btn) => {
-          btn.classList.toggle('is-active-desktop', btn.getAttribute('data-desktop-nav') === uiState.activeNav);
+          btn.classList.toggle('is-active-desktop', btn.getAttribute('data-desktop-nav') === uiState.activeTab);
         });
       }
 
       function renderApp() {
         applyTheme();
         const loggedIn = Boolean(currentUser || isAdmin);
-        $('authView')?.classList.toggle('hidden', loggedIn);
-        $('appShell')?.classList.toggle('hidden', !loggedIn || (state.maintenanceMode && !isAdmin));
-        $('bottomNav')?.classList.toggle('hidden', !loggedIn || (state.maintenanceMode && !isAdmin));
-        $('maintenanceView')?.classList.toggle('hidden', !loggedIn || !state.maintenanceMode || isAdmin);
-        if (!loggedIn) { stopHeroCarousel(); refreshIcons(); return; }
+        const authEl = $('authView');
+        const shellEl = $('appShell');
+        const navEl = $('bottomNav');
+        const maintEl = $('maintenanceView');
+
+        if (!loggedIn) {
+          authEl?.classList.remove('hidden');
+          shellEl?.classList.add('hidden');
+          navEl?.classList.add('hidden');
+          maintEl?.classList.add('hidden');
+          stopHeroCarousel();
+          refreshIcons();
+          return;
+        }
+
+        const isMaint = Boolean(state.maintenanceMode && !isAdmin);
+        authEl?.classList.add('hidden');
+        maintEl?.classList.toggle('hidden', !isMaint);
+        shellEl?.classList.toggle('hidden', isMaint);
+        navEl?.classList.toggle('hidden', isMaint);
+        if (isMaint) { stopHeroCarousel(); refreshIcons(); return; }
 
         if ($('topUserBadge')) $('topUserBadge').textContent = isAdmin ? 'ADMIN' : '@' + currentUser.username;
         $('adminDeckQuickBtn')?.classList.toggle('hidden', !isAdmin);
@@ -2114,21 +2149,28 @@
           dock.classList.toggle('grid-cols-4', !isAdmin);
         }
 
-        if (!isAdmin && uiState.activeNav === 'panel') uiState.activeNav = 'home';
+        if (!isAdmin && uiState.activeTab === 'panel') uiState.activeTab = 'home';
 
         syncDesktopNav();
 
-        ['home', 'standings', 'mvp', 'profile', 'panel'].forEach((k) => {
-          $(k + 'TabView')?.classList.toggle('hidden', uiState.activeNav !== k);
+        const tabViewMap = {
+          home: 'homeTabView',
+          standings: 'standingsTabView',
+          rank: 'rankTabView',
+          profile: 'profileTabView',
+          panel: 'panelTabView'
+        };
+        Object.entries(tabViewMap).forEach(([key, viewId]) => {
+          $(viewId)?.classList.toggle('hidden', uiState.activeTab !== key);
         });
 
-        if (uiState.activeNav !== 'home') stopHeroCarousel();
+        if (uiState.activeTab !== 'home') stopHeroCarousel();
 
-        if (uiState.activeNav === 'home') renderHome();
-        if (uiState.activeNav === 'standings') renderStandingsTab();
-        if (uiState.activeNav === 'mvp') renderRank();
-        if (uiState.activeNav === 'profile') renderProfile();
-        if (uiState.activeNav === 'panel') renderAdminPanel();
+        if (uiState.activeTab === 'home') renderHome();
+        if (uiState.activeTab === 'standings') renderStandingsTab();
+        if (uiState.activeTab === 'rank') renderRank();
+        if (uiState.activeTab === 'profile') renderProfile();
+        if (uiState.activeTab === 'panel') renderAdminPanel();
 
         refreshIcons();
         requestAnimationFrame(positionNavPill);
@@ -2142,7 +2184,7 @@
         if (!btns.length) return;
         let activeBtn = btns[0];
         btns.forEach((b) => {
-          const isAct = b.getAttribute('data-nav') === uiState.activeNav;
+          const isAct = b.getAttribute('data-nav') === uiState.activeTab;
           b.classList.toggle('is-active-nav', isAct);
           if (isAct) activeBtn = b;
         });
@@ -2180,7 +2222,7 @@
         const listEl = $('homeFeaturedEventsList');
         if (listEl) {
           listEl.innerHTML = featuredEvents.length === 0
-            ? '<div class="arena-surface lg:col-span-3 p-6 text-center text-xs text-slate-300">No featured events yet. Check all tournaments in <strong>Events</strong>.</div>'
+            ? '<div class="arena-surface lg:col-span-3 p-6 text-center text-xs text-slate-300">No featured events yet. Check all tournaments in <strong>EVENTS</strong>.</div>'
             : featuredEvents.map((ev) => renderEventCardHtml(ev)).join('');
         }
       }
@@ -2741,7 +2783,7 @@
         ].join('');
       };
       window.jumpToEventStandings = function (evId) {
-        uiState.activeNav = 'standings';
+        uiState.activeTab = 'standings';
         uiState.standingsSelectedEventId = evId;
         uiState.showStandingsTable = true;
         renderApp();
@@ -2874,12 +2916,29 @@
       /* ============================
          EVENT BINDINGS
       ============================ */
+      function switchTab(tab) {
+        if (!tab) return;
+        if (!isAdmin && tab === 'panel') tab = 'home';
+        if (tab === uiState.activeTab) {
+          uiState.eventsSelectedGame = null;
+          uiState.showStandingsTable = false;
+          uiState.standingsSelectedEventId = null;
+          uiState.rankSelectedGame = null;
+          uiState.rankSelectedEventId = null;
+          uiState.recordsOpen = false;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          uiState.activeTab = tab;
+        }
+        renderApp();
+      }
+
       function bindEvents() {
         $('signInSubmitBtn')?.addEventListener('click', (e) => { e.preventDefault(); window.handleSignIn(); });
         $('signUpSubmitBtn')?.addEventListener('click', (e) => { e.preventDefault(); window.handleSignUp(); });
 
         $('homeViewAllEventsBtn')?.addEventListener('click', () => {
-          uiState.activeNav = 'standings';
+          uiState.activeTab = 'standings';
           uiState.showStandingsTable = false;
           uiState.eventsSelectedGame = null;
           renderApp();
@@ -2889,26 +2948,14 @@
         $('desktopNavBar')?.addEventListener('click', (e) => {
           const btn = e.target.closest('[data-desktop-nav]');
           if (!btn) return;
-          const nav = btn.getAttribute('data-desktop-nav');
-          if (nav === uiState.activeNav) {
-            uiState.eventsSelectedGame = null;
-            uiState.showStandingsTable = false;
-            uiState.standingsSelectedEventId = null;
-            uiState.rankSelectedGame = null;
-            uiState.rankSelectedEventId = null;
-            uiState.recordsOpen = false;
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          } else {
-            uiState.activeNav = nav;
-          }
-          renderApp();
+          switchTab(btn.getAttribute('data-desktop-nav'));
         });
 
         $('rankMvpTabBtn')?.addEventListener('click', () => { uiState.rankSubTab = 'mvp'; uiState.rankSelectedEventId = null; renderApp(); });
         $('rankPodiumTabBtn')?.addEventListener('click', () => { uiState.rankSubTab = 'podium'; uiState.rankSelectedEventId = null; renderApp(); });
         $('openPlayerRecordsBtn')?.addEventListener('click', () => { uiState.recordsOpen = true; renderApp(); });
         $('closePlayerRecordsBtn')?.addEventListener('click', () => { uiState.recordsOpen = false; renderApp(); });
-        $('adminDeckQuickBtn')?.addEventListener('click', () => { uiState.activeNav = 'panel'; renderApp(); });
+        $('adminDeckQuickBtn')?.addEventListener('click', () => { switchTab('panel'); });
 
         // Draggable Liquid-Glass Bottom Nav
         const dock = $('bottomNavDock');
@@ -2916,19 +2963,7 @@
           dock.addEventListener('click', (e) => {
             const btn = e.target.closest('[data-nav]');
             if (!btn) return;
-            const nav = btn.getAttribute('data-nav');
-            if (nav === uiState.activeNav) {
-              uiState.eventsSelectedGame = null;
-              uiState.showStandingsTable = false;
-              uiState.standingsSelectedEventId = null;
-              uiState.rankSelectedGame = null;
-              uiState.rankSelectedEventId = null;
-              uiState.recordsOpen = false;
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            } else {
-              uiState.activeNav = nav;
-            }
-            renderApp();
+            switchTab(btn.getAttribute('data-nav'));
           });
 
           let dragging = false;
@@ -2961,9 +2996,8 @@
             if (!dragging) return;
             dragging = false;
             const nav = moveToPointer(e.clientX);
-            if (nav && nav !== uiState.activeNav) {
-              uiState.activeNav = nav;
-              renderApp();
+            if (nav && nav !== uiState.activeTab) {
+              switchTab(nav);
             } else {
               positionNavPill();
             }
@@ -3023,8 +3057,8 @@
         document.addEventListener('pointermove', cancelBannerHold);
 
         // Admin Controls
-        $('adminExitBtn')?.addEventListener('click', () => { isAdmin = false; currentUser = null; clearPersistedSession(); renderApp(); });
-        $('maintenanceLogoutBtn')?.addEventListener('click', () => { isAdmin = false; currentUser = null; clearPersistedSession(); renderApp(); });
+        $('adminExitBtn')?.addEventListener('click', () => { isAdmin = false; currentUser = null; uiState.activeTab = 'home'; clearPersistedSession(); renderApp(); });
+        $('maintenanceLogoutBtn')?.addEventListener('click', () => { isAdmin = false; currentUser = null; uiState.activeTab = 'home'; clearPersistedSession(); renderApp(); });
         $('adminToggleMaintenanceBtn')?.addEventListener('click', () => { state.maintenanceMode = !state.maintenanceMode; saveLocalState(); renderApp(); });
 
         $('adminOpenCreateEventBtn')?.addEventListener('click', () => {
@@ -3183,7 +3217,7 @@
         // Global Delegated Clicks
         document.addEventListener('click', async (e) => {
           if (e.target.closest('[data-goto-events]')) {
-            uiState.activeNav = 'standings'; uiState.showStandingsTable = false; renderApp(); return;
+            uiState.activeTab = 'standings'; uiState.showStandingsTable = false; renderApp(); return;
           }
           const lb = e.target.closest('[data-lightbox-src]');
           if (lb) { $('imageLightboxImg').src = lb.getAttribute('data-lightbox-src'); $('imageLightboxModal')?.classList.remove('hidden'); return; }
@@ -3199,7 +3233,7 @@
 
           const openSt = e.target.closest('[data-open-standings]');
           if (openSt) {
-            uiState.activeNav = 'standings';
+            uiState.activeTab = 'standings';
             uiState.standingsSelectedEventId = openSt.getAttribute('data-open-standings');
             uiState.showStandingsTable = true;
             renderApp();
