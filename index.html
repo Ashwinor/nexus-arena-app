@@ -247,6 +247,31 @@
       color: var(--text-main) !important;
     }
 
+    .desktop-nav-btn {
+      position: relative;
+      color: var(--text-muted);
+      transition: color 160ms ease;
+    }
+    .desktop-nav-btn:hover,
+    .desktop-nav-btn.is-active-desktop {
+      color: #FFFFFF;
+    }
+    html[data-arena-theme="natural"] .desktop-nav-btn:hover,
+    html[data-arena-theme="natural"] .desktop-nav-btn.is-active-desktop {
+      color: #090D16;
+    }
+    .desktop-nav-btn.is-active-desktop::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -10px;
+      height: 2px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.8);
+    }
+
     .translucent-red-btn {
       background: linear-gradient(135deg, rgba(225, 29, 72, 0.20) 0%, rgba(153, 27, 27, 0.34) 100%);
       border: 1px solid rgba(239, 68, 68, 0.62);
@@ -393,7 +418,7 @@
       color: #FFFFFF;
     }
 
-    /* Draggable Liquid-Glass Bottom Navigation Dock */
+    /* Draggable Liquid-Glass Bottom Navigation Dock (Mobile/Tablet) */
     #bottomNavDock {
       background: var(--nav-bg) !important;
       border: 1px solid var(--border-glass) !important;
@@ -615,90 +640,124 @@
   <!-- ============================
        MAIN APP SHELL
   ============================ -->
-  <div id="appShell" class="hidden min-h-screen pb-24 relative z-10">
+  <div id="appShell" class="hidden min-h-screen pb-24 lg:pb-12 relative z-10">
     <header class="arena-header sticky top-0 z-30 backdrop-blur-xl">
-      <div class="max-w-[480px] mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <svg viewBox="0 0 240 220" class="w-7 h-7 drop-shadow-[0_0_8px_rgba(239,68,68,0.65)] shrink-0">
+      <div class="max-w-[480px] lg:max-w-[1280px] mx-auto px-3.5 lg:px-6 py-2.5 lg:py-3.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <svg viewBox="0 0 240 220" class="w-7 h-7 lg:w-8 lg:h-8 drop-shadow-[0_0_8px_rgba(239,68,68,0.65)] shrink-0">
             <polygon points="10,16 230,16 120,206" fill="#050507" stroke="#EF4444" stroke-width="14" stroke-linejoin="miter" />
             <polygon points="36,32 204,32 120,176" fill="#050507" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="miter" />
             <path d="M72,58 L174,58 L112,124 L158,124 L145,142 L68,142 L130,76 L85,76 Z" fill="#EF4444" />
           </svg>
-          <span class="zentra-wordmark text-base"><span class="zw-z">Z</span><span class="zw-entra">ENTRA</span></span>
+          <span class="zentra-wordmark text-base lg:text-xl"><span class="zw-z">Z</span><span class="zw-entra">ENTRA</span></span>
         </div>
+
+        <!-- Desktop Inline Navigation Bar (>= 1024px) -->
+        <nav id="desktopNavBar" class="hidden lg:flex items-center gap-6" aria-label="Primary Desktop Navigation">
+          <button type="button" data-desktop-nav="home" class="desktop-nav-btn text-xs font-extrabold uppercase tracking-wider is-active-desktop">Home</button>
+          <button type="button" data-desktop-nav="standings" class="desktop-nav-btn text-xs font-extrabold uppercase tracking-wider">Events</button>
+          <button type="button" id="desktopNavPanelBtn" data-desktop-nav="panel" class="desktop-nav-btn hidden text-xs font-extrabold uppercase tracking-wider">Panel</button>
+          <button type="button" data-desktop-nav="mvp" class="desktop-nav-btn text-xs font-extrabold uppercase tracking-wider">Rank</button>
+          <button type="button" data-desktop-nav="profile" class="desktop-nav-btn text-xs font-extrabold uppercase tracking-wider">Profile</button>
+        </nav>
+
         <div class="flex items-center gap-2">
-          <button type="button" onclick="window.openGlobalSearchModal()" class="p-2 rounded-xl glass-bar-tile" aria-label="Search">
+          <button type="button" onclick="window.openGlobalSearchModal()" class="p-2 lg:px-3 lg:py-2 rounded-xl glass-bar-tile flex items-center gap-1.5" aria-label="Search">
             <i data-lucide="search" class="w-4 h-4"></i>
+            <span class="hidden lg:inline text-xs font-bold">Search</span>
           </button>
-          <span id="topUserBadge" class="px-2.5 py-1 rounded-lg glass-bar-tile text-[11px] font-extrabold truncate max-w-[110px]">Player</span>
+          <button type="button" onclick="window.openSettingsModal()" class="hidden lg:inline-flex p-2 rounded-xl glass-bar-tile" aria-label="Settings">
+            <i data-lucide="settings" class="w-4 h-4"></i>
+          </button>
+          <span id="topUserBadge" class="px-2.5 py-1 rounded-lg glass-bar-tile text-[11px] font-extrabold truncate max-w-[110px] lg:max-w-[160px]">Player</span>
         </div>
       </div>
     </header>
 
-    <main class="max-w-[480px] mx-auto px-3.5 pt-3.5 space-y-4">
+    <main class="max-w-[480px] lg:max-w-[1280px] mx-auto px-3.5 lg:px-6 pt-3.5 lg:pt-6 space-y-4 lg:space-y-6">
       <!-- HOME VIEW -->
-      <section id="homeTabView" class="space-y-4 fade-slide-up">
+      <section id="homeTabView" class="space-y-4 lg:space-y-6 fade-slide-up">
         <div id="homeHeroCarouselWrap"></div>
-        <div class="space-y-2.5">
+        <div class="space-y-2.5 lg:space-y-3.5">
           <div class="flex items-center justify-between px-0.5">
-            <h2 class="font-esports text-xs font-black uppercase tracking-wider flex items-center gap-1.5">
+            <h2 class="font-esports text-xs lg:text-sm font-black uppercase tracking-wider flex items-center gap-1.5">
               <span class="w-1.5 h-3.5 rounded-full bg-red-500"></span>
               <span>Featured Events</span>
             </h2>
-            <button type="button" id="homeViewAllEventsBtn" class="text-[11px] font-extrabold text-red-400 hover:underline flex items-center gap-0.5">
+            <button type="button" id="homeViewAllEventsBtn" class="text-[11px] lg:text-xs font-extrabold text-red-400 hover:underline flex items-center gap-0.5">
               <span>View All</span><i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
             </button>
           </div>
-          <div id="homeFeaturedEventsList" class="space-y-2.5"></div>
+          <div id="homeFeaturedEventsList" class="space-y-2.5 lg:space-y-0 lg:grid lg:grid-cols-3 lg:gap-4"></div>
         </div>
       </section>
 
       <!-- EVENTS & DEDICATED STANDINGS VIEW -->
-      <section id="standingsTabView" class="hidden space-y-3 fade-slide-up">
+      <section id="standingsTabView" class="hidden space-y-3 lg:space-y-5 fade-slide-up">
         <div id="standingsSelectorWrap" class="space-y-2.5"></div>
         <div id="homeStandingsContainer" class="space-y-3"></div>
       </section>
 
       <!-- ADMIN COMMAND DECK (PANEL TAB) -->
-      <section id="panelTabView" class="hidden space-y-3.5 fade-slide-up">
-        <div class="arena-surface p-4 space-y-3">
+      <section id="panelTabView" class="hidden space-y-3.5 lg:space-y-5 fade-slide-up">
+        <div class="arena-surface p-4 lg:p-6 space-y-4">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <div class="font-esports text-sm font-black nexus-arena-gradient-text uppercase">Admin Command Deck</div>
-              <div class="text-[10px] text-slate-300">Tournaments, Hero Banners &amp; Cloud Sync</div>
+              <div class="font-esports text-sm lg:text-lg font-black nexus-arena-gradient-text uppercase">Admin Command Deck</div>
+              <div class="text-[10px] lg:text-xs text-slate-300">Tournaments, Hero Banners &amp; Cloud Sync</div>
             </div>
-            <button type="button" id="adminExitBtn" class="px-3 py-2 rounded-xl bg-crimsonRose text-white text-[11px] font-extrabold">Exit Admin</button>
+            <button type="button" id="adminExitBtn" class="px-3 py-2 lg:px-4 lg:py-2.5 rounded-xl bg-crimsonRose text-white text-[11px] lg:text-xs font-extrabold">Exit Admin</button>
           </div>
-          <div class="grid grid-cols-2 gap-2.5">
-            <div class="p-3 rounded-xl glass-bar-tile flex items-center justify-between">
-              <span class="text-[10px] font-bold uppercase text-slate-300">Active Events</span>
-              <span id="adminStatEvents" class="font-esports text-xl font-black text-white">0</span>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 lg:gap-3.5">
+            <div class="p-3 lg:p-4 rounded-xl glass-bar-tile flex items-center justify-between">
+              <span class="text-[10px] lg:text-xs font-bold uppercase text-slate-300">Active Events</span>
+              <span id="adminStatEvents" class="font-esports text-xl lg:text-2xl font-black text-white">0</span>
             </div>
-            <div class="p-3 rounded-xl glass-bar-tile flex items-center justify-between">
-              <span class="text-[10px] font-bold uppercase text-slate-300">Live Now</span>
-              <span id="adminStatLive" class="font-esports text-xl font-black text-emerald-400">0</span>
+            <div class="p-3 lg:p-4 rounded-xl glass-bar-tile flex items-center justify-between">
+              <span class="text-[10px] lg:text-xs font-bold uppercase text-slate-300">Live Now</span>
+              <span id="adminStatLive" class="font-esports text-xl lg:text-2xl font-black text-emerald-400">0</span>
+            </div>
+            <div class="p-3 lg:p-4 rounded-xl glass-bar-tile flex items-center justify-between">
+              <span class="text-[10px] lg:text-xs font-bold uppercase text-slate-300">Total Teams</span>
+              <span id="adminStatTeams" class="font-esports text-xl lg:text-2xl font-black text-sky-400">0</span>
+            </div>
+            <div class="p-3 lg:p-4 rounded-xl glass-bar-tile flex items-center justify-between">
+              <span class="text-[10px] lg:text-xs font-bold uppercase text-slate-300">Banners</span>
+              <span id="adminStatBanners" class="font-esports text-xl lg:text-2xl font-black text-champGold">0</span>
             </div>
           </div>
-          <button type="button" id="adminOpenCreateEventBtn" class="w-full p-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white text-left font-esports text-xs font-extrabold uppercase flex items-center justify-between">
-            <span>+ Create Tournament</span><i data-lucide="plus-circle" class="w-4 h-4"></i>
-          </button>
-          <button type="button" id="adminOpenPushEventBtn" class="w-full p-3.5 rounded-xl bg-gradient-to-r from-orange-500 to-red-600 text-white text-left font-esports text-xs font-extrabold uppercase flex items-center justify-between">
-            <span>+ Push Event Banner</span><i data-lucide="image-plus" class="w-4 h-4"></i>
-          </button>
-          <div class="grid grid-cols-2 gap-2.5">
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-2.5 lg:gap-3">
+            <button type="button" id="adminOpenCreateEventBtn" class="w-full p-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white text-left font-esports text-xs font-extrabold uppercase flex items-center justify-between">
+              <span>+ Create Tournament</span><i data-lucide="plus-circle" class="w-4 h-4"></i>
+            </button>
+            <button type="button" id="adminOpenPushEventBtn" class="w-full p-3.5 rounded-xl bg-gradient-to-r from-orange-500 to-red-600 text-white text-left font-esports text-xs font-extrabold uppercase flex items-center justify-between">
+              <span>+ Push Event Banner</span><i data-lucide="image-plus" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 lg:gap-3">
             <button type="button" id="adminOpenCloudDbBtn" class="p-3 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold">Cloud DB Sync</button>
             <button type="button" id="adminToggleMaintenanceBtn" class="p-3 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold">Maintenance: OFF</button>
           </div>
         </div>
-        <div class="space-y-2">
-          <div class="text-[10px] font-extrabold uppercase tracking-wider text-orange-400 px-1">Manage Push Banners (Hold to Edit)</div>
-          <div id="adminUpcomingPreviewList" class="space-y-2"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="space-y-2">
+            <div class="text-[10px] lg:text-xs font-extrabold uppercase tracking-wider text-sky-400 px-1">Manage Tournaments</div>
+            <div id="adminEventsManageList" class="space-y-2"></div>
+          </div>
+          <div class="space-y-2">
+            <div class="text-[10px] lg:text-xs font-extrabold uppercase tracking-wider text-orange-400 px-1">Manage Push Banners (Hold to Edit)</div>
+            <div id="adminUpcomingPreviewList" class="space-y-2"></div>
+          </div>
         </div>
       </section>
 
       <!-- RANK VIEW (MVP FEED & TOURNAMENT PODIUM) -->
-      <section id="mvpTabView" class="hidden space-y-3 fade-slide-up">
-        <div class="arena-surface p-1 rounded-2xl grid grid-cols-2 gap-1.5">
+      <section id="mvpTabView" class="hidden space-y-3 lg:space-y-5 fade-slide-up">
+        <div class="arena-surface p-1 rounded-2xl grid grid-cols-2 gap-1.5 max-w-md">
           <button type="button" id="rankMvpTabBtn" class="py-2 rounded-xl text-xs font-extrabold nexus-pill-active">MVP Feed</button>
           <button type="button" id="rankPodiumTabBtn" class="py-2 rounded-xl text-xs font-extrabold">Tournament Podium</button>
         </div>
@@ -707,9 +766,9 @@
       </section>
 
       <!-- PROFILE VIEW -->
-      <section id="profileTabView" class="hidden space-y-3 fade-slide-up">
+      <section id="profileTabView" class="hidden space-y-3 lg:space-y-5 fade-slide-up">
         <div class="arena-surface overflow-hidden">
-          <div class="relative h-36 w-full bg-gradient-to-r from-red-900/50 via-crimsonRose/30 to-slate-900/70">
+          <div class="relative h-36 lg:h-56 w-full bg-gradient-to-r from-red-900/50 via-crimsonRose/30 to-slate-900/70">
             <img id="profileCoverImg" src="" alt="Cover" class="hidden w-full h-full object-cover" />
             <div class="absolute top-3 right-3 flex items-center gap-2">
               <button type="button" id="adminDeckQuickBtn" class="hidden px-2.5 py-2 rounded-xl bg-amber-400 text-slate-950 text-[10px] font-extrabold uppercase">Admin Deck</button>
@@ -718,44 +777,52 @@
               </button>
             </div>
           </div>
-          <div class="px-4 pb-5 -mt-11 relative z-10 flex flex-col items-center text-center">
-            <div class="w-20 h-20 rounded-full p-0.5 nexus-trophy-badge">
-              <div class="w-full h-full rounded-full overflow-hidden bg-slateCard flex items-center justify-center">
-                <img id="profileAvatarImg" src="" alt="Avatar" class="hidden w-full h-full object-cover" />
-                <span id="profileAvatarFallback" class="font-esports text-2xl font-black text-white">P</span>
+          <div class="px-4 lg:px-6 pb-5 -mt-11 lg:-mt-14 relative z-10 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 text-center lg:text-left">
+            <div class="flex flex-col lg:flex-row items-center lg:items-end gap-3.5">
+              <div class="w-20 h-20 lg:w-28 lg:h-28 rounded-full p-0.5 nexus-trophy-badge shrink-0">
+                <div class="w-full h-full rounded-full overflow-hidden bg-slateCard flex items-center justify-center">
+                  <img id="profileAvatarImg" src="" alt="Avatar" class="hidden w-full h-full object-cover" />
+                  <span id="profileAvatarFallback" class="font-esports text-2xl lg:text-3xl font-black text-white">P</span>
+                </div>
+              </div>
+              <div>
+                <h2 id="profileDisplayName" class="mt-1 font-esports text-xl lg:text-2xl font-extrabold">Player</h2>
+                <p id="profileHandleText" class="text-xs text-slate-300">@player</p>
+                <div id="profileEquippedBadgeBanner" class="hidden mt-1.5"></div>
+                <p id="profileBioText" class="hidden mt-1.5 text-xs text-slate-300 max-w-md"></p>
               </div>
             </div>
-            <h2 id="profileDisplayName" class="mt-2 font-esports text-xl font-extrabold">Player</h2>
-            <p id="profileHandleText" class="text-xs text-slate-300">@player</p>
-            <div id="profileEquippedBadgeBanner" class="hidden mt-2"></div>
-            <p id="profileBioText" class="hidden mt-1.5 text-xs text-slate-300"></p>
-            <div class="mt-4 w-full grid grid-cols-3 gap-2">
-              <div class="p-2.5 rounded-xl glass-bar-tile"><div id="statEventsJoined" class="font-esports text-lg font-extrabold">0</div><div class="text-[10px]">Events</div></div>
-              <div class="p-2.5 rounded-xl glass-bar-tile"><div id="statPodiums" class="font-esports text-lg font-extrabold text-champGold">0</div><div class="text-[10px]">Podiums</div></div>
-              <div class="p-2.5 rounded-xl glass-bar-tile"><div id="statBadgesCount" class="font-esports text-lg font-extrabold">0/3</div><div class="text-[10px]">Badges</div></div>
+            <div class="w-full lg:w-auto flex flex-col lg:flex-row items-stretch lg:items-center gap-3">
+              <div class="grid grid-cols-3 gap-2 lg:gap-3">
+                <div class="p-2.5 lg:px-4 rounded-xl glass-bar-tile text-center"><div id="statEventsJoined" class="font-esports text-lg font-extrabold">0</div><div class="text-[10px]">Events</div></div>
+                <div class="p-2.5 lg:px-4 rounded-xl glass-bar-tile text-center"><div id="statPodiums" class="font-esports text-lg font-extrabold text-champGold">0</div><div class="text-[10px]">Podiums</div></div>
+                <div class="p-2.5 lg:px-4 rounded-xl glass-bar-tile text-center"><div id="statBadgesCount" class="font-esports text-lg font-extrabold">0/3</div><div class="text-[10px]">Badges</div></div>
+              </div>
+              <button type="button" id="openPlayerRecordsBtn" class="py-2.5 lg:px-5 rounded-xl nexus-cta-gradient text-xs font-extrabold uppercase whitespace-nowrap">PLAYER RECORDS</button>
             </div>
-            <button type="button" id="openPlayerRecordsBtn" class="mt-3 w-full py-2.5 rounded-xl nexus-cta-gradient text-xs font-extrabold uppercase">PLAYER RECORDS</button>
           </div>
         </div>
-        <div id="playerRecordsPanel" class="hidden arena-surface p-4 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <h3 class="font-esports text-sm font-extrabold">PLAYER RECORDS</h3>
-            <button type="button" id="closePlayerRecordsBtn" class="p-1.5 rounded-lg glass-bar-tile"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div id="playerRecordsPanel" class="hidden arena-surface p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-esports text-sm font-extrabold">PLAYER RECORDS</h3>
+              <button type="button" id="closePlayerRecordsBtn" class="p-1.5 rounded-lg glass-bar-tile"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <div id="playerRecordsBody" class="space-y-2"></div>
           </div>
-          <div id="playerRecordsBody" class="space-y-2"></div>
-        </div>
-        <div class="arena-surface p-3.5 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold">Achievements</span>
-            <span id="profileAchievementsPill" class="text-[10px] font-bold text-champGold">0 Podiums</span>
+          <div class="arena-surface p-3.5 lg:p-5 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs lg:text-sm font-extrabold">Achievements</span>
+              <span id="profileAchievementsPill" class="text-[10px] font-bold text-champGold">0 Podiums</span>
+            </div>
+            <div id="achievementsCollapseBody" class="space-y-2"></div>
           </div>
-          <div id="achievementsCollapseBody" class="space-y-2"></div>
         </div>
       </section>
     </main>
 
-    <!-- DYNAMIC LIQUID-GLASS BOTTOM NAVIGATION DOCK (4 Tabs User / 5 Tabs Admin) -->
-    <nav id="bottomNav" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-[460px]">
+    <!-- DYNAMIC LIQUID-GLASS BOTTOM NAVIGATION DOCK (Mobile/Tablet < 1024px) -->
+    <nav id="bottomNav" class="lg:hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-[460px]">
       <div id="bottomNavDock" class="arena-surface rounded-full p-1.5 grid grid-cols-4 gap-1 relative shadow-2xl">
         <div id="bottomNavLiquidPill" aria-hidden="true"></div>
         <button type="button" data-nav="home" class="nav-pill-btn py-2 rounded-full flex flex-col items-center gap-0.5 text-[10px] font-extrabold is-active-nav">
@@ -1886,20 +1953,20 @@
       function renderEventBannerCard(it) {
         const hasDetails = it.category || it.prizePool || it.comingDate || it.entryFee || it.showRegisterBtn;
         const regAction = it.registerUrl
-          ? '<a href="' + escapeHtml(normalizeSafeHttpUrl(it.registerUrl)) + '" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-red-600 text-white text-[10px] font-extrabold uppercase shrink-0">Register Now</a>'
-          : '<button type="button" data-goto-events="1" class="px-3 py-1.5 rounded-lg bg-red-600 text-white text-[10px] font-extrabold uppercase shrink-0">Register Now</button>';
+          ? '<a href="' + escapeHtml(normalizeSafeHttpUrl(it.registerUrl)) + '" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 lg:px-4 lg:py-2 rounded-lg bg-red-600 text-white text-[10px] lg:text-xs font-extrabold uppercase shrink-0">Register Now</a>'
+          : '<button type="button" data-goto-events="1" class="px-3 py-1.5 lg:px-4 lg:py-2 rounded-lg bg-red-600 text-white text-[10px] lg:text-xs font-extrabold uppercase shrink-0">Register Now</button>';
 
         return '<div class="arena-surface overflow-hidden relative rounded-2xl border border-red-500/25 select-none" data-banner-id="' + escapeHtml(it.id) + '">' +
-          '<img src="' + escapeHtml(it.bannerUrl) + '" data-lightbox-src="' + escapeHtml(it.bannerUrl) + '" alt="' + escapeHtml(it.title) + '" class="w-full h-44 object-cover block cursor-zoom-in" />' +
+          '<img src="' + escapeHtml(it.bannerUrl) + '" data-lightbox-src="' + escapeHtml(it.bannerUrl) + '" alt="' + escapeHtml(it.title) + '" class="w-full h-44 lg:h-[380px] object-cover block cursor-zoom-in" />' +
           (hasDetails ? '<div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-transparent pointer-events-none"></div>' : '') +
-          '<div class="absolute inset-x-0 bottom-0 p-3.5 flex items-end justify-between gap-2">' +
-            '<div class="min-w-0 space-y-1">' +
+          '<div class="absolute inset-x-0 bottom-0 p-3.5 lg:p-7 flex items-end justify-between gap-2">' +
+            '<div class="min-w-0 space-y-1 lg:space-y-2 max-w-2xl">' +
               '<div class="flex items-center gap-1.5 flex-wrap">' +
-                (it.category ? '<span class="px-2 py-0.5 rounded bg-red-600/90 text-white text-[9px] font-black uppercase">' + escapeHtml(it.category) + '</span>' : '') +
-                (it.entryFee ? '<span class="px-2 py-0.5 rounded bg-white/15 text-slate-100 text-[9px] font-bold backdrop-blur-sm">Entry: ' + escapeHtml(it.entryFee) + '</span>' : '') +
+                (it.category ? '<span class="px-2 py-0.5 rounded bg-red-600/90 text-white text-[9px] lg:text-[10px] font-black uppercase">' + escapeHtml(it.category) + '</span>' : '') +
+                (it.entryFee ? '<span class="px-2 py-0.5 rounded bg-white/15 text-slate-100 text-[9px] lg:text-[10px] font-bold backdrop-blur-sm">Entry: ' + escapeHtml(it.entryFee) + '</span>' : '') +
               '</div>' +
-              '<div class="font-esports text-sm font-black text-white truncate drop-shadow">' + escapeHtml(it.title) + '</div>' +
-              '<div class="flex items-center gap-3 text-[10px] font-bold text-slate-200">' +
+              '<div class="font-esports text-sm lg:text-3xl font-black text-white truncate drop-shadow">' + escapeHtml(it.title) + '</div>' +
+              '<div class="flex items-center gap-3 text-[10px] lg:text-xs font-bold text-slate-200">' +
                 (it.comingDate ? '<span>' + escapeHtml(formatShortDateTime(it.comingDate)) + '</span>' : '') +
                 (it.prizePool ? '<span class="text-champGold">Prize: ' + escapeHtml(it.prizePool) + '</span>' : '') +
               '</div>' +
@@ -1939,21 +2006,23 @@
 
         const showStandingsBtn = isAdmin || started || ended;
 
-        return '<div class="arena-surface p-3.5 space-y-2.5">' +
-          (ev.bannerUrl ? '<img src="' + escapeHtml(ev.bannerUrl) + '" data-lightbox-src="' + escapeHtml(ev.bannerUrl) + '" class="w-full h-32 object-cover rounded-xl cursor-zoom-in" />' : '') +
-          '<div class="flex items-start justify-between gap-2">' +
-            '<div class="min-w-0">' +
-              '<div class="flex items-center gap-1.5 flex-wrap mb-1">' +
-                '<span class="text-[9px] font-black uppercase text-sky-400">' + escapeHtml(grpLabel) + ' • ' + escapeHtml(ev.pointStyle || '5v5') + '</span>' +
-                statusBadgeHtml +
-                (ev.isFeatured ? '<span class="px-1.5 py-0.5 rounded bg-champGold/20 border border-champGold/50 text-champGold text-[8px] font-black uppercase">★ Featured</span>' : '') +
+        return '<div class="arena-surface p-3.5 lg:p-4 space-y-2.5 flex flex-col justify-between">' +
+          '<div class="space-y-2.5">' +
+            (ev.bannerUrl ? '<img src="' + escapeHtml(ev.bannerUrl) + '" data-lightbox-src="' + escapeHtml(ev.bannerUrl) + '" class="w-full h-32 lg:h-40 object-cover rounded-xl cursor-zoom-in" />' : '') +
+            '<div class="flex items-start justify-between gap-2">' +
+              '<div class="min-w-0">' +
+                '<div class="flex items-center gap-1.5 flex-wrap mb-1">' +
+                  '<span class="text-[9px] font-black uppercase text-sky-400">' + escapeHtml(grpLabel) + ' • ' + escapeHtml(ev.pointStyle || '5v5') + '</span>' +
+                  statusBadgeHtml +
+                  (ev.isFeatured ? '<span class="px-1.5 py-0.5 rounded bg-champGold/20 border border-champGold/50 text-champGold text-[8px] font-black uppercase">★ Featured</span>' : '') +
+                '</div>' +
+                '<h4 class="font-esports text-base font-extrabold truncate">' + escapeHtml(ev.title) + '</h4>' +
               '</div>' +
-              '<h4 class="font-esports text-base font-extrabold truncate">' + escapeHtml(ev.title) + '</h4>' +
+              '<span class="font-esports text-sm font-extrabold text-champGold shrink-0">₹' + Number(ev.prizePool || 0).toLocaleString('en-IN') + '</span>' +
             '</div>' +
-            '<span class="font-esports text-sm font-extrabold text-champGold shrink-0">₹' + Number(ev.prizePool || 0).toLocaleString('en-IN') + '</span>' +
+            metaBoxHtml +
           '</div>' +
-          metaBoxHtml +
-          '<div class="flex flex-wrap gap-2">' +
+          '<div class="flex flex-wrap gap-2 pt-1">' +
             (showStandingsBtn ? '<button type="button" data-open-standings="' + escapeHtml(ev.id) + '" class="flex-1 py-2 px-3 rounded-xl glass-bar-tile text-xs font-extrabold">Standings</button>' : '') +
             renderWatchHtml(ev) +
             (!isAdmin && !started && !ended
@@ -1964,8 +2033,7 @@
                 : '<span class="px-3 py-2 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-300 text-xs font-extrabold">Registration Closed</span>')
               : '') +
             (isAdmin
-              ? '<button type="button" data-toggle-feature-event="' + escapeHtml(ev.id) + '" class="px-2.5 py-2 rounded-xl ' + (ev.isFeatured ? 'bg-champGold text-slate-950' : 'glass-bar-tile') + ' text-[10px] font-extrabold">' + (ev.isFeatured ? '★ Featured' : '☆ Feature') + '</button>' +
-                '<button type="button" data-admin-edit-event="' + escapeHtml(ev.id) + '" class="px-3 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold">Edit</button>' +
+              ? '<button type="button" data-admin-edit-event="' + escapeHtml(ev.id) + '" class="px-3 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold">Edit</button>' +
                 '<button type="button" data-admin-delete-event="' + escapeHtml(ev.id) + '" class="px-3 py-2 rounded-xl bg-crimsonRose text-white text-xs font-extrabold">Delete</button>'
               : '') +
           '</div>' +
@@ -1983,8 +2051,8 @@
           : '<span class="px-2 py-0.5 rounded bg-orange-500/25 border border-orange-400/60 text-orange-300 text-[9px] font-black uppercase">Upcoming</span>';
 
         const bannerContent = ev.bannerUrl
-          ? '<img src="' + escapeHtml(ev.bannerUrl) + '" data-lightbox-src="' + escapeHtml(ev.bannerUrl) + '" alt="' + escapeHtml(ev.title) + '" class="w-full h-44 object-cover cursor-zoom-in block" />'
-          : '<div class="w-full h-44 bg-gradient-to-br from-[#2B0A12] via-[#12060A] to-[#050507] flex items-center justify-end p-5"><i data-lucide="trophy" class="w-20 h-20 text-red-500/20"></i></div>';
+          ? '<img src="' + escapeHtml(ev.bannerUrl) + '" data-lightbox-src="' + escapeHtml(ev.bannerUrl) + '" alt="' + escapeHtml(ev.title) + '" class="w-full h-44 lg:h-64 object-cover cursor-zoom-in block" />'
+          : '<div class="w-full h-44 lg:h-64 bg-gradient-to-br from-[#2B0A12] via-[#12060A] to-[#050507] flex items-center justify-end p-5"><i data-lucide="trophy" class="w-20 h-20 text-red-500/20"></i></div>';
 
         return '<div class="space-y-2.5">' +
           '<div class="flex items-center justify-between gap-2">' +
@@ -1995,14 +2063,14 @@
             bannerContent +
             '<div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/55 to-black/15 pointer-events-none"></div>' +
             (ev.isFeatured ? '<div class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-champGold/90 text-slate-950 text-[9px] font-black uppercase">★ Featured</div>' : '') +
-            '<div class="absolute inset-x-0 bottom-0 p-4 flex items-end justify-between gap-3">' +
+            '<div class="absolute inset-x-0 bottom-0 p-4 lg:p-6 flex items-end justify-between gap-3">' +
               '<div class="min-w-0 space-y-1.5">' +
                 '<div class="flex items-center gap-1.5 flex-wrap">' +
                   '<span class="px-2 py-0.5 rounded bg-red-600/90 text-white text-[9px] font-black uppercase">' + escapeHtml(grpLabel) + '</span>' +
                   '<span class="px-2 py-0.5 rounded bg-white/15 text-slate-100 text-[9px] font-bold backdrop-blur-sm">' + escapeHtml(ev.pointStyle || '5v5') + '</span>' +
                   statusBadgeHtml +
                 '</div>' +
-                '<h2 class="font-esports text-lg font-black text-white leading-tight truncate drop-shadow">' + escapeHtml(ev.title) + '</h2>' +
+                '<h2 class="font-esports text-lg lg:text-2xl font-black text-white leading-tight truncate drop-shadow">' + escapeHtml(ev.title) + '</h2>' +
                 '<div class="flex items-center gap-3 text-[11px] font-bold">' +
                   '<span class="text-champGold flex items-center gap-1"><i data-lucide="trophy" class="w-3.5 h-3.5"></i>₹' + Number(ev.prizePool || 0).toLocaleString('en-IN') + '</span>' +
                   '<span class="text-slate-300 flex items-center gap-1"><i data-lucide="users" class="w-3.5 h-3.5"></i>' + (ev.registrations || []).length + '/' + (Number(ev.maxSlots) || 16) + '</span>' +
@@ -2017,6 +2085,14 @@
       /* ============================
          RENDERERS
       ============================ */
+      function syncDesktopNav() {
+        const panelBtn = $('desktopNavPanelBtn');
+        if (panelBtn) panelBtn.classList.toggle('hidden', !isAdmin);
+        document.querySelectorAll('[data-desktop-nav]').forEach((btn) => {
+          btn.classList.toggle('is-active-desktop', btn.getAttribute('data-desktop-nav') === uiState.activeNav);
+        });
+      }
+
       function renderApp() {
         applyTheme();
         const loggedIn = Boolean(currentUser || isAdmin);
@@ -2029,7 +2105,7 @@
         if ($('topUserBadge')) $('topUserBadge').textContent = isAdmin ? 'ADMIN' : '@' + currentUser.username;
         $('adminDeckQuickBtn')?.classList.toggle('hidden', !isAdmin);
 
-        // Toggle 4-tab vs 5-tab dock
+        // Toggle 4-tab vs 5-tab mobile dock
         const dock = $('bottomNavDock');
         const panelBtn = $('navPanelBtn');
         if (dock && panelBtn) {
@@ -2039,6 +2115,8 @@
         }
 
         if (!isAdmin && uiState.activeNav === 'panel') uiState.activeNav = 'home';
+
+        syncDesktopNav();
 
         ['home', 'standings', 'mvp', 'profile', 'panel'].forEach((k) => {
           $(k + 'TabView')?.classList.toggle('hidden', uiState.activeNav !== k);
@@ -2102,7 +2180,7 @@
         const listEl = $('homeFeaturedEventsList');
         if (listEl) {
           listEl.innerHTML = featuredEvents.length === 0
-            ? '<div class="arena-surface p-6 text-center text-xs text-slate-300">No featured events yet. Check all tournaments in <strong>Events</strong>.</div>'
+            ? '<div class="arena-surface lg:col-span-3 p-6 text-center text-xs text-slate-300">No featured events yet. Check all tournaments in <strong>Events</strong>.</div>'
             : featuredEvents.map((ev) => renderEventCardHtml(ev)).join('');
         }
       }
@@ -2112,10 +2190,10 @@
         const bannersHtml = allBanners.length > 0
           ? '<div class="space-y-2.5 pt-2">' +
               '<div class="flex items-center justify-between px-1">' +
-                '<span class="text-[10px] font-extrabold uppercase tracking-wider text-orange-400">Upcoming Event Banners</span>' +
+                '<span class="text-[10px] lg:text-xs font-extrabold uppercase tracking-wider text-orange-400">Upcoming Event Banners</span>' +
                 '<span class="text-[10px] font-bold text-slate-300">' + allBanners.length + ' Banner(s)</span>' +
               '</div>' +
-              allBanners.map((it) => renderEventBannerCard(it)).join('') +
+              '<div class="space-y-2.5 lg:space-y-0 lg:grid lg:grid-cols-3 lg:gap-4">' + allBanners.map((it) => renderEventBannerCard(it)).join('') + '</div>' +
             '</div>'
           : '';
 
@@ -2156,7 +2234,7 @@
                 '<button type="button" id="backFromEventsGameBtn" class="px-3 py-1.5 rounded-xl glass-bar-tile text-xs font-extrabold">← All Games</button>' +
                 '<span class="font-esports text-xs font-black uppercase text-red-400">' + escapeHtml(grp.label) + '</span>' +
               '</div>' +
-              '<div class="space-y-2.5">' + grp.events.map((ev) => renderEventCardHtml(ev)).join('') + '</div>' +
+              '<div class="space-y-2.5 lg:space-y-0 lg:grid lg:grid-cols-3 lg:gap-4">' + grp.events.map((ev) => renderEventCardHtml(ev)).join('') + '</div>' +
             '</div>';
           $('homeStandingsContainer').innerHTML = bannersHtml;
           return;
@@ -2171,15 +2249,17 @@
         $('standingsSelectorWrap').innerHTML =
           '<div class="space-y-2.5">' +
             '<div class="flex items-center justify-between px-1">' +
-              '<span class="text-[10px] font-extrabold uppercase tracking-wider text-red-400">Browse by Game</span>' +
+              '<span class="text-[10px] lg:text-xs font-extrabold uppercase tracking-wider text-red-400">Browse by Game</span>' +
               '<span class="text-[10px] font-bold text-slate-300">' + groups.size + ' Game(s)</span>' +
             '</div>' +
-            Array.from(groups.values()).map((g) =>
-              '<button type="button" data-select-events-game="' + escapeHtml(g.key) + '" class="w-full arena-surface p-4 text-left flex items-center justify-between">' +
-                '<div><div class="font-esports text-base font-extrabold">' + escapeHtml(g.label) + '</div><div class="text-xs text-slate-300">' + g.events.length + ' Tournament(s)</div></div>' +
-                '<i data-lucide="chevron-right" class="w-4 h-4"></i>' +
-              '</button>'
-            ).join('') +
+            '<div class="space-y-2.5 lg:space-y-0 lg:grid lg:grid-cols-3 lg:gap-4">' +
+              Array.from(groups.values()).map((g) =>
+                '<button type="button" data-select-events-game="' + escapeHtml(g.key) + '" class="w-full arena-surface p-4 text-left flex items-center justify-between hover:border-red-500/60 transition">' +
+                  '<div><div class="font-esports text-base font-extrabold">' + escapeHtml(g.label) + '</div><div class="text-xs text-slate-300">' + g.events.length + ' Tournament(s)</div></div>' +
+                  '<i data-lucide="chevron-right" class="w-4 h-4"></i>' +
+                '</button>'
+              ).join('') +
+            '</div>' +
           '</div>';
         $('homeStandingsContainer').innerHTML = bannersHtml;
       }
@@ -2236,7 +2316,7 @@
 
         $('standingsSelectorWrap').innerHTML = renderDedicatedEventHeroHeader(ev, 'closeStandingsTableBtn', 'Match Standings');
         $('homeStandingsContainer').innerHTML =
-          '<div class="arena-surface p-3.5 space-y-3" data-active-standings-event="' + ev.id + '">' +
+          '<div class="arena-surface p-3.5 lg:p-5 space-y-3" data-active-standings-event="' + ev.id + '">' +
             '<div class="flex items-center justify-between gap-2">' +
               '<div class="font-esports text-xs font-black uppercase tracking-wider text-white flex items-center gap-1.5"><span class="w-1.5 h-3.5 rounded-full bg-red-500"></span><span>Standings Table</span></div>' +
               (isAdmin && !isEnded ? '<button type="button" id="endTournamentBtn" class="px-2.5 py-1.5 rounded-xl bg-crimsonRose text-white text-[10px] font-extrabold">End Tournament</button>' : '') +
@@ -2293,12 +2373,32 @@
 
       function renderAdminPanel() {
         const active = state.events.filter((e) => e.status !== 'ended');
+        const totalTeams = state.events.reduce((sum, ev) => sum + ((ev.registrations && ev.registrations.length) || 0), 0);
+        const banners = state.upcomingEvents || [];
         if ($('adminStatEvents')) $('adminStatEvents').textContent = active.length;
         if ($('adminStatLive')) $('adminStatLive').textContent = active.filter((e) => isEventStartedNow(e)).length;
+        if ($('adminStatTeams')) $('adminStatTeams').textContent = totalTeams;
+        if ($('adminStatBanners')) $('adminStatBanners').textContent = banners.length;
         if ($('adminToggleMaintenanceBtn')) $('adminToggleMaintenanceBtn').textContent = state.maintenanceMode ? 'Maintenance: ON' : 'Maintenance: OFF';
+
+        const evManage = $('adminEventsManageList');
+        if (evManage) {
+          evManage.innerHTML = state.events.length === 0
+            ? '<div class="arena-surface p-4 text-center text-xs text-slate-300">No tournaments created yet.</div>'
+            : state.events.map((ev) =>
+              '<div class="p-2.5 rounded-xl glass-bar-tile flex items-center justify-between gap-2">' +
+                '<div class="min-w-0"><div class="text-xs font-extrabold truncate">' + escapeHtml(ev.title) + '</div><div class="text-[10px] text-slate-300">' + escapeHtml(getEventGameLabel(ev)) + ' • ' + (ev.status === 'ended' ? 'Ended' : isEventStartedNow(ev) ? 'On Air' : 'Upcoming') + '</div></div>' +
+                '<div class="flex items-center gap-1.5 shrink-0">' +
+                  '<button type="button" data-open-standings="' + escapeHtml(ev.id) + '" class="px-2 py-1 rounded-lg bg-white/10 text-[10px] font-extrabold">Table</button>' +
+                  '<button type="button" data-admin-edit-event="' + escapeHtml(ev.id) + '" class="px-2 py-1 rounded-lg bg-emerald-500 text-slate-950 text-[10px] font-extrabold">Edit</button>' +
+                  '<button type="button" data-admin-delete-event="' + escapeHtml(ev.id) + '" class="px-2 py-1 rounded-lg bg-crimsonRose text-white text-[10px] font-extrabold">Del</button>' +
+                '</div>' +
+              '</div>'
+            ).join('');
+        }
+
         const list = $('adminUpcomingPreviewList');
         if (list) {
-          const banners = state.upcomingEvents || [];
           list.innerHTML = banners.length === 0
             ? '<div class="arena-surface p-4 text-center text-xs text-slate-300">No push event banners created yet.</div>'
             : banners.map((it) =>
@@ -2327,14 +2427,12 @@
         const targetContainer = isPod ? $('rankPodiumContainer') : $('rankMvpContainer');
         if (!targetContainer) return;
 
-        // Ongoing / Finished Matches segmented pill toggle
         const filterBarHtml =
-          '<div class="arena-surface p-1 rounded-2xl grid grid-cols-2 gap-1.5">' +
+          '<div class="arena-surface p-1 rounded-2xl grid grid-cols-2 gap-1.5 max-w-md">' +
             '<button type="button" data-rank-status-filter="ongoing" class="py-2 rounded-xl text-xs font-extrabold ' + (!isFinished ? 'nexus-pill-active' : '') + '">Ongoing</button>' +
             '<button type="button" data-rank-status-filter="finished" class="py-2 rounded-xl text-xs font-extrabold ' + (isFinished ? 'nexus-pill-active' : '') + '">Finished Matches</button>' +
           '</div>';
 
-        // Dedicated Rank Event Detail Page
         if (uiState.rankSelectedEventId) {
           const ev = state.events.find((e) => e.id === uiState.rankSelectedEventId);
           if (ev) {
@@ -2349,19 +2447,19 @@
               } else if (isEnded) {
                 const [m1, m2, m3] = feed;
                 const rest = feed.slice(3);
-                bodyHtml = '<div class="arena-surface p-4 space-y-3">' +
+                bodyHtml = '<div class="arena-surface p-4 lg:p-6 space-y-3">' +
                     '<div class="flex items-center justify-between"><h3 class="font-esports text-xs font-black uppercase tracking-wider text-champGold flex items-center gap-1.5"><i data-lucide="crown" class="w-4 h-4"></i><span>Top 3 Tournament MVPs</span></h3><span class="px-2 py-0.5 rounded bg-slate-500/20 text-[9px] font-bold uppercase text-slate-300">Final</span></div>' +
-                    '<div class="grid grid-cols-3 gap-2 items-end pt-1">' +
-                      '<div class="p-2.5 rounded-2xl bg-slate-300/10 border border-slate-300/40 text-center space-y-1"><div class="rank-badge rank-2 mx-auto">#2</div><div class="text-[11px] font-extrabold text-white truncate">' + escapeHtml(m2 ? m2.name : '—') + '</div><div class="font-esports text-xs font-black text-slate-200">' + (m2 ? m2.score + ' ' + m2.unit : '—') + '</div></div>' +
-                      '<div class="p-3 rounded-2xl bg-yellow-400/15 border border-yellow-400/60 text-center space-y-1.5 shadow-[0_0_20px_rgba(250,204,21,0.22)]"><div class="rank-badge rank-1 mx-auto">#1</div><div class="text-xs font-black text-champGold truncate">' + escapeHtml(m1 ? m1.name : '—') + '</div><div class="font-esports text-sm font-black text-white">' + (m1 ? m1.score + ' ' + m1.unit : '—') + '</div></div>' +
-                      '<div class="p-2.5 rounded-2xl bg-amber-600/15 border border-amber-500/45 text-center space-y-1"><div class="rank-badge rank-3 mx-auto">#3</div><div class="text-[11px] font-extrabold text-white truncate">' + escapeHtml(m3 ? m3.name : '—') + '</div><div class="font-esports text-xs font-black text-amber-300">' + (m3 ? m3.score + ' ' + m3.unit : '—') + '</div></div>' +
+                    '<div class="grid grid-cols-3 gap-2 lg:gap-4 items-end pt-1">' +
+                      '<div class="p-2.5 lg:p-4 rounded-2xl bg-slate-300/10 border border-slate-300/40 text-center space-y-1"><div class="rank-badge rank-2 mx-auto">#2</div><div class="text-[11px] lg:text-sm font-extrabold text-white truncate">' + escapeHtml(m2 ? m2.name : '—') + '</div><div class="font-esports text-xs font-black text-slate-200">' + (m2 ? m2.score + ' ' + m2.unit : '—') + '</div></div>' +
+                      '<div class="p-3 lg:p-5 rounded-2xl bg-yellow-400/15 border border-yellow-400/60 text-center space-y-1.5 shadow-[0_0_20px_rgba(250,204,21,0.22)]"><div class="rank-badge rank-1 mx-auto">#1</div><div class="text-xs lg:text-base font-black text-champGold truncate">' + escapeHtml(m1 ? m1.name : '—') + '</div><div class="font-esports text-sm lg:text-base font-black text-white">' + (m1 ? m1.score + ' ' + m1.unit : '—') + '</div></div>' +
+                      '<div class="p-2.5 lg:p-4 rounded-2xl bg-amber-600/15 border border-amber-500/45 text-center space-y-1"><div class="rank-badge rank-3 mx-auto">#3</div><div class="text-[11px] lg:text-sm font-extrabold text-white truncate">' + escapeHtml(m3 ? m3.name : '—') + '</div><div class="font-esports text-xs font-black text-amber-300">' + (m3 ? m3.score + ' ' + m3.unit : '—') + '</div></div>' +
                     '</div>' +
                   '</div>' +
-                  (rest.length > 0 ? '<div class="arena-surface p-3.5 space-y-2"><div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-1">Full MVP Standings</div>' +
+                  (rest.length > 0 ? '<div class="arena-surface p-3.5 lg:p-5 space-y-2"><div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-1">Full MVP Standings</div>' +
                     rest.map((f, i) => '<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl glass-bar-tile text-xs"><div class="flex items-center gap-2 min-w-0"><span class="rank-badge">' + (i + 4) + '</span><div class="min-w-0"><div class="font-extrabold text-white truncate">' + escapeHtml(f.name) + '</div>' + (f.isTeam ? '<div class="text-[9px] text-slate-400 truncate">' + escapeHtml(f.teamName) + '</div>' : '') + '</div></div><span class="font-esports font-black text-champGold shrink-0">' + f.score + ' ' + f.unit + '</span></div>').join('') +
                   '</div>' : '');
               } else {
-                bodyHtml = '<div class="arena-surface p-3.5 space-y-2.5">' +
+                bodyHtml = '<div class="arena-surface p-3.5 lg:p-5 space-y-2.5">' +
                     '<div class="flex items-center justify-between"><h3 class="font-esports text-xs font-black uppercase tracking-wider text-white flex items-center gap-1.5"><span class="w-1.5 h-3.5 rounded-full bg-emerald-400"></span><span>Ongoing MVP Leaderboard</span></h3><span class="text-[10px] font-bold text-slate-300">' + feed.length + ' Ranked</span></div>' +
                     '<div class="space-y-2">' + feed.map((f, idx) => {
                       const pos = idx + 1;
@@ -2375,12 +2473,12 @@
               ensureStandingsRows(ev);
               const [p1, p2, p3] = ev.standings;
               targetContainer.innerHTML = renderDedicatedEventHeroHeader(ev, 'backFromRankEventBtn', isEnded ? 'Final Podium' : 'Live Projection') +
-                '<div class="arena-surface p-4 space-y-4">' +
+                '<div class="arena-surface p-4 lg:p-6 space-y-4">' +
                   '<div class="flex items-center justify-between"><h3 class="font-esports text-xs font-black uppercase tracking-wider text-champGold flex items-center gap-1.5"><i data-lucide="trophy" class="w-4 h-4"></i><span>' + (isEnded ? 'Champions Podium' : 'Live Standings Projection') + '</span></h3><span class="px-2 py-0.5 rounded ' + (isEnded ? 'bg-slate-500/20 text-slate-200' : 'bg-emerald-500/20 text-emerald-300') + ' text-[9px] font-bold uppercase">' + (isEnded ? 'Finalized' : 'Live Projection') + '</span></div>' +
-                  '<div class="grid grid-cols-3 gap-2 items-end pt-2">' +
-                    '<div class="p-3 rounded-2xl bg-slate-300/10 border border-slate-300/40 text-center space-y-1.5 h-32 flex flex-col justify-end"><div class="rank-badge rank-2 mx-auto">2</div><div class="text-[11px] font-extrabold text-white truncate">' + escapeHtml(p2 ? p2.teamName : '—') + '</div><div class="font-esports text-[11px] font-black text-slate-200">' + (p2 ? p2.pts + ' PTS' : '—') + '</div></div>' +
-                    '<div class="p-3 rounded-2xl bg-yellow-400/15 border border-yellow-400/60 text-center space-y-2 h-40 flex flex-col justify-end shadow-[0_0_24px_rgba(250,204,21,0.25)]"><i data-lucide="crown" class="w-5 h-5 text-champGold mx-auto"></i><div class="rank-badge rank-1 mx-auto">1</div><div class="text-xs font-black text-champGold truncate">' + escapeHtml(p1 ? p1.teamName : '—') + '</div><div class="font-esports text-xs font-black text-white">' + (p1 ? p1.pts + ' PTS' : '—') + '</div></div>' +
-                    '<div class="p-3 rounded-2xl bg-amber-600/15 border border-amber-500/45 text-center space-y-1.5 h-28 flex flex-col justify-end"><div class="rank-badge rank-3 mx-auto">3</div><div class="text-[11px] font-extrabold text-white truncate">' + escapeHtml(p3 ? p3.teamName : '—') + '</div><div class="font-esports text-[11px] font-black text-amber-300">' + (p3 ? p3.pts + ' PTS' : '—') + '</div></div>' +
+                  '<div class="grid grid-cols-3 gap-2 lg:gap-4 items-end pt-2">' +
+                    '<div class="p-3 lg:p-5 rounded-2xl bg-slate-300/10 border border-slate-300/40 text-center space-y-1.5 h-32 lg:h-44 flex flex-col justify-end"><div class="rank-badge rank-2 mx-auto">2</div><div class="text-[11px] lg:text-sm font-extrabold text-white truncate">' + escapeHtml(p2 ? p2.teamName : '—') + '</div><div class="font-esports text-[11px] font-black text-slate-200">' + (p2 ? p2.pts + ' PTS' : '—') + '</div></div>' +
+                    '<div class="p-3 lg:p-5 rounded-2xl bg-yellow-400/15 border border-yellow-400/60 text-center space-y-2 h-40 lg:h-56 flex flex-col justify-end shadow-[0_0_24px_rgba(250,204,21,0.25)]"><i data-lucide="crown" class="w-5 h-5 text-champGold mx-auto"></i><div class="rank-badge rank-1 mx-auto">1</div><div class="text-xs lg:text-base font-black text-champGold truncate">' + escapeHtml(p1 ? p1.teamName : '—') + '</div><div class="font-esports text-xs lg:text-sm font-black text-white">' + (p1 ? p1.pts + ' PTS' : '—') + '</div></div>' +
+                    '<div class="p-3 lg:p-5 rounded-2xl bg-amber-600/15 border border-amber-500/45 text-center space-y-1.5 h-28 lg:h-40 flex flex-col justify-end"><div class="rank-badge rank-3 mx-auto">3</div><div class="text-[11px] lg:text-sm font-extrabold text-white truncate">' + escapeHtml(p3 ? p3.teamName : '—') + '</div><div class="font-esports text-[11px] font-black text-amber-300">' + (p3 ? p3.pts + ' PTS' : '—') + '</div></div>' +
                   '</div>' +
                 '</div>';
               return;
@@ -2389,7 +2487,6 @@
           uiState.rankSelectedEventId = null;
         }
 
-        // Filter events by Ongoing vs Finished Matches
         const filteredEvents = state.events.filter((ev) => (isFinished ? ev.status === 'ended' : ev.status !== 'ended'));
 
         const groups = new Map();
@@ -2410,7 +2507,7 @@
                 '<button type="button" id="backFromRankGameBtn" class="px-3 py-1.5 rounded-xl glass-bar-tile text-xs font-extrabold">← All Games</button>' +
                 '<span class="font-esports text-xs font-black uppercase text-red-400">' + escapeHtml(grp.label) + '</span>' +
               '</div>' +
-              '<div class="space-y-2.5">' + sortedEvents.map((ev) => {
+              '<div class="space-y-2.5 lg:space-y-0 lg:grid lg:grid-cols-3 lg:gap-4">' + sortedEvents.map((ev) => {
                 const started = isEventStartedNow(ev);
                 const ended = ev.status === 'ended';
                 const statusBadge = ended
@@ -2419,7 +2516,7 @@
                   ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/50 text-emerald-400 text-[8px] font-black uppercase inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 live-dot"></span>On Air</span>'
                   : '<span class="px-1.5 py-0.5 rounded bg-orange-500/20 border border-orange-400/50 text-orange-400 text-[8px] font-black uppercase">Upcoming</span>';
                 return '<button type="button" data-select-rank-event="' + escapeHtml(ev.id) + '" class="w-full arena-surface overflow-hidden text-left block ' + (ev.isFeatured ? 'border border-champGold/50' : '') + '">' +
-                    '<div class="relative h-28 w-full">' +
+                    '<div class="relative h-28 lg:h-36 w-full">' +
                       (ev.bannerUrl ? '<img src="' + escapeHtml(ev.bannerUrl) + '" alt="' + escapeHtml(ev.title) + '" class="w-full h-full object-cover" />' : '<div class="w-full h-full bg-gradient-to-br from-[#2B0A12] via-[#12060A] to-[#050507] flex items-center justify-end pr-5"><i data-lucide="trophy" class="w-14 h-14 text-red-500/20"></i></div>') +
                       '<div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent"></div>' +
                       (ev.isFeatured ? '<span class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-champGold text-slate-950 text-[8px] font-black uppercase">★ Featured</span>' : '') +
@@ -2441,13 +2538,15 @@
         targetContainer.innerHTML =
           filterBarHtml +
           '<div class="space-y-2.5">' +
-            '<div class="flex items-center justify-between px-1"><span class="text-[10px] font-extrabold uppercase tracking-wider text-red-400">Browse by Game</span><span class="text-[10px] font-bold text-slate-300">' + groups.size + ' Game(s)</span></div>' +
-            Array.from(groups.values()).map((g) =>
-              '<button type="button" data-select-rank-game="' + escapeHtml(g.key) + '" class="w-full arena-surface p-4 text-left flex items-center justify-between">' +
-                '<div><div class="font-esports text-base font-extrabold">' + escapeHtml(g.label) + '</div><div class="text-xs text-slate-300">' + g.events.length + ' Tournament(s)</div></div>' +
-                '<i data-lucide="chevron-right" class="w-4 h-4"></i>' +
-              '</button>'
-            ).join('') +
+            '<div class="flex items-center justify-between px-1"><span class="text-[10px] lg:text-xs font-extrabold uppercase tracking-wider text-red-400">Browse by Game</span><span class="text-[10px] font-bold text-slate-300">' + groups.size + ' Game(s)</span></div>' +
+            '<div class="space-y-2.5 lg:space-y-0 lg:grid lg:grid-cols-3 lg:gap-4">' +
+              Array.from(groups.values()).map((g) =>
+                '<button type="button" data-select-rank-game="' + escapeHtml(g.key) + '" class="w-full arena-surface p-4 text-left flex items-center justify-between hover:border-red-500/60 transition">' +
+                  '<div><div class="font-esports text-base font-extrabold">' + escapeHtml(g.label) + '</div><div class="text-xs text-slate-300">' + g.events.length + ' Tournament(s)</div></div>' +
+                  '<i data-lucide="chevron-right" class="w-4 h-4"></i>' +
+                '</button>'
+              ).join('') +
+            '</div>' +
           '</div>';
       }
 
@@ -2776,11 +2875,9 @@
          EVENT BINDINGS
       ============================ */
       function bindEvents() {
-        // Explicit Auth Form Binding (in addition to inline handlers)
         $('signInSubmitBtn')?.addEventListener('click', (e) => { e.preventDefault(); window.handleSignIn(); });
         $('signUpSubmitBtn')?.addEventListener('click', (e) => { e.preventDefault(); window.handleSignUp(); });
 
-        // Home View All -> Events
         $('homeViewAllEventsBtn')?.addEventListener('click', () => {
           uiState.activeNav = 'standings';
           uiState.showStandingsTable = false;
@@ -2788,7 +2885,25 @@
           renderApp();
         });
 
-        // Rank sub-tabs
+        // Desktop Nav Bar
+        $('desktopNavBar')?.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-desktop-nav]');
+          if (!btn) return;
+          const nav = btn.getAttribute('data-desktop-nav');
+          if (nav === uiState.activeNav) {
+            uiState.eventsSelectedGame = null;
+            uiState.showStandingsTable = false;
+            uiState.standingsSelectedEventId = null;
+            uiState.rankSelectedGame = null;
+            uiState.rankSelectedEventId = null;
+            uiState.recordsOpen = false;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else {
+            uiState.activeNav = nav;
+          }
+          renderApp();
+        });
+
         $('rankMvpTabBtn')?.addEventListener('click', () => { uiState.rankSubTab = 'mvp'; uiState.rankSelectedEventId = null; renderApp(); });
         $('rankPodiumTabBtn')?.addEventListener('click', () => { uiState.rankSubTab = 'podium'; uiState.rankSelectedEventId = null; renderApp(); });
         $('openPlayerRecordsBtn')?.addEventListener('click', () => { uiState.recordsOpen = true; renderApp(); });
@@ -2822,11 +2937,11 @@
             const pill = $('bottomNavLiquidPill');
             if (!btns.length || !pill) return null;
             const rect = dock.getBoundingClientRect();
-            const relX = Math.max(0, Math.min(rect.width, clientX - rect.left));
+            const clampedX = Math.max(rect.left, Math.min(rect.right, clientX));
             let nearest = btns[0], minDist = Infinity;
             btns.forEach((b) => {
               const r = b.getBoundingClientRect();
-              const dist = Math.abs(clientX - (r.left + r.width / 2));
+              const dist = Math.abs(clampedX - (r.left + r.width / 2));
               if (dist < minDist) { minDist = dist; nearest = b; }
             });
             if (nearest) {
@@ -3042,7 +3157,7 @@
         $('closeRegisterModalBtn')?.addEventListener('click', () => $('registerCheckoutModal')?.classList.add('hidden'));
         $('proceedToPaymentBtn')?.addEventListener('click', async () => {
           const ev = state.events.find((e) => e.id === activeRegisterEventId);
-          if (!ev) return;
+          if (!ev || !currentUser) return;
           const teamName = ($('regTeamNameInput').value || '').trim() || currentUser.username;
           const members = Array.from($('regMembersFields').querySelectorAll('input')).map((i) => i.value.trim() || currentUser.username);
           pendingRegistrationDraft = { teamName, members: members.length ? members : [teamName] };
@@ -3057,7 +3172,7 @@
         });
         $('verifyIsoBtn')?.addEventListener('click', async () => {
           const ev = state.events.find((e) => e.id === activeRegisterEventId);
-          if (!ev || $('verifyIsoInput').value.trim() !== String(ev.isoCode)) { showToast('Invalid ISO code', true); return; }
+          if (!ev || !currentUser || $('verifyIsoInput').value.trim() !== String(ev.isoCode)) { showToast('Invalid ISO code', true); return; }
           ev.registrations.push({ id: 'reg_' + Date.now(), userId: currentUser.id, teamName: pendingRegistrationDraft.teamName, members: pendingRegistrationDraft.members, paymentStatus: 'ISO Bypass' });
           ensureStandingsRows(ev); await upsertEventCloud(ev); $('registerCheckoutModal')?.classList.add('hidden'); renderApp(); showToast('Registered via ISO!');
         });
